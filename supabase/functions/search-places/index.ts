@@ -11,6 +11,24 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // GET ?photo=<photo_reference>: stream a Google place photo without exposing the API key.
+  if (req.method === "GET") {
+    const ref = new URL(req.url).searchParams.get("photo") || "";
+    const key = Deno.env.get("GOOGLE_PLACES_API_KEY");
+    if (!key || !/^[A-Za-z0-9_-]{20,1200}$/.test(ref)) {
+      return new Response("Not found", { status: 404, headers: corsHeaders });
+    }
+    const photo = await fetch(`https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photo_reference=${ref}&key=${key}`);
+    if (!photo.ok || !photo.body) return new Response("Not found", { status: 404, headers: corsHeaders });
+    return new Response(photo.body, {
+      headers: {
+        ...corsHeaders,
+        "Content-Type": photo.headers.get("content-type") || "image/jpeg",
+        "Cache-Control": "public, max-age=86400, s-maxage=604800",
+      },
+    });
+  }
+
   try {
     const { query, action, placeId, city, type, language } = await req.json();
     // Optional UI language for Google results; French remains the default for existing callers.
@@ -61,17 +79,21 @@ serve(async (req) => {
 
       console.log(`[search-places] Details for ${placeId}: ${data.result?.name}, ${data.result?.reviews?.length || 0} reviews`);
       
-      // Get photo URL if available
-      let photoUrl = null;
-      if (data.result?.photos?.[0]?.photo_reference) {
-        photoUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=400&photo_reference=${data.result.photos[0].photo_reference}&key=${apiKey}`;
-      }
+      // Photo URLs go through this function (GET ?photo=) so the API key never reaches the browser.
+      // The client builds <functions URL>/search-places?photo=<ref>.
+      const photoRefs: string[] = (data.result?.photos || [])
+        .slice(0, 5)
+        .map((photo: any) => photo?.photo_reference)
+        .filter(Boolean);
+      const photoUrl = null;
+      const { photos: _rawPhotos, ...result } = data.result || {};
 
       return new Response(
         JSON.stringify({ 
           place: {
-            ...data.result,
-            photoUrl
+            ...result,
+            photoUrl,
+            photoRefs,
           }
         }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
