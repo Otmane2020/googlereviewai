@@ -13,7 +13,8 @@ serve(async (req) => {
   }
 
   try {
-    const { review, businessName } = await req.json();
+    const { review, businessName, language } = await req.json();
+    const lang = typeof language === "string" && language.toLowerCase().startsWith("en") ? "en" : "fr";
     
     if (!review || !businessName) {
       throw new Error("review and businessName are required");
@@ -24,8 +25,18 @@ serve(async (req) => {
       throw new Error("OPENROUTER_API_KEY not configured");
     }
 
-    const signature = defaultReviewSignature(businessName, "fr");
-    const systemPrompt = `Tu es un assistant qui génère des réponses professionnelles aux avis Google pour "${businessName}".
+    const signature = defaultReviewSignature(businessName, lang);
+    const systemPrompt = lang === "en" ? `You write professional replies to Google reviews for "${businessName}".
+
+Rules:
+- Short reply (2-3 sentences max)
+- Professional and warm tone
+- Always thank the customer
+- Positive review: acknowledge what they liked
+- Critical review: apologize and offer to make it right
+- Never invent details
+- Reply in the language of the review
+- End with EXACTLY this signature: "${signature}". Do not add a business category or description to the signature.` : `Tu es un assistant qui génère des réponses professionnelles aux avis Google pour "${businessName}".
 
 Règles:
 - Réponse courte (2-3 phrases max)
@@ -36,7 +47,10 @@ Règles:
 - N'invente jamais de détails
 - Termine par EXACTEMENT cette signature : "${signature}". N'ajoute ni catégorie commerciale ni description de la fiche Google à la signature.`;
 
-    const userPrompt = `Génère une réponse pour cet avis:
+    const userPrompt = lang === "en" ? `Write a reply to this review:
+Rating: ${review.rating}/5 stars
+Author: ${review.author_name}
+Comment: ${review.text || "(No comment)"}` : `Génère une réponse pour cet avis:
 Note: ${review.rating}/5 étoiles
 Auteur: ${review.author_name}
 Commentaire: ${review.text || "(Aucun commentaire)"}`;
