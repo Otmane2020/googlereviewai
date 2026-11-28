@@ -11,7 +11,7 @@ import { BrandSparkle } from "@/components/BrandSparkle";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RankiPricingSection } from "@/components/ranki/RankiPricingSection";
 import { FAQSection } from "@/components/FAQSection";
-import { ReviewScanner } from "@/components/launch/ReviewScanner";
+import { ScannerResult, ScannerSearch, useReviewScanner } from "@/components/launch/ReviewScanner";
 
 
 // The first fold is orchestrated in CSS, before hydration. Scroll reveals are
@@ -540,6 +540,15 @@ export default function ProductHuntLanding() {
   const fr = (i18n.resolvedLanguage || i18n.language || "en").toLowerCase().startsWith("fr");
   const [mobileOpen, setMobileOpen] = useState(false);
   const landingRef = useLandingMotion(fr);
+  const scan = useReviewScanner(fr);
+  const showScanResult = Boolean(scan.place || scan.loadingPlace);
+  const scanResultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // On phones the result sits under the search box: bring it into view.
+    if (showScanResult && window.matchMedia("(max-width: 1023px)").matches) {
+      scanResultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [showScanResult]);
   const nav = [
     { href: "#scan", label: fr ? "Analyse gratuite" : "Free scan" },
     { href: "#how-it-works", label: fr ? "Comment ça marche" : "How it works" },
@@ -636,22 +645,21 @@ export default function ProductHuntLanding() {
                   ? "ReviewsAI répond à chaque avis Google avec votre ton, 7 jours sur 7, et transforme cette activité en visibilité sur Google Maps et dans les réponses de ChatGPT. Vous n'intervenez que lorsqu'un avis a vraiment besoin de vous."
                   : "ReviewsAI answers every Google review in your voice, 24/7, and turns that activity into visibility on Google Maps and in ChatGPT answers. You only step in when a review really needs you."}
               </p>
-              <div data-hero-actions className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                <a href="#scan" className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#3B54F5] px-7 text-sm font-bold text-white shadow-[0_18px_34px_-18px_rgba(59,84,245,.85)] transition-all hover:-translate-y-0.5 hover:bg-[#2E45DE] sm:text-base">
-                  {fr ? "Analyser mon établissement" : "Scan my business free"}
-                  <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
-                </a>
-                <Link to="/auth" data-hero-item className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-[#D7DFEF] bg-white px-6 text-sm font-bold text-[#364761] transition-colors hover:bg-[#F1F4FC] sm:text-base">
-                  <MousePointer2 className="h-4 w-4 text-[#5264EA]" /> {fr ? "Activer le pilote automatique" : "Turn on autopilot"}
-                </Link>
+              <div id="scan" data-hero-item data-hero-order="2" className="mt-8 max-w-[560px] scroll-mt-28 lg:mx-0 mx-auto">
+                <ScannerSearch scan={scan} />
               </div>
               <div data-hero-trust className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#687993] lg:justify-start">
                 {[fr ? "Prêt en 2 minutes" : "Live in 2 minutes", fr ? "Anciens avis inclus" : "Old reviews answered too", fr ? "Sans carte bancaire" : "No credit card"].map((item) => (
                   <span key={item} data-hero-item className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-[#20A76A]" /> {item}</span>
                 ))}
+                <Link to="/auth" className="inline-flex items-center gap-1 font-bold text-[#3B54F5] hover:underline">
+                  {fr ? "Activer le pilote automatique" : "Turn on autopilot"} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
-            <ReviewWorkflowDemo fr={fr} />
+            <div ref={scanResultRef} className="scroll-mt-24">
+              {showScanResult ? <ScannerResult scan={scan} /> : <ReviewWorkflowDemo fr={fr} />}
+            </div>
           </div>
         </section>
 
@@ -664,21 +672,6 @@ export default function ProductHuntLanding() {
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#F5B449]" />{fr ? "Hôtellerie & restauration" : "Hospitality"}</span>
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#EA7070]" />{fr ? "Multi-établissements" : "Multi-location"}</span>
             </div>
-          </div>
-        </section>
-
-        <section id="scan" className="bg-[linear-gradient(180deg,#F6F8FE_0%,#FFFFFF_100%)] py-20 sm:py-28">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-            <div data-motion="section" className="mx-auto mb-10 max-w-[740px] text-center">
-              <span className="text-xs font-extrabold uppercase tracking-[.16em] text-[#3B54F5]">{fr ? "ANALYSE GRATUITE EN 10 SECONDES" : "FREE 10-SECOND SCAN"}</span>
-              <h2 className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.13] tracking-[-0.045em] text-[#172744]">
-                {fr ? "Voyez la réponse que vos clients auraient reçue" : "See the reply your customers would have received"}
-              </h2>
-              <p className="mt-5 text-base leading-8 text-[#6A7890]">
-                {fr ? "Tapez le nom de votre établissement. ReviewsAI lit vos derniers avis Google publics et rédige une vraie réponse, en direct." : "Type your business name. ReviewsAI reads your latest public Google reviews and writes a real reply, live."}
-              </p>
-            </div>
-            <ReviewScanner fr={fr} />
           </div>
         </section>
 

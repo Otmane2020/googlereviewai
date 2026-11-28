@@ -39,8 +39,12 @@ function GoogleStars({ value, size = "h-4 w-4" }: { value: number; size?: string
 /**
  * Free scanner: a visitor looks up their own business, sees their latest public
  * Google reviews and gets a real AI reply drafted on the spot. No account needed.
+ * The state lives in a hook so the search box and the result card can sit in
+ * different places (search in the hero copy, result in the hero visual).
  */
-export function ReviewScanner({ fr }: { fr: boolean }) {
+export type ReviewScan = ReturnType<typeof useReviewScanner>;
+
+export function useReviewScanner(fr: boolean) {
   const lang = fr ? "fr" : "en";
   const [query, setQuery] = useState("");
   const [predictions, setPredictions] = useState<Prediction[]>([]);
@@ -127,51 +131,89 @@ export function ReviewScanner({ fr }: { fr: boolean }) {
     setQuery("");
   };
 
+  const onQueryChange = (value: string) => {
+    if (place) {
+      setPlace(null);
+      setReply(null);
+    }
+    setError(null);
+    setQuery(value);
+  };
+
+  return {
+    fr, query, onQueryChange, predictions, searching, place, loadingPlace,
+    reviewIndex, setReviewIndex, reply, drafting, error, choosePlace, draftReply, reset,
+  };
+}
+
+/** The search box: big, obvious, and the main call to action of the page. */
+export function ScannerSearch({ scan }: { scan: ReviewScan }) {
+  const { fr, query, onQueryChange, predictions, searching, loadingPlace, choosePlace, error, place } = scan;
+  return (
+    <form
+      className="relative"
+      role="search"
+      onSubmit={(event) => { event.preventDefault(); if (predictions[0]) void choosePlace(predictions[0]); }}
+    >
+      <label htmlFor="scanner-search" className="mb-2.5 flex items-center justify-center gap-2 text-sm font-bold text-[#1C2B46] lg:justify-start">
+        <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34A853] opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#34A853]" /></span>
+        {fr ? "Voyez la réponse que vos clients auraient reçue" : "See the reply your customers would have received"}
+      </label>
+      <div className="flex items-center gap-2 rounded-[20px] border-2 border-[#3B54F5]/25 bg-white p-2 pl-4 shadow-[0_22px_50px_-24px_rgba(59,84,245,.55)] transition focus-within:border-[#3B54F5] focus-within:shadow-[0_22px_60px_-20px_rgba(59,84,245,.7)]">
+        <Search className="h-5 w-5 shrink-0 text-[#3B54F5]" />
+        <input
+          id="scanner-search"
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder={fr ? "Le nom de votre établissement…" : "Type your business name…"}
+          autoComplete="off"
+          aria-autocomplete="list"
+          className="h-12 min-w-0 flex-1 bg-transparent text-base font-medium text-[#172744] outline-none placeholder:font-normal placeholder:text-[#9AA6BA]"
+        />
+        <button type="submit" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-[#3B54F5] px-4 text-sm font-bold text-white transition hover:bg-[#2E45DE] sm:px-6">
+          {searching || loadingPlace ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
+          <span className="hidden sm:inline">{fr ? "Analyser" : "Scan free"}</span>
+        </button>
+      </div>
+      {predictions.length > 0 && (
+        <ul className="absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-2xl border border-[#E2E8F3] bg-white text-left shadow-2xl" role="listbox">
+          {predictions.map((p) => (
+            <li key={p.place_id}>
+              <button type="button" onClick={() => choosePlace(p)} className="flex w-full items-start gap-3 px-4 py-3 text-left text-sm hover:bg-[#F3F6FF]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3B54F5]" />
+                <span>
+                  <span className="block font-bold text-[#1C2B46]">{p.description.split(",")[0]}</span>
+                  <span className="block text-xs text-[#7A879C]">{p.description.split(",").slice(1).join(",").trim()}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 text-center text-xs text-[#687993] lg:text-left">
+        {fr ? "Gratuit, sans compte, 10 secondes. Uniquement vos avis Google publics." : "Free, no account, 10 seconds. We only use your public Google reviews."}
+      </p>
+      {error && !place && <p role="alert" className="mt-2 text-center text-sm font-semibold text-[#C2410C] lg:text-left">{error}</p>}
+    </form>
+  );
+}
+
+/** The result: the business's real Google profile with an AI owner reply. */
+export function ScannerResult({ scan }: { scan: ReviewScan }) {
+  const { fr, place, reviewIndex, setReviewIndex, reply, drafting, error, draftReply, reset, loadingPlace } = scan;
   const reviews = place?.reviews || [];
   const review = reviews[reviewIndex];
-
+  if (loadingPlace && !place) {
+    return (
+      <div className="mx-auto flex h-[420px] w-full max-w-[600px] items-center justify-center rounded-[22px] border border-[#DADCE0] bg-white">
+        <Loader2 className="h-7 w-7 animate-spin text-[#3B54F5]" />
+      </div>
+    );
+  }
   return (
-    <div className="relative mx-auto w-full max-w-[860px] rounded-[28px] border border-[#DDE4F3] bg-white p-5 shadow-[0_36px_100px_-40px_rgba(19,40,101,.3)] sm:p-8">
-      {!place && (
-        <div className="relative">
-          <label htmlFor="scanner-search" className="mb-2 block text-sm font-bold text-[#1C2B46]">
-            {fr ? "Le nom de votre établissement" : "Your business name"}
-          </label>
-          <div className="flex items-center gap-3 rounded-2xl border border-[#D7DFEF] bg-[#FBFCFF] px-4 focus-within:border-[#3B54F5]">
-            <Search className="h-5 w-5 shrink-0 text-[#7A8BBB]" />
-            <input
-              id="scanner-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={fr ? "ex. Café Lumière, Lyon" : "e.g. Blue Door Café, Austin"}
-              autoComplete="off"
-              className="h-14 w-full bg-transparent text-base text-[#172744] outline-none placeholder:text-[#9AA6BA]"
-            />
-            {(searching || loadingPlace) && <Loader2 className="h-5 w-5 shrink-0 animate-spin text-[#3B54F5]" />}
-          </div>
-          {predictions.length > 0 && (
-            <ul className="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-2xl border border-[#E2E8F3] bg-white shadow-xl" role="listbox">
-              {predictions.map((p) => (
-                <li key={p.place_id}>
-                  <button type="button" onClick={() => choosePlace(p)} className="flex w-full items-start gap-3 px-4 py-3 text-left text-sm hover:bg-[#F3F6FF]">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3B54F5]" />
-                    <span>
-                      <span className="block font-bold text-[#1C2B46]">{p.description.split(",")[0]}</span>
-                      <span className="block text-xs text-[#7A879C]">{p.description.split(",").slice(1).join(",").trim()}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="mt-3 text-xs text-[#7A879C]">
-            {fr ? "Gratuit, sans compte. Nous utilisons uniquement les avis publics de Google." : "Free, no account needed. We only use your public Google reviews."}
-          </p>
-        </div>
-      )}
-
+    <div className="relative mx-auto w-full max-w-[600px]">
       {place && (
-        <div>
+        <div className="shadow-[0_36px_100px_-30px_rgba(19,40,101,.26)] rounded-[22px]">
           {/* Google Business Profile style card, built from the business's public Google data */}
           <div className="overflow-hidden rounded-[22px] border border-[#DADCE0] bg-white font-[Roboto,Arial,sans-serif]">
             <PhotoStrip refs={place.photoRefs || []} name={place.name} />
@@ -261,6 +303,16 @@ export function ReviewScanner({ fr }: { fr: boolean }) {
       )}
 
       {error && <p role="alert" className="mt-4 text-sm font-semibold text-[#C2410C]">{error}</p>}
+    </div>
+  );
+}
+
+export function ReviewScanner({ fr }: { fr: boolean }) {
+  const scan = useReviewScanner(fr);
+  return (
+    <div className="mx-auto w-full max-w-[860px] space-y-6">
+      <ScannerSearch scan={scan} />
+      <ScannerResult scan={scan} />
     </div>
   );
 }
