@@ -3,14 +3,15 @@ import { Link } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight, ArrowUpRight, Bell, Check, CheckCheck, ChevronRight,
-  CircleCheck, Globe2, Layers3, MapPin, Menu, MessageSquareText, Pause, Play,
-  MousePointer2, Send, ShieldCheck, Star, TrendingUp, Wand2, X,
+  CircleCheck, Clock3, Globe2, History, Layers3, MapPin, Menu, MessageSquareText, Pause, Play,
+  MousePointer2, Send, ShieldCheck, Sparkles, Star, TrendingUp, Wand2, X,
 } from "lucide-react";
 import { RankiLogo } from "@/components/StarlinkoLogo";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RankiPricingSection } from "@/components/ranki/RankiPricingSection";
 import { FAQSection } from "@/components/FAQSection";
+import { ReviewScanner } from "@/components/launch/ReviewScanner";
 
 
 // The first fold is orchestrated in CSS, before hydration. Scroll reveals are
@@ -456,10 +457,10 @@ function ReviewWorkflowDemo({ fr }: { fr: boolean }) {
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-xs font-bold text-[#344BDC]">
                   <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white"><BrandSparkle className="h-4 w-4" /></span>
-                  {fr ? "Réponse préparée par l'IA" : "AI-drafted reply"}
+                  {fr ? "Réponse rédigée par ReviewsAI" : "Reply written by ReviewsAI"}
                 </span>
                 <span className="rounded-full border border-[#CDD7FF] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#6475AF]">
-                  {fr ? "À vérifier" : "Ready to review"}
+                  {fr ? "Pilote automatique" : "Autopilot"}
                 </span>
               </div>
               {showReply ? (
@@ -470,7 +471,7 @@ function ReviewWorkflowDemo({ fr }: { fr: boolean }) {
                   </p>
                   <div key={reviewKind + "-status"} data-demo-part="status" className={(demoTouched ? "reviewsai-status-pop " : "") + "mt-4 flex flex-wrap items-center gap-2"}>
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B54F5] px-3 py-2 text-[11px] font-bold text-white">
-                      <CheckCheck className="h-3.5 w-3.5" /> {fr ? "Prêt à publier" : "Ready to publish"}
+                      <CheckCheck className="h-3.5 w-3.5" /> {fr ? "Publié sur Google" : "Posted to Google"}
                     </span>
                     <button type="button" onClick={() => { setAutoplay(false); setDemoTouched(true); setShowReply(false); }} className="rounded-lg border border-[#D8DFF6] bg-white px-3 py-2 text-[11px] font-semibold text-[#556784] hover:bg-[#F7F8FE]">
                       {fr ? "Modifier l'exemple" : "Edit example"}
@@ -517,18 +518,20 @@ function ReviewWorkflowDemo({ fr }: { fr: boolean }) {
 
 const faqCopy = {
   en: [
-    { question: "Does ReviewsAI post replies automatically?", answer: "You can generate a reply and review it before publishing. Depending on your plan and settings, automatic responses can also be enabled for connected Google Business Profile locations." },
-    { question: "Can I try it without paying?", answer: "Yes. Start with 3 complimentary AI reply credits, without adding a card. You can choose a paid plan later." },
+    { question: "Do I have to do anything once it's set up?", answer: "No. Once your Google Business Profile is connected and autopilot is on, ReviewsAI drafts and publishes a reply to each new review in your brand voice. You can choose to auto-publish only 4–5 star replies and approve critical ones yourself." },
+    { question: "What about the reviews I never answered?", answer: "ReviewsAI can work through your backlog of unanswered reviews too, so your profile looks cared-for from day one." },
+    { question: "How does this help me on Google and in ChatGPT?", answer: "Google says replying to reviews shows customers you value them, and an active, well-answered profile is a stronger local signal. AI assistants like ChatGPT build their recommendations from what they can find about you online, including your reviews and your replies. ReviewsAI keeps that public picture fresh and checks every week whether AI answer engines mention your business. No tool can guarantee a ranking or a recommendation." },
+    { question: "Will the replies sound robotic?", answer: "No. Each reply is based on the customer's actual words and rating, in the review's language, with your tone and a short signature such as “The Sweet Deco team.” You can edit tone, length and signature at any time." },
+    { question: "Can I try it without paying?", answer: "Yes. Scan your business on this page for free, then connect your profile and get 3 complimentary AI replies, no card required." },
     { question: "Can I manage more than one location?", answer: "Yes. Starter supports 1 Google Business Profile location, Pro supports up to 3, and Business is designed for unlimited locations." },
-    { question: "Will it use the right business name?", answer: "ReviewsAI uses the selected Google location and a short brand name for its default signature, such as “The Sweet Deco team.” You can edit your tone and signature in settings." },
-    { question: "Is publishing to Google guaranteed?", answer: "No. Google reviews and posts are subject to Google's APIs, policies and approval processes. ReviewsAI shows the relevant submission status when available." },
   ],
   fr: [
-    { question: "ReviewsAI publie-t-il les réponses automatiquement ?", answer: "Vous pouvez générer une réponse, la relire puis la publier. Selon votre forfait et vos paramètres, vous pouvez aussi activer les réponses automatiques pour vos établissements Google connectés." },
-    { question: "Puis-je essayer sans payer ?", answer: "Oui. Vous disposez de 3 crédits IA offerts pour tester les réponses, sans carte bancaire. Vous pouvez ensuite choisir un forfait." },
+    { question: "Dois-je faire quelque chose une fois configuré ?", answer: "Non. Une fois votre fiche Google connectée et le pilote automatique activé, ReviewsAI rédige et publie une réponse à chaque nouvel avis, avec le ton de votre marque. Vous pouvez publier automatiquement uniquement les réponses aux avis 4 et 5 étoiles et valider vous-même les avis critiques." },
+    { question: "Et les avis auxquels je n'ai jamais répondu ?", answer: "ReviewsAI peut aussi traiter vos anciens avis sans réponse, pour que votre fiche paraisse suivie dès le premier jour." },
+    { question: "En quoi cela m'aide sur Google et ChatGPT ?", answer: "Google indique que répondre aux avis montre aux clients que vous les écoutez, et une fiche active et suivie envoie un meilleur signal local. Les assistants IA comme ChatGPT construisent leurs recommandations à partir de ce qu'ils trouvent sur vous en ligne, dont vos avis et vos réponses. ReviewsAI garde cette image à jour et vérifie chaque semaine si les moteurs de réponse IA citent votre établissement. Aucun outil ne peut garantir un classement ou une recommandation." },
+    { question: "Les réponses vont-elles sonner robotiques ?", answer: "Non. Chaque réponse part des mots et de la note du client, dans la langue de l'avis, avec votre ton et une signature courte comme « L'équipe Sweet Deco ». Ton, longueur et signature sont modifiables à tout moment." },
+    { question: "Puis-je essayer sans payer ?", answer: "Oui. Analysez gratuitement votre établissement sur cette page, puis connectez votre fiche et profitez de 3 réponses IA offertes, sans carte bancaire." },
     { question: "Puis-je gérer plusieurs établissements ?", answer: "Oui. Starter comprend 1 établissement Google Business Profile, Pro jusqu'à 3, et Business permet de gérer un nombre illimité d'établissements." },
-    { question: "L'IA utilise-t-elle le bon nom d'entreprise ?", answer: "ReviewsAI tient compte de l'établissement sélectionné et utilise le nom court de la marque dans la signature par défaut, par exemple « L'équipe Sweet Deco ». Vous pouvez personnaliser le ton et la signature." },
-    { question: "Une publication sur Google est-elle garantie ?", answer: "Non. Les publications et les avis restent soumis aux API, aux règles et aux validations de Google. ReviewsAI affiche le statut de soumission lorsqu'il est disponible." },
   ],
 };
 
@@ -538,7 +541,7 @@ export default function ProductHuntLanding() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const landingRef = useLandingMotion(fr);
   const nav = [
-    { href: "#product", label: fr ? "Le produit" : "Product" },
+    { href: "#scan", label: fr ? "Analyse gratuite" : "Free scan" },
     { href: "#how-it-works", label: fr ? "Comment ça marche" : "How it works" },
     { href: "#features", label: fr ? "Fonctionnalités" : "Features" },
     { href: "#pricing", label: fr ? "Tarifs" : "Pricing" },
@@ -546,29 +549,29 @@ export default function ProductHuntLanding() {
 
   const features = [
     {
-      icon: MessageSquareText,
-      title: fr ? "Gestion des avis Google" : "Google review management",
-      desc: fr ? "Consultez les retours Google de vos établissements et préparez vos réponses depuis un espace unique." : "Keep Google feedback from your locations together and work through replies in one focused inbox.",
+      icon: Sparkles,
+      title: fr ? "Pilote automatique" : "Autopilot replies",
+      desc: fr ? "Chaque nouvel avis reçoit une réponse personnalisée, publiée sur Google à votre place, 7 jours sur 7." : "Every new review gets a personal reply, published to Google for you, seven days a week.",
       bg: "bg-[#EBEFFF]", color: "text-[#3B54F5]",
     },
     {
-      icon: Wand2,
-      title: fr ? "Réponses IA aux avis, avec votre ton" : "AI review replies in your brand voice",
-      desc: fr ? "Une réponse adaptée à la note et au commentaire, avec une signature courte au nom de votre marque." : "Draft a thoughtful reply based on each rating and comment, with your tone and a clean brand signature.",
+      icon: History,
+      title: fr ? "Vos anciens avis aussi" : "Your backlog, cleared",
+      desc: fr ? "Les avis restés sans réponse sont traités dès la connexion. Votre fiche paraît suivie dès le premier jour." : "Reviews you never got to are answered as soon as you connect, so your profile looks cared-for from day one.",
       bg: "bg-[#E8F8F0]", color: "text-[#188954]",
     },
     {
-      icon: Bell,
-      title: fr ? "Alertes de nouveaux avis" : "New review alerts",
-      desc: fr ? "Recevez des alertes pour les nouveaux avis et gardez le suivi sans surveiller Google en permanence." : "Get notified about new reviews, then follow up without checking Google all day.",
+      icon: ShieldCheck,
+      title: fr ? "Vous gardez la main" : "You stay in control",
+      desc: fr ? "Publiez automatiquement les avis positifs et recevez une alerte pour valider les avis critiques avant publication." : "Auto-publish the happy reviews and get an alert to approve critical ones before anything goes live.",
       bg: "bg-[#FFF4E2]", color: "text-[#CF8422]",
     },
   ];
 
   const steps = [
-    { icon: MapPin, title: fr ? "Connectez votre fiche Google" : "Connect Google Business Profile", desc: fr ? "Sélectionnez les établissements à gérer selon votre forfait." : "Choose the locations you want to manage under your plan." },
-    { icon: Wand2, title: fr ? "Préparez votre réponse" : "Create your reply", desc: fr ? "L'IA vous propose un texte adapté, que vous pouvez personnaliser." : "Get a contextual AI draft that you can review and edit." },
-    { icon: Send, title: fr ? "Publiez, puis suivez" : "Publish and keep track", desc: fr ? "Transmettez les réponses autorisées à Google et suivez vos avis." : "Submit approved replies to Google and stay on top of feedback." },
+    { icon: MapPin, title: fr ? "Connectez votre fiche Google" : "Connect your Google profile", desc: fr ? "Deux minutes, un seul clic de connexion Google." : "Two minutes, one Google sign-in." },
+    { icon: History, title: fr ? "On répond à votre retard" : "We clear your backlog", desc: fr ? "Vos avis sans réponse reçoivent une réponse personnalisée, dans la langue du client." : "Unanswered reviews get a personal reply, in each customer's language." },
+    { icon: Send, title: fr ? "Ensuite, c'est automatique" : "Then it runs on its own", desc: fr ? "Chaque nouvel avis reçoit sa réponse. Vous recevez un résumé, rien de plus." : "Every new review is answered. You get a summary, nothing else to do." },
   ];
 
   return (
@@ -588,9 +591,9 @@ export default function ProductHuntLanding() {
             <Link to="/auth" className="rounded-xl px-3 py-2.5 text-sm font-bold text-[#34445F] transition-colors hover:text-[#3B54F5]">
               {fr ? "Connexion" : "Log in"}
             </Link>
-            <Link to="/auth" className="inline-flex items-center gap-2 rounded-xl bg-[#3B54F5] px-4 py-3 text-sm font-bold text-white shadow-[0_7px_22px_-11px_#3B54F5] transition-transform hover:-translate-y-0.5 hover:bg-[#2E45DE]">
-              {fr ? "Essayer gratuitement" : "Get started free"} <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            <a href="#scan" className="inline-flex items-center gap-2 rounded-xl bg-[#3B54F5] px-4 py-3 text-sm font-bold text-white shadow-[0_7px_22px_-11px_#3B54F5] transition-transform hover:-translate-y-0.5 hover:bg-[#2E45DE]">
+              {fr ? "Analyse gratuite" : "Free scan"} <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
           <div className="flex items-center gap-2 sm:hidden">
             <LanguageSwitcher />
@@ -621,29 +624,29 @@ export default function ProductHuntLanding() {
               <div data-hero-item className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#DFE5FA] bg-white px-3 py-2 shadow-[0_4px_16px_-12px_#7289BD]">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E8EDFF]"><BrandSparkle className="h-3.5 w-3.5" /></span>
                 <span className="text-[11px] font-extrabold tracking-[0.065em] text-[#5263A3] sm:text-xs">
-                  {fr ? "VOTRE RÉPUTATION, EN MIEUX." : "YOUR REPUTATION, SIMPLIFIED."}
+                  {fr ? "VOS AVIS GOOGLE, EN PILOTE AUTOMATIQUE" : "YOUR GOOGLE REVIEWS, ON AUTOPILOT"}
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#6478C9]" />
               </div>
               <h1 data-hero-item data-hero-title data-hero-order="1" className="max-w-[630px] text-[clamp(2.7rem,5.15vw,4.65rem)] font-extrabold leading-[1.07] tracking-[-0.065em] text-[#14233E]">
-                {fr ? <>Répondez aux avis Google <span data-hero-accent className="text-[#3B54F5]">avec l’IA</span></> : <>Google Review Replies, <span data-hero-accent className="text-[#3B54F5]">Powered by AI</span></>}
+                {fr ? <>Ne répondez plus jamais à un avis. <span data-hero-accent className="text-[#3B54F5]">On s’en charge.</span></> : <>Never reply to a review again. <span data-hero-accent className="text-[#3B54F5]">We do it for you.</span></>}
               </h1>
               <p data-hero-item data-hero-order="2" className="mx-auto mt-6 max-w-[515px] text-[16px] leading-[1.82] text-[#596982] sm:text-lg lg:mx-0">
                 {fr
-                  ? "Répondez aux avis Google avec une IA qui respecte votre ton, suit vos établissements et vous laisse garder le contrôle. Moins de tâches répétitives. Plus d'attention pour vos clients."
-                  : "Meet the AI workspace for Google reviews. Draft thoughtful, on-brand replies, stay on top of every location, and keep control over what gets published."}
+                  ? "ReviewsAI répond à chaque avis Google avec votre ton, 7 jours sur 7, et transforme cette activité en visibilité sur Google Maps et dans les réponses de ChatGPT. Vous n'intervenez que lorsqu'un avis a vraiment besoin de vous."
+                  : "ReviewsAI answers every Google review in your voice, 24/7, and turns that activity into visibility on Google Maps and in ChatGPT answers. You only step in when a review really needs you."}
               </p>
               <div data-hero-actions className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                <Link to="/auth" className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#3B54F5] px-7 text-sm font-bold text-white shadow-[0_18px_34px_-18px_rgba(59,84,245,.85)] transition-all hover:-translate-y-0.5 hover:bg-[#2E45DE] sm:text-base">
-                  {fr ? "Essayer 3 réponses IA gratuites" : "Try 3 AI replies for free"}
+                <a href="#scan" className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#3B54F5] px-7 text-sm font-bold text-white shadow-[0_18px_34px_-18px_rgba(59,84,245,.85)] transition-all hover:-translate-y-0.5 hover:bg-[#2E45DE] sm:text-base">
+                  {fr ? "Analyser mon établissement" : "Scan my business free"}
                   <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
-                </Link>
-                <a href="#how-it-works" data-hero-item className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-[#D7DFEF] bg-white px-6 text-sm font-bold text-[#364761] transition-colors hover:bg-[#F1F4FC] sm:text-base">
-                  <MousePointer2 className="h-4 w-4 text-[#5264EA]" /> {fr ? "Découvrir le produit" : "See how it works"}
                 </a>
+                <Link to="/auth" data-hero-item className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-[#D7DFEF] bg-white px-6 text-sm font-bold text-[#364761] transition-colors hover:bg-[#F1F4FC] sm:text-base">
+                  <MousePointer2 className="h-4 w-4 text-[#5264EA]" /> {fr ? "Activer le pilote automatique" : "Turn on autopilot"}
+                </Link>
               </div>
               <div data-hero-trust className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#687993] lg:justify-start">
-                {[fr ? "Sans carte bancaire" : "No credit card", fr ? "3 crédits IA offerts" : "3 free AI credits", fr ? "Connexion Google Business" : "Google Business connection"].map((item) => (
+                {[fr ? "Prêt en 2 minutes" : "Live in 2 minutes", fr ? "Anciens avis inclus" : "Old reviews answered too", fr ? "Sans carte bancaire" : "No credit card"].map((item) => (
                   <span key={item} data-hero-item className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-[#20A76A]" /> {item}</span>
                 ))}
               </div>
@@ -664,15 +667,46 @@ export default function ProductHuntLanding() {
           </div>
         </section>
 
+        <section id="scan" className="bg-[linear-gradient(180deg,#F6F8FE_0%,#FFFFFF_100%)] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <div data-motion="section" className="mx-auto mb-10 max-w-[740px] text-center">
+              <span className="text-xs font-extrabold uppercase tracking-[.16em] text-[#3B54F5]">{fr ? "ANALYSE GRATUITE EN 10 SECONDES" : "FREE 10-SECOND SCAN"}</span>
+              <h2 className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.13] tracking-[-0.045em] text-[#172744]">
+                {fr ? "Voyez la réponse que vos clients auraient reçue" : "See the reply your customers would have received"}
+              </h2>
+              <p className="mt-5 text-base leading-8 text-[#6A7890]">
+                {fr ? "Tapez le nom de votre établissement. ReviewsAI lit vos derniers avis Google publics et rédige une vraie réponse, en direct." : "Type your business name. ReviewsAI reads your latest public Google reviews and writes a real reply, live."}
+              </p>
+            </div>
+            <ReviewScanner fr={fr} />
+          </div>
+        </section>
+
+        <section className="bg-white pb-6 pt-4">
+          <div className="mx-auto grid max-w-[1200px] gap-5 px-5 sm:px-8 md:grid-cols-3">
+            {[
+              { icon: Clock3, title: fr ? "Vous n'avez pas le temps" : "You don't have time", desc: fr ? "Entre les clients, l'équipe et la caisse, répondre aux avis passe toujours après. Les avis s'accumulent." : "Between customers, staff and the till, replying to reviews always comes last. They pile up." },
+              { icon: MessageSquareText, title: fr ? "Vos clients le remarquent" : "Customers notice", desc: fr ? "Une fiche pleine d'avis sans réponse donne l'impression que personne n'écoute, surtout après un avis négatif." : "A profile full of unanswered reviews looks like nobody is listening, especially after a bad one." },
+              { icon: TrendingUp, title: fr ? "Google et l'IA aussi" : "So do Google and AI", desc: fr ? "Google Maps et les assistants comme ChatGPT recommandent les établissements dont l'image en ligne est active et rassurante." : "Google Maps and assistants like ChatGPT lean toward businesses whose online presence looks active and trustworthy." },
+            ].map((item, index) => (
+              <article key={item.title} data-motion="card" data-motion-delay={index * 65} className="rounded-[24px] border border-[#E6EBF4] bg-[#FCFDFF] p-7">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1F0] text-[#D9534F]"><item.icon className="h-5 w-5" /></span>
+                <h3 className="mt-6 text-lg font-extrabold tracking-tight text-[#1C2B46]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-[1.8] text-[#687791]">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="features" className="bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <div data-motion="section" className="mx-auto mb-12 max-w-[740px] text-center">
-              <span className="text-xs font-extrabold uppercase tracking-[.16em] text-[#3B54F5]">{fr ? "L'ESSENTIEL, SANS COMPLEXITÉ" : "LESS BUSYWORK. MORE CONNECTION."}</span>
+              <span className="text-xs font-extrabold uppercase tracking-[.16em] text-[#3B54F5]">{fr ? "VOTRE MISSION : ACCUEILLIR VOS CLIENTS" : "YOU RUN THE BUSINESS. WE ANSWER THE REVIEWS."}</span>
               <h2 className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.13] tracking-[-0.045em] text-[#172744]">
-                {fr ? "Gérez vos avis Google et répondez avec l’IA" : "Manage Google reviews and reply with AI"}
+                {fr ? "Des réponses aux avis Google, sans y penser" : "Google review replies, without thinking about it"}
               </h2>
               <p className="mt-5 text-base leading-8 text-[#6A7890]">
-                {fr ? "De la première notification à la réponse finale, chaque étape trouve sa place." : "From the first notification to the final reply, it's all in one calm workflow."}
+                {fr ? "Connectez votre fiche une fois. ReviewsAI s'occupe du reste, avec votre ton et sous votre contrôle." : "Connect your profile once. ReviewsAI handles the rest, in your voice and under your control."}
               </p>
             </div>
 
@@ -691,23 +725,23 @@ export default function ProductHuntLanding() {
             <div className="mt-5 grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
               <article data-motion="card" className="relative overflow-hidden rounded-[28px] bg-[#142447] p-8 text-white sm:p-10">
                 <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-[#4969FF]/30 blur-[65px]" />
-                <span className="relative z-10 text-xs font-bold uppercase tracking-[.14em] text-[#A8B9FF]">SEO + GEO</span>
+                <span className="relative z-10 text-xs font-bold uppercase tracking-[.14em] text-[#A8B9FF]">GOOGLE + CHATGPT</span>
                 <h3 className="relative z-10 mt-5 max-w-lg text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-[1.16] tracking-[-0.04em]">
-                  {fr ? "Votre réputation ne s'arrête pas aux avis." : "Go beyond review management."}
+                  {fr ? "Soyez celui qu'on recommande." : "Be the one that gets recommended."}
                 </h3>
                 <p className="relative z-10 mt-4 max-w-lg text-sm leading-7 text-[#BAC9E7]">
-                  {fr ? "Selon votre forfait, retrouvez le suivi local, les contenus et les outils GEO dans le même espace." : "Depending on your plan, explore local visibility tracking, Google content and GEO tools in the same workspace."}
+                  {fr ? "Quand on demande à Google Maps ou à ChatGPT « le meilleur restaurant près d'ici », ils s'appuient sur ce qu'ils trouvent sur vous : vos avis, vos réponses, votre fiche. ReviewsAI garde tout cela actif et, selon votre forfait, vérifie chaque semaine si l'IA vous cite." : "When someone asks Google Maps or ChatGPT for \"the best restaurant near me\", they lean on what they can find about you: your reviews, your replies, your profile. ReviewsAI keeps that fresh and, on eligible plans, checks every week whether AI answers mention you."}
                 </p>
                 <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 sm:max-w-[500px]">
                   <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
                     <MapPin className="h-5 w-5 text-[#AFC0FF]" />
-                    <p className="mt-3 text-sm font-bold">{fr ? "Visibilité locale" : "Local visibility"}</p>
-                    <p className="mt-1 text-xs text-[#BAC9E7]">Google Maps</p>
+                    <p className="mt-3 text-sm font-bold">{fr ? "Fiche Google active" : "An active Google profile"}</p>
+                    <p className="mt-1 text-xs text-[#BAC9E7]">{fr ? "Avis, posts, FAQ" : "Reviews, posts, FAQs"}</p>
                   </div>
                   <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
                     <TrendingUp className="h-5 w-5 text-[#9CE7C2]" />
-                    <p className="mt-3 text-sm font-bold">{fr ? "Contenus assistés par l'IA" : "AI-assisted content"}</p>
-                    <p className="mt-1 text-xs text-[#BAC9E7]">{fr ? "Posts & FAQ" : "Posts & FAQs"}</p>
+                    <p className="mt-3 text-sm font-bold">{fr ? "Visibilité dans l'IA" : "Visibility in AI answers"}</p>
+                    <p className="mt-1 text-xs text-[#BAC9E7]">{fr ? "Suivi hebdomadaire" : "Weekly check"}</p>
                   </div>
                 </div>
               </article>
@@ -734,9 +768,9 @@ export default function ProductHuntLanding() {
         <section id="how-it-works" className="border-y border-[#E6EBF5] bg-[#F8FAFF] py-20 sm:py-28">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <div data-motion="section" className="max-w-[650px]">
-              <span className="text-xs font-extrabold uppercase tracking-[.15em] text-[#3B54F5]">{fr ? "COMMENT ÇA MARCHE" : "THREE SIMPLE STEPS"}</span>
+              <span className="text-xs font-extrabold uppercase tracking-[.15em] text-[#3B54F5]">{fr ? "TROIS ÉTAPES, UNE SEULE FOIS" : "SET IT UP ONCE"}</span>
               <h2 className="mt-4 text-[clamp(2rem,4vw,3.15rem)] font-extrabold leading-[1.15] tracking-[-0.045em] text-[#172744]">
-                {fr ? "Comment répondre aux avis Google avec l’IA" : "How to reply to Google reviews with AI"}
+                {fr ? "Comment automatiser vos réponses aux avis Google" : "How to put your Google review replies on autopilot"}
               </h2>
             </div>
             <div className="relative mt-12 grid gap-5 md:grid-cols-3">
@@ -756,7 +790,7 @@ export default function ProductHuntLanding() {
             </div>
             <div data-scroll-extra className="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#8793AA]">
               <ShieldCheck className="h-4 w-4 text-[#26A775]" />
-              {fr ? "Vous gardez le contrôle des réponses et des établissements connectés." : "You stay in control of your connected locations and replies."}
+              {fr ? "Vous pouvez mettre en pause, modifier une réponse ou valider les avis critiques à tout moment." : "Pause anytime, edit any reply, or approve critical reviews yourself."}
             </div>
           </div>
         </section>
@@ -845,16 +879,16 @@ export default function ProductHuntLanding() {
             <div className="pointer-events-none absolute -right-24 -top-36 h-80 w-80 rounded-full bg-[#34A853]/20 blur-[80px]" />
             <div data-motion="section" className="relative z-10">
               <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold text-[#D6E0FF]">
-                <BrandSparkle className="h-4 w-4" /> {fr ? "Un bon départ est gratuit." : "A better reply starts here."}
+                <BrandSparkle className="h-4 w-4" /> {fr ? "Votre temps vaut plus que ça." : "Your time is worth more."}
               </span>
               <h2 className="mx-auto max-w-3xl text-[clamp(2.15rem,4vw,3.7rem)] font-extrabold leading-[1.12] tracking-[-0.055em]">
-                {fr ? "Essayez gratuitement vos 3 premières réponses IA aux avis Google" : "Try your first 3 AI Google review replies for free"}
+                {fr ? "Le prochain avis ? Il aura déjà sa réponse." : "Your next review? Already answered."}
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-[#BBC9E8]">
-                {fr ? "Connectez votre établissement et essayez vos 3 premières réponses IA. Aucune carte bancaire nécessaire." : "Connect your business and try your first 3 AI-drafted replies. No card required."}
+                {fr ? "Connectez votre fiche Google en 2 minutes. 3 réponses offertes, sans carte bancaire." : "Connect your Google profile in 2 minutes. 3 replies on us, no card required."}
               </p>
               <Link to="/auth" className="group mt-8 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-white px-8 text-sm font-extrabold text-[#3048DB] transition-transform hover:-translate-y-0.5 sm:text-base">
-                {fr ? "Commencer gratuitement" : "Start free"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                {fr ? "Activer le pilote automatique" : "Turn on autopilot"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -866,7 +900,7 @@ export default function ProductHuntLanding() {
           <div>
             <RankiLogo className="text-[#172744]" />
             <p className="mt-4 max-w-xs text-sm leading-7 text-[#7A879C]">
-              {fr ? "Le compagnon IA pour vos avis Google et votre visibilité locale." : "Your AI workspace for Google reviews and local visibility."}
+              {fr ? "Vos avis Google répondus automatiquement, pour être recommandé sur Google et ChatGPT." : "Your Google reviews answered automatically, so you get recommended on Google and in ChatGPT."}
             </p>
           </div>
           <div>

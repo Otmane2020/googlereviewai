@@ -12,7 +12,9 @@ serve(async (req) => {
   }
 
   try {
-    const { query, action, placeId, city, type } = await req.json();
+    const { query, action, placeId, city, type, language } = await req.json();
+    // Optional UI language for Google results; French remains the default for existing callers.
+    const lang = typeof language === "string" && /^[a-z]{2}$/i.test(language) ? language.toLowerCase() : "fr";
     const apiKey = Deno.env.get("GOOGLE_PLACES_API_KEY");
     
     if (!apiKey) {
@@ -28,7 +30,7 @@ serve(async (req) => {
         );
       }
 
-      const url = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(query)}&types=establishment&key=${apiKey}&language=fr`;
+      const url = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(query)}&types=establishment&key=${apiKey}&language=${lang}`;
       
       const response = await fetch(url);
       const data = await response.json();
@@ -47,7 +49,7 @@ serve(async (req) => {
         throw new Error("placeId is required for details action");
       }
 
-      const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=name,formatted_address,rating,user_ratings_total,reviews,photos,types,business_status,opening_hours&key=${apiKey}&language=fr&reviews_sort=newest`;
+      const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=name,formatted_address,rating,user_ratings_total,reviews,photos,types,business_status,opening_hours&key=${apiKey}&language=${lang}&reviews_sort=newest`;
       
       const response = await fetch(url);
       const data = await response.json();
@@ -87,7 +89,7 @@ serve(async (req) => {
         );
       }
       const q = `${t} ${c}`;
-      const url = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(q)}&key=${apiKey}&language=fr`;
+      const url = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(q)}&key=${apiKey}&language=${lang}`;
       const response = await fetch(url);
       const data = await response.json();
       console.log(`[search-places] Nearby "${q}": ${data.results?.length || 0} results (${data.status})`);

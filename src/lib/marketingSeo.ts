@@ -2,8 +2,8 @@
  * Metadata is emitted server-side by TanStack route.head, not only by React Helmet. */
 export const REVIEWSAI_ORIGIN = "https://reviewsai.store";
 export const homeSeo = {
-  title: "Google Reviews AI Reply Generator | ReviewsAI",
-  description: "Generate personalized AI replies to Google reviews, manage your Google Business Profile and track customer feedback. Try 3 free AI replies, no card required.",
+  title: "Auto-Reply to Google Reviews with AI | ReviewsAI",
+  description: "ReviewsAI answers every Google review for you, in your brand voice, 24/7, including old unanswered ones. Stay visible on Google Maps and in ChatGPT. Free scan, no card.",
   canonical: REVIEWSAI_ORIGIN + "/",
   image: REVIEWSAI_ORIGIN + "/og-image.png",
 };
@@ -22,7 +22,7 @@ export const softwareIdentity = {
         url: REVIEWSAI_ORIGIN + "/icon-512x512.png",
       },
       email: "support@reviewsai.store",
-      description: "Independent software for Google review management, AI-assisted replies and local search visibility.",
+      description: "Independent software that replies to Google reviews automatically for busy local businesses and keeps them visible on Google and in AI assistants such as ChatGPT.",
     },
     {
       "@type": "WebSite",
@@ -55,9 +55,11 @@ export const softwareIdentity = {
         availability: "https://schema.org/InStock",
       },
       featureList: [
-        "Google Business Profile review management",
-        "AI-assisted Google review response drafting",
+        "Automatic replies to new Google reviews (autopilot)",
+        "Replies to old unanswered Google reviews",
+        "Approval step for critical reviews before publishing",
         "Google review notifications",
+        "Weekly AI-answer visibility check on eligible plans",
         "Multi-location review workflows on eligible plans",
         "Custom business voice and signature",
         "Google Business Profile and local SEO/GEO features on eligible plans",
