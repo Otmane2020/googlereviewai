@@ -387,7 +387,7 @@ const Onboarding = () => {
           <div className="h-1 reviewai-brand-line" aria-hidden="true" />
           <CardContent className="p-5 sm:p-8 space-y-6">
             {step === 0 && (
-              <div className="text-center space-y-5 py-3 sm:py-6">
+              <div className="reviewai-flow-step text-center space-y-5 py-3 sm:py-6">
                 <div className="h-20 w-20 sm:h-24 sm:w-24 mx-auto rounded-[22px] bg-primary/5 border border-primary/10 flex items-center justify-center">
                   <BrandSparkle className="w-14 h-14 sm:w-16 sm:h-16" />
                 </div>
@@ -402,7 +402,7 @@ const Onboarding = () => {
             )}
 
             {step === 1 && (
-              <div className="space-y-4">
+              <div className="reviewai-flow-step space-y-4">
                 <div className="flex items-center gap-3 sm:gap-4">
                   <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-primary/10 border border-primary/10 flex items-center justify-center">
                     <Star className="w-6 h-6 text-primary" />
@@ -478,7 +478,7 @@ const Onboarding = () => {
             )}
 
             {step === 2 && (
-              <div className="space-y-4">
+              <div className="reviewai-flow-step space-y-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                     <MessageCircle className="w-6 h-6 text-primary" />
@@ -600,7 +600,7 @@ const Onboarding = () => {
             )}
 
             {step === 3 && (
-              <div className="space-y-5">
+              <div className="reviewai-flow-step space-y-5">
                 <div className="text-center">
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-3">
                     <Crown className="w-7 h-7 text-primary" />
