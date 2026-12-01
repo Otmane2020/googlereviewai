@@ -317,7 +317,6 @@ const Checkout = () => {
                   <span className="text-xs text-muted-foreground">/{billingCycle === "yearly" ? "yr" : "mo"}</span>
                 </div>
               </div>
-}
             </div>
           </div>
         )}
