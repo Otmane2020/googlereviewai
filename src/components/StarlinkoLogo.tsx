@@ -33,7 +33,7 @@ export const RankiLogo = ({
         compactOnMobile ? "text-[17px] sm:text-[23px]" : "text-[22px] sm:text-[24px]",
       )}>
         <span className="text-current">Reviews</span>
-        <span className={cn("ml-1", variant === "mono" ? "text-current" : "text-[#3B54F5]")}>AI</span>
+        <span className={cn("ml-1", variant === "mono" ? "text-current" : "cm-grad-text")}>AI</span>
       </span>
     )}
   </span>

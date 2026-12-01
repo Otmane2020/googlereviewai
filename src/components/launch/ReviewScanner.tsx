@@ -193,7 +193,7 @@ export function ScannerSearch({ scan }: { scan: ReviewScan }) {
         </ul>
       )}
       <p className="mt-3 text-center text-xs text-muted-foreground lg:text-left">
-        {fr ? "Gratuit, sans compte, 10 secondes. Uniquement vos avis Google publics." : "Free, no account, 10 seconds. We only use your public Google reviews."}
+        {fr ? "Gratuit · sans compte · avis Google publics uniquement" : "Free · no account · public Google reviews only"}
       </p>
       {error && !place && <p role="alert" className="mt-2 text-center text-sm font-semibold text-rose-400 lg:text-left">{error}</p>}
     </form>
