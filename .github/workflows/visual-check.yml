@@ -4,7 +4,7 @@ on:
     branches: [claude/visual-check]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -26,10 +26,12 @@ jobs:
           (bun run dev -- --port 4173 --host 127.0.0.1 > dev.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:4173/ > /dev/null && break; sleep 2; done
           node scripts/visual-check.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Publish screenshots to a results branch
         if: always()
-        with:
-          name: visual-check
-          path: |
-            shots
-            *.log
+        run: |
+          mkdir -p /tmp/out && cp -r shots /tmp/out/ 2>/dev/null || true
+          cp *.log /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q -b claude/visual-shots
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -q -m "Visual check results for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/visual-shots
