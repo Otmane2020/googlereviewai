@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { isActivePaidPlan } from "@/lib/planEntitlements";
 
 interface SubscriptionState {
   loading: boolean;
@@ -21,18 +23,31 @@ export const useRequireSubscription = () => {
 
   useEffect(() => {
     if (!user) {
-      navigate("/auth");
+      navigate("/auth", { replace: true });
       return;
     }
 
-    // App is now free - all authenticated users have access
-    setState({
-      loading: false,
-      valid: true,
-      plan: "free",
-      status: "active",
-    });
-  }, [user, navigate]);
+    let cancelled = false;
+    setState({ loading: true, valid: false, plan: null, status: null });
+    void (async () => {
+      const { data: profile, error } = await supabase.from("profiles")
+        .select("plan_name, subscription_status, current_period_end, trial_end, credits")
+        .eq("id", user.id).maybeSingle();
+      if (cancelled) return;
+      if (error || !profile) {
+        setState({ loading: false, valid: false, plan: null, status: null });
+        navigate("/onboarding?step=plan", { replace: true });
+        return;
+      }
+      const paidSubscription = isActivePaidPlan(profile);
+      const paidCreditPack = !profile.plan_name && Number(profile.credits || 0) > 0;
+      const valid = paidSubscription || paidCreditPack;
+      setState({ loading: false, valid, plan: profile.plan_name || (paidCreditPack ? "Credits" : null), status: profile.subscription_status });
+      if (!valid) navigate("/onboarding?step=plan", { replace: true });
+    })();
+
+    return () => { cancelled = true; };
+  }, [user?.id, navigate]);
 
   return state;
 };
