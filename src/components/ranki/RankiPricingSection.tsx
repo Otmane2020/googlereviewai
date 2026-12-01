@@ -48,7 +48,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     yearly: { price: isFrench ? "950,40 €" : "$950.40", perMonth: isFrench ? "/an" : "/year", priceKey: isFrench ? "ranki_business_yearly" : "ranki_business_yearly_usd" },
     features: isFrench
       ? ["Jusqu'à 999 établissements (limite technique)", "Réponses IA illimitées + outils SEO et suivi Google Maps", "Création de posts et FAQ assistée par IA (publication soumise à Google)", "Fonctions de gestion multi-établissements", "Gestion centralisée des établissements", "Tableau de bord Analytics"]
-      : ["Unlimited locations", "Unlimited AI replies + SEO tools and Google Maps ranking", "AI-assisted posts and FAQs (Google publication subject to approval)", "Multi-location management tools", "Centralized location management", "Analytics dashboard"],
+      : ["Up to 999 locations (technical limit)", "Unlimited AI replies + SEO tools and Google Maps ranking", "AI-assisted posts and FAQs (Google publication subject to approval)", "Multi-location management tools", "Centralized location management", "Analytics dashboard"],
     cta: isFrench ? "Choisir cette offre" : "Choose this plan",
   },
 ];
