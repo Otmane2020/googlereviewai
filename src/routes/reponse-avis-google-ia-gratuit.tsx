@@ -3,8 +3,8 @@ import FreeGoogleReviewReplyFR from "@/pages/FreeGoogleReviewReplyFR";
 import { jsonLd, REVIEWSAI_ORIGIN } from "@/lib/marketingSeo";
 
 const canonical = REVIEWSAI_ORIGIN + "/reponse-avis-google-ia-gratuit";
-const title = "Répondre aux avis Google gratuitement avec l'IA | ReviewsAI";
-const description = "3 réponses IA gratuites aux avis Google, sans carte bancaire. Exemples de réponses positives et négatives, guide Google Business Profile et bonnes pratiques.";
+const title = "Répondre aux avis Google avec une IA professionnelle | ReviewsAI";
+const description = "Découvrez comment générer des réponses professionnelles aux avis Google avec ReviewsAI. Exemples, gestion multi-établissements et forfaits payants adaptés à votre activité.";
 
 export const Route = createFileRoute("/reponse-avis-google-ia-gratuit")({
   head: () => ({
