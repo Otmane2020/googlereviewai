@@ -535,6 +535,70 @@ const faqCopy = {
   ],
 };
 
+
+/** Guided pre-signup preview: real Google listing first, clearly labeled AI simulation second. */
+function RecommendationPreview({ scan, fr }: { scan: ReturnType<typeof useReviewScanner>; fr: boolean }) {
+  const place = scan.place;
+  if (!place) return null;
+  const category = categoryOf(place.types) || (fr ? "établissement local" : "local business");
+  const location = place.formatted_address?.split(",").slice(-2).join(",").trim();
+  const score = typeof place.rating === "number"
+    ? (fr ? ` Sa fiche affiche ${place.rating.toFixed(1)}/5 sur ${place.user_ratings_total ?? 0} avis publics.` : ` Its profile shows ${place.rating.toFixed(1)}/5 from ${place.user_ratings_total ?? 0} public reviews.`)
+    : "";
+  const [stage, setStage] = useState<"google" | "assistant">("google");
+  useEffect(() => { setStage("google"); }, [place.name]);
+  return (
+    <section className="mx-auto mt-5 w-full max-w-[600px] overflow-hidden rounded-[24px] border border-[#DCE5F8] bg-white shadow-[0_24px_70px_-38px_rgba(27,65,150,.35)]" aria-label={fr ? "Parcours de découverte ReviewsAI" : "ReviewsAI discovery journey"}>
+      <div className="border-b border-[#E8EDF7] px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-extrabold uppercase tracking-[.13em] text-[#4564D8]">{fr ? "Votre aperçu personnalisé" : "Your personalized preview"}</p>
+            <h3 className="mt-1 text-lg font-extrabold tracking-tight text-[#172744]">{fr ? "Voyez comment votre établissement peut être présenté" : "See how your business could be presented"}</h3>
+          </div>
+          <span className="rounded-full bg-[#EDF2FF] px-3 py-1 text-[10px] font-bold text-[#3455D8]">2 {fr ? "étapes" : "steps"}</span>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setStage("google")} aria-pressed={stage === "google"} className={`rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition ${stage === "google" ? "border-[#4166E8] bg-[#EEF3FF] text-[#294CC7]" : "border-[#E5EAF3] text-[#78859B]"}`}>
+            <span className="block text-[10px] font-semibold opacity-70">01</span>{fr ? "Fiche Google réelle" : "Real Google profile"}
+          </button>
+          <button type="button" onClick={() => setStage("assistant")} aria-pressed={stage === "assistant"} className={`rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition ${stage === "assistant" ? "border-[#4166E8] bg-[#EEF3FF] text-[#294CC7]" : "border-[#E5EAF3] text-[#78859B]"}`}>
+            <span className="block text-[10px] font-semibold opacity-70">02</span>{fr ? "Aperçu assistant IA" : "AI assistant preview"}
+          </button>
+        </div>
+      </div>
+      {stage === "google" ? (
+        <div className="p-5 sm:p-6">
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EAF0FF] text-[#3159DE]"><MapPin className="h-5 w-5" /></span>
+            <div className="min-w-0">
+              <p className="font-bold text-[#1C2B46]">{place.name}</p>
+              <p className="mt-1 text-xs text-[#75829A]">{[category, location].filter(Boolean).join(" · ")}</p>
+              {typeof place.rating === "number" && <p className="mt-2 text-sm font-semibold text-[#293A5A]">★ {place.rating.toFixed(1)} <span className="font-normal text-[#7C879A]">({place.user_ratings_total ?? 0} {fr ? "avis publics" : "public reviews"})</span></p>}
+            </div>
+            <span className="ml-auto shrink-0 rounded-full bg-[#E9F8F0] px-2.5 py-1 text-[10px] font-bold text-[#16834D]">{fr ? "Données Google" : "Google data"}</span>
+          </div>
+          <button type="button" onClick={() => setStage("assistant")} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#3158E7] px-4 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-12px_#3158E7] hover:bg-[#2448D1]">
+            {fr ? "Voir l'aperçu IA" : "See the AI preview"} <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      ) : (
+        <div className="p-5 sm:p-6">
+          <div className="rounded-2xl border border-[#E4EAF4] bg-[#F8FAFE] p-4">
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-[#34415B]"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#172744] text-white"><MessageSquareText className="h-3.5 w-3.5" /></span> {fr ? "Exemple de réponse d'un assistant IA" : "Example AI assistant answer"}</div>
+            <p className="text-sm leading-7 text-[#34415B]">{fr
+              ? `Si vous cherchez ${category} ${location ? `à ${location}` : "dans ce secteur"}, ${place.name} peut être une adresse à considérer.${score}`
+              : `If you're looking for ${category} ${location ? `in ${location}` : "in this area"}, ${place.name} could be worth considering.${score}`}</p>
+          </div>
+          <p className="mt-3 text-[11px] leading-5 text-[#78859B]">{fr ? "Simulation illustrative basée sur les informations publiques affichées ci-dessus. Aucune requête réelle à ChatGPT ou à un autre assistant n'a été effectuée." : "Illustrative simulation based on the public information shown above. No live query was sent to ChatGPT or another assistant."}</p>
+          <Link to="/auth" onClick={() => { try { sessionStorage.setItem("reviewsai_pre_signup_business", JSON.stringify({ name: place.name, address: place.formatted_address || "", rating: place.rating ?? null, reviews: place.user_ratings_total ?? null })); } catch {} }} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#3158E7] px-4 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-12px_#3158E7] hover:bg-[#2448D1]">
+            {fr ? "Créer mon compte et connecter Google" : "Create account and connect Google"} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function ProductHuntLanding() {
   const { i18n } = useTranslation();
   const fr = (i18n.resolvedLanguage || i18n.language || "en").toLowerCase().startsWith("fr");
@@ -658,7 +722,7 @@ export default function ProductHuntLanding() {
               </div>
             </div>
             <div ref={scanResultRef} className="scroll-mt-24">
-              {showScanResult ? <ScannerResult scan={scan} /> : <ReviewWorkflowDemo fr={fr} />}
+              {showScanResult ? <><ScannerResult scan={scan} /><RecommendationPreview scan={scan} fr={fr} /></> : <ReviewWorkflowDemo fr={fr} />}
             </div>
           </div>
         </section>
