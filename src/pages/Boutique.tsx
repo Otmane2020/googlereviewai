@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ShoppingBag, Sparkles, Truck, QrCode, Smartphone, Gift } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
-import plaqueFront from "@/assets/nfc-plaque-front.jpg";
+import { NfcPlaqueVisual } from "@/components/NfcPlaqueVisual";
 import qrStickerVitrine from "@/assets/qr-sticker-vitrine.png";
 
 export default function Boutique() {
@@ -76,7 +76,7 @@ export default function Boutique() {
             <span className="text-2xl font-bold">19,99 €</span>
           </div>
           <div className="aspect-square bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl mb-4 overflow-hidden">
-            <img src={plaqueFront} alt={T.nfcTitle} className="w-full h-full object-contain" />
+            <NfcPlaqueVisual en={Boolean(en)} alt={T.nfcTitle} />
           </div>
           <h2 className="text-xl font-bold mb-2">{T.nfcTitle}</h2>
           <p className="text-sm text-muted-foreground mb-4">
