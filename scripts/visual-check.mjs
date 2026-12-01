@@ -14,7 +14,7 @@ const french = (context) => context.addInitScript(() => {
 for (const [sizeName, width, height] of [["phone", 390, 844], ["desktop", 1440, 900]]) {
   const context = await browser.newContext({ viewport: { width, height }, locale: "fr-FR", reducedMotion: "reduce" });
   await french(context);
-  for (const [name, path] of [["home", "/"], ["auth", "/auth"]]) {
+  for (const [name, path] of [["home", "/"], ["auth", "/auth"], ["shell", "/boutique"]]) {
     const page = await context.newPage();
     page.on("pageerror", (e) => errors.push(`${name}/${sizeName}: ${e.message}`));
     try {
