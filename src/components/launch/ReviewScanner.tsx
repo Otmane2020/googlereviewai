@@ -21,7 +21,7 @@ const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
 const PUBLIC_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 const photoSrc = (ref: string) => `${FUNCTIONS_URL}/search-places?photo=${encodeURIComponent(ref)}&apikey=${encodeURIComponent(PUBLIC_KEY)}`;
 const IGNORED_TYPES = new Set(["point_of_interest", "establishment", "food", "store"]);
-const categoryOf = (types?: string[]) => {
+export const categoryOf = (types?: string[]) => {
   const type = (types || []).find((t) => !IGNORED_TYPES.has(t));
   return type ? type.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()) : "";
 };
