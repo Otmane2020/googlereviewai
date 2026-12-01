@@ -10,11 +10,11 @@ const corsHeaders = {
 
 // Shipping tiers (EUR cents). Country → tier index.
 const SHIPPING_TIERS = [
-  { amount: 0, label: "France — offerte (3-5j)" },
-  { amount: 699, label: "Europe proche (4-7j)" },
-  { amount: 999, label: "Europe étendue (5-10j)" },
-  { amount: 1499, label: "Amérique du Nord (7-14j)" },
-  { amount: 1999, label: "Reste du monde (10-21j)" },
+  { amount: 0, label: "France — offerte (3-5j)", labelEn: "France — free (3-5 days)" },
+  { amount: 699, label: "Europe proche (4-7j)", labelEn: "Nearby Europe (4-7 days)" },
+  { amount: 999, label: "Europe étendue (5-10j)", labelEn: "Extended Europe (5-10 days)" },
+  { amount: 1499, label: "Amérique du Nord (7-14j)", labelEn: "North America (7-14 days)" },
+  { amount: 1999, label: "Reste du monde (10-21j)", labelEn: "Rest of world (10-21 days)" },
 ];
 
 const COUNTRY_TIER: Record<string, number> = {
@@ -24,9 +24,15 @@ const COUNTRY_TIER: Record<string, number> = {
   US: 3, CA: 3,
 };
 
-function shippingForCountry(country: string): { amount: number; label: string } {
+// Kept in sync with src/lib/currency.ts (edge functions run in an isolated
+// Deno runtime and can't import frontend code directly).
+const EUR_TO_USD_RATE = 1.08;
+
+function shippingForCountry(country: string, currency: "eur" | "usd"): { amount: number; label: string } {
   const idx = COUNTRY_TIER[country?.toUpperCase()] ?? 4;
-  return SHIPPING_TIERS[idx];
+  const tier = SHIPPING_TIERS[idx];
+  const amount = currency === "usd" ? Math.round(tier.amount * EUR_TO_USD_RATE) : tier.amount;
+  return { amount, label: currency === "usd" ? tier.labelEn : tier.label };
 }
 
 serve(async (req) => {
@@ -44,6 +50,7 @@ serve(async (req) => {
     const body = await req.json();
     const slug = String(body.slug || "").trim();
     const quantity = Math.max(1, Math.min(20, Number(body.quantity ?? 1)));
+    const currency: "eur" | "usd" = body.currency === "usd" ? "usd" : "eur";
     if (!slug) {
       return new Response(JSON.stringify({ error: "Produit invalide" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -97,9 +104,10 @@ serve(async (req) => {
       userId = data?.user?.id ?? null;
     }
 
-    const unitPrice = Number(product.price_eur);
+    const unitPriceEur = Number(product.price_eur);
+    const unitPrice = currency === "usd" ? Math.round(unitPriceEur * EUR_TO_USD_RATE * 100) / 100 : unitPriceEur;
     const subtotalCents = Math.round(unitPrice * 100) * quantity;
-    const ship = shippingForCountry(country);
+    const ship = shippingForCountry(country, currency);
     const shippingCents = ship.amount;
     const totalCents = subtotalCents + shippingCents;
     const amount = totalCents / 100;
@@ -116,7 +124,7 @@ serve(async (req) => {
       customer_email: email,
       customer_name: fullName,
       amount,
-      currency: "eur",
+      currency,
       status: "pending",
       order_type: "shop_product",
       shipping_address: shippingAddress,
@@ -158,7 +166,7 @@ serve(async (req) => {
 
     const pi = await stripe.paymentIntents.create({
       amount: totalCents,
-      currency: "eur",
+      currency,
       customer: customerId,
       receipt_email: email,
       shipping: { name: fullName, phone, address: { line1, line2, city, postal_code, country } },
@@ -180,6 +188,7 @@ serve(async (req) => {
       clientSecret: pi.client_secret,
       publishableKey,
       amount,
+      currency,
       subtotal: subtotalCents / 100,
       shipping_cost: shippingCents / 100,
       shipping_label: ship.label,

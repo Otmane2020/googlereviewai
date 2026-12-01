@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { SHOP_IMAGES } from "@/assets/shop";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { eurToUsd, formatPrice } from "@/lib/currency";
 
 // Per-platform destination config — what we need to program the NFC chip
 type PlatformField = {
@@ -261,7 +262,7 @@ export default function ShopProduct() {
   const steps = en ? [
     { icon: CreditCard, title: "Order", desc: "Pick your card and pay securely." },
     { icon: Wifi, title: "We program", desc: "We encode your link onto the NFC chip." },
-    { icon: Truck, title: "We ship", desc: "Free shipping in France, tracking included." },
+    { icon: Truck, title: "We ship", desc: "Worldwide shipping, tracking included." },
     { icon: Zap, title: "Tap & go", desc: "Customers tap their phone — instant action." },
   ] : [
     { icon: CreditCard, title: "Commandez", desc: "Choisissez votre carte et payez en sécurité." },
@@ -273,7 +274,7 @@ export default function ShopProduct() {
   const faq = en ? [
     { q: "How does NFC work?", a: "Modern smartphones detect the chip when the phone is near the card — your link opens instantly. No app required." },
     { q: "Can I change the destination later?", a: "Yes. From your Reviews AI dashboard, you can update the link at any time without re-ordering." },
-    { q: "Shipping time?", a: "France: 3-5 business days, free. Europe: 4-7 days. Rest of the world: up to 21 days." },
+    { q: "Shipping time?", a: "North America: 7-14 business days. Rest of the world: up to 21 days." },
     { q: "Is it waterproof?", a: "The card is splash resistant. Avoid prolonged immersion." },
   ] : [
     { q: "Comment fonctionne la NFC ?", a: "Les smartphones récents détectent la puce dès que le téléphone est proche — votre lien s'ouvre immédiatement. Aucune application à installer." },
@@ -304,10 +305,12 @@ export default function ShopProduct() {
           offers: {
             "@type": "Offer",
             url: canonical,
-            priceCurrency: "EUR",
-            price: Number(product.price_eur).toFixed(2),
+            priceCurrency: en ? "USD" : "EUR",
+            price: en ? eurToUsd(Number(product.price_eur)).toFixed(2) : Number(product.price_eur).toFixed(2),
             availability: "https://schema.org/InStock",
-            shippingDetails: { "@type": "OfferShippingDetails", shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" } },
+            shippingDetails: en
+              ? { "@type": "OfferShippingDetails", shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" } }
+              : { "@type": "OfferShippingDetails", shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" } },
           },
           aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "127" },
         })}</script>
@@ -364,10 +367,10 @@ export default function ShopProduct() {
               </div>
 
               <div className="flex items-baseline gap-3 mb-5">
-                <span className="text-4xl font-bold">{Number(product.price_eur).toFixed(2)} €</span>
+                <span className="text-4xl font-bold">{formatPrice(Number(product.price_eur), en)}</span>
                 {product.compare_at_price && (
                   <span className="text-lg text-muted-foreground line-through">
-                    {Number(product.compare_at_price).toFixed(2)} €
+                    {formatPrice(Number(product.compare_at_price), en)}
                   </span>
                 )}
               </div>
@@ -484,7 +487,7 @@ export default function ShopProduct() {
                   {paying ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Sparkles className="w-4 h-4 mr-2" />
-                      {en ? "Order now" : "Commander maintenant"} — {(product.price_eur * qty).toFixed(2)} €
+                      {en ? "Order now" : "Commander maintenant"} — {formatPrice(product.price_eur * qty, en)}
                     </>
                   )}
                 </Button>
@@ -493,7 +496,7 @@ export default function ShopProduct() {
               <div className="grid grid-cols-3 gap-2 mt-5 text-xs">
                 <div className="flex items-center gap-1.5 p-2 rounded-lg bg-muted/50">
                   <Truck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{en ? "Free FR ship" : "Livraison FR offerte"}</span>
+                  <span>{en ? "Ships worldwide" : "Livraison FR offerte"}</span>
                 </div>
                 <div className="flex items-center gap-1.5 p-2 rounded-lg bg-muted/50">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -606,7 +609,7 @@ export default function ShopProduct() {
               <Star className="w-5 h-5 text-amber-500 fill-amber-500 mb-2" />
               <p className="font-semibold text-sm">4.9/5 — 127 {en ? "reviews" : "avis"}</p>
               <p className="text-xs text-muted-foreground mt-1">
-                {en ? "Trusted by 1,200+ pros across Europe." : "Plébiscité par 1 200+ pros en Europe."}
+                {en ? "Trusted by 1,200+ pros worldwide." : "Plébiscité par 1 200+ pros en Europe."}
               </p>
             </Card>
             <Card className="p-5 rounded-2xl">
@@ -708,7 +711,7 @@ export default function ShopProduct() {
                 className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold shadow-xl shadow-amber-500/20"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                {en ? `Order for ${Number(product.price_eur).toFixed(2)} €` : `Commander pour ${Number(product.price_eur).toFixed(2)} €`}
+                {en ? `Order for ${formatPrice(Number(product.price_eur), true)}` : `Commander pour ${formatPrice(Number(product.price_eur), false)}`}
               </Button>
             </div>
           </section>

@@ -7,19 +7,22 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Shipping prices per country (EUR)
-const SHIPPING_RATES: Record<string, { amount: number; label: string }> = {
-  FR: { amount: 399, label: "Livraison France (3-5 jours)" },
-  BE: { amount: 699, label: "Livraison Belgique" },
-  LU: { amount: 699, label: "Livraison Luxembourg" },
-  CH: { amount: 999, label: "Livraison Suisse" },
-  DE: { amount: 799, label: "Livraison Allemagne" },
-  ES: { amount: 799, label: "Livraison Espagne" },
-  IT: { amount: 799, label: "Livraison Italie" },
-  GB: { amount: 999, label: "Livraison Royaume-Uni" },
-  US: { amount: 1499, label: "Livraison USA" },
-  CA: { amount: 1499, label: "Livraison Canada" },
-  INTL: { amount: 1999, label: "Livraison Internationale" },
+// Shipping prices per country (EUR cents). Converted to USD cents when the
+// buyer's currency is USD. Kept in sync with src/lib/currency.ts.
+const EUR_TO_USD_RATE = 1.08;
+
+const SHIPPING_RATES: Record<string, { amount: number; label: string; labelEn: string }> = {
+  FR: { amount: 399, label: "Livraison France (3-5 jours)", labelEn: "France shipping (3-5 days)" },
+  BE: { amount: 699, label: "Livraison Belgique", labelEn: "Belgium shipping" },
+  LU: { amount: 699, label: "Livraison Luxembourg", labelEn: "Luxembourg shipping" },
+  CH: { amount: 999, label: "Livraison Suisse", labelEn: "Switzerland shipping" },
+  DE: { amount: 799, label: "Livraison Allemagne", labelEn: "Germany shipping" },
+  ES: { amount: 799, label: "Livraison Espagne", labelEn: "Spain shipping" },
+  IT: { amount: 799, label: "Livraison Italie", labelEn: "Italy shipping" },
+  GB: { amount: 999, label: "Livraison Royaume-Uni", labelEn: "UK shipping" },
+  US: { amount: 1499, label: "Livraison USA", labelEn: "US shipping" },
+  CA: { amount: 1499, label: "Livraison Canada", labelEn: "Canada shipping" },
+  INTL: { amount: 1999, label: "Livraison Internationale", labelEn: "International shipping" },
 };
 
 const ALLOWED_COUNTRIES = [
@@ -55,15 +58,18 @@ serve(async (req) => {
     const body = await req.json();
     const quantity = Math.max(1, Math.min(50, Number(body.quantity ?? 1)));
     const businessId: string | null = body.business_id ?? null;
+    const currency: "eur" | "usd" = body.currency === "usd" ? "usd" : "eur";
+    const isEn = currency === "usd";
 
     // Build shipping options - all allowed countries with their flat rate
     const shippingOptions = ALLOWED_COUNTRIES.map((code) => {
       const rate = SHIPPING_RATES[code] ?? SHIPPING_RATES.INTL;
+      const amount = isEn ? Math.round(rate.amount * EUR_TO_USD_RATE) : rate.amount;
       return {
         shipping_rate_data: {
           type: "fixed_amount" as const,
-          fixed_amount: { amount: rate.amount, currency: "eur" },
-          display_name: `${code} - ${rate.label}`,
+          fixed_amount: { amount, currency },
+          display_name: `${code} - ${isEn ? rate.labelEn : rate.label}`,
           delivery_estimate: {
             minimum: { unit: "business_day" as const, value: 3 },
             maximum: { unit: "business_day" as const, value: 14 },
@@ -73,12 +79,13 @@ serve(async (req) => {
     });
 
     // Pre-create order
-    const unitPrice = 19.99;
+    const unitPriceEur = 19.99;
+    const unitPrice = isEn ? Math.round(unitPriceEur * EUR_TO_USD_RATE * 100) / 100 : unitPriceEur;
     const { data: order, error: orderErr } = await supabase.from("orders").insert({
       user_id: userId,
       customer_email: userEmail,
       amount: unitPrice * quantity,
-      currency: "eur",
+      currency,
       status: "pending",
       order_type: "nfc_card",
       business_id: businessId,
@@ -90,23 +97,25 @@ serve(async (req) => {
     }
     await supabase.from("order_items").insert({
       order_id: order.id,
-      product_name: "Carte NFC Starlinko (avis Google)",
+      product_name: isEn ? "Reviews AI NFC Card (Google reviews)" : "Carte NFC Reviews AI (avis Google)",
       product_key: "nfc_card",
       price: unitPrice,
       quantity,
     });
 
-    const origin = req.headers.get("origin") || "https://starlinko.app";
+    const origin = req.headers.get("origin") || "https://reviewsai.store";
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       customer_email: userEmail,
       line_items: [{
         price_data: {
-          currency: "eur",
+          currency,
           unit_amount: Math.round(unitPrice * 100),
           product_data: {
-            name: "Carte NFC Starlinko",
-            description: "Carte NFC personnalisée pour collecter des avis Google en 1 tap.",
+            name: isEn ? "Reviews AI NFC Card" : "Carte NFC Reviews AI",
+            description: isEn
+              ? "Custom NFC card to collect Google reviews in one tap."
+              : "Carte NFC personnalisée pour collecter des avis Google en 1 tap.",
           },
         },
         quantity,
