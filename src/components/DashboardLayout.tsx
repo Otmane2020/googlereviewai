@@ -93,8 +93,8 @@ const RankiSidebar = () => {
           className={({ isActive }) =>
             `flex items-center gap-3 ${
               isActive
-                ? "bg-primary/10 text-primary font-semibold rounded-xl"
-                : "text-foreground/80 hover:bg-muted hover:text-foreground"
+                ? "cm-grad font-bold rounded-xl shadow-[0_8px_22px_rgba(37,99,235,0.28)]"
+                : "text-[#a9b8d6] hover:bg-primary/10 hover:text-foreground"
             }`
           }
         >
@@ -103,7 +103,7 @@ const RankiSidebar = () => {
             <>
               <span className="flex-1 truncate">{item.label}</span>
               {item.badge && (
-                <span className="px-1.5 py-0.5 text-[9px] font-bold rounded bg-primary text-primary-foreground">
+                <span className="cm-pro">
                   {item.badge}
                 </span>
               )}
@@ -116,7 +116,7 @@ const RankiSidebar = () => {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="border-b border-sidebar-border bg-card">
+      <SidebarHeader className="border-b border-sidebar-border">
         <div className="flex items-center justify-between px-1 py-2">
           {!collapsed ? (
             <RankiLogo className="text-sidebar-foreground" />

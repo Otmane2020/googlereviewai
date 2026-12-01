@@ -46,7 +46,7 @@ export const MobileBottomNav = () => {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-card/96 backdrop-blur-xl border-t border-border/70 shadow-[0_-6px_28px_rgba(45,59,127,0.055)] safe-area-inset-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-white/10 bg-[#060a16]/95 backdrop-blur-xl safe-area-inset-bottom">
       <div className="flex items-center justify-around h-16 px-2">
         {navItems.map((item) => {
           const isActive = location.pathname === item.href;
@@ -59,7 +59,7 @@ export const MobileBottomNav = () => {
                 isPlus
                   ? ""
                   : isActive
-                    ? "text-primary"
+                    ? "text-sky-300 font-semibold"
                     : "text-muted-foreground hover:text-foreground"
               }`}
             >
