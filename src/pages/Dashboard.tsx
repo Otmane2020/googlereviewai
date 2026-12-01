@@ -68,6 +68,7 @@ const Dashboard = () => {
   const { handleOAuthCallback } = useGoogleOAuth();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [recentReviews, setRecentReviews] = useState<Review[]>([]);
+  const [reviewTrend, setReviewTrend] = useState<{ day: string; count: number; answered: number }[]>([]);
   const [stats, setStats] = useState({ total: 0, avgRating: 0, aiResponses: 0, pending: 0, businesses: 0, responseRate: 0 });
   const [primaryBusinessName, setPrimaryBusinessName] = useState<string | null>(null);
   const [allBusinesses, setAllBusinesses] = useState<{ id: string; name: string; google_place_id: string | null; profile_image_url: string | null; maps_url: string | null; address: string | null; rating: number | null; total_reviews: number | null; last_reviews_sync_status: string | null; last_reviews_sync_error: string | null; last_reviews_sync_at: string | null; last_google_reviews_total: number | null }[]>([]);
@@ -129,7 +130,7 @@ const Dashboard = () => {
     } catch (e) {
       console.error('[Tracking] Failed to track visit:', e);
     }
-  }, [user]);
+  }, [user, i18n.language]);
 
   // Handle Google OAuth callback - when user returns from Google with a code
   useEffect(() => {
@@ -249,6 +250,23 @@ const Dashboard = () => {
       return new Date(b.review_date).getTime() - new Date(a.review_date).getTime();
     });
     setRecentReviews(sortedReviews.slice(0, 5));
+
+    const trendDays = Array.from({ length: 14 }, (_, index) => {
+      const date = new Date();
+      date.setHours(0, 0, 0, 0);
+      date.setDate(date.getDate() - (13 - index));
+      const key = date.toISOString().slice(0, 10);
+      const dayReviews = scopedReviews.filter(review => {
+        const reviewDate = new Date(review.review_date);
+        return !Number.isNaN(reviewDate.getTime()) && reviewDate.toISOString().slice(0, 10) === key;
+      });
+      return {
+        day: date.toLocaleDateString(i18n.language?.startsWith("fr") ? "fr-FR" : "en-US", { day: "2-digit", month: "short" }),
+        count: dayReviews.length,
+        answered: dayReviews.filter(isAnswered).length,
+      };
+    });
+    setReviewTrend(trendDays);
 
     const localTotal = scopedReviews.length;
     const googleTotal = target?.total_reviews || 0;
@@ -734,6 +752,51 @@ const Dashboard = () => {
             <div className="text-2xl font-bold text-foreground">{stats.aiResponses}</div>
           </Link>
         </div>
+
+
+        {/* Real 14-day review activity, derived from the selected Google location's synced reviews. */}
+        <section className="reviewai-surface overflow-hidden p-4 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-primary">{i18n.language?.startsWith("fr") ? "Activité récente" : "Recent activity"}</p>
+              <h2 className="mt-1 text-base font-bold text-foreground">{i18n.language?.startsWith("fr") ? "Avis reçus · 14 derniers jours" : "Reviews received · last 14 days"}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{i18n.language?.startsWith("fr") ? "Basé sur les avis synchronisés de la fiche sélectionnée" : "Based on synced reviews for the selected location"}</p>
+            </div>
+            <div className="rounded-xl border border-primary/20 bg-primary/[.07] px-3 py-2">
+              <p className="text-[10px] font-semibold text-muted-foreground">{i18n.language?.startsWith("fr") ? "Total sur la période" : "Period total"}</p>
+              <p className="text-xl font-extrabold tabular-nums text-foreground">{reviewTrend.reduce((sum, day) => sum + day.count, 0)}</p>
+            </div>
+          </div>
+          {reviewTrend.some(day => day.count > 0) ? (
+            <div className="mt-5">
+              <div className="flex h-36 items-end gap-1.5 sm:gap-2" role="img" aria-label={i18n.language?.startsWith("fr") ? "Histogramme des avis quotidiens sur 14 jours" : "Daily review volume chart over 14 days"}>
+                {reviewTrend.map((day, index) => {
+                  const max = Math.max(1, ...reviewTrend.map(item => item.count));
+                  const height = Math.max(day.count > 0 ? 9 : 3, Math.round(day.count / max * 100));
+                  return (
+                    <div key={index} className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
+                      <span className="text-[10px] font-bold tabular-nums text-muted-foreground">{day.count || ""}</span>
+                      <div className="relative flex h-[100px] w-full items-end overflow-hidden rounded-t-md bg-primary/[.07]">
+                        <div className="w-full rounded-t-md bg-gradient-to-t from-blue-700 via-blue-500 to-sky-400 transition-all duration-500" style={{ height: `${height}%` }} title={`${day.day}: ${day.count} ${i18n.language?.startsWith("fr") ? "avis" : "reviews"}`} />
+                      </div>
+                      <span className={`text-[9px] tabular-nums ${index % 2 === 0 ? "text-muted-foreground" : "text-transparent sm:text-muted-foreground"}`}>{day.day}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/60 pt-3 text-[11px] text-muted-foreground">
+                <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-sm bg-blue-500" />{i18n.language?.startsWith("fr") ? "Avis synchronisés" : "Synced reviews"}</span>
+                <span>{reviewTrend.reduce((sum, day) => sum + day.answered, 0)} {i18n.language?.startsWith("fr") ? "avec réponse Google" : "with Google replies"}</span>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-5 flex min-h-32 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/20 px-4 text-center">
+              <TrendingUp className="h-6 w-6 text-primary/70" />
+              <p className="mt-2 text-sm font-semibold text-foreground">{i18n.language?.startsWith("fr") ? "Pas encore d'activité sur cette période" : "No activity in this period yet"}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{i18n.language?.startsWith("fr") ? "Synchronisez vos avis Google pour alimenter ce graphique." : "Sync your Google reviews to populate this chart."}</p>
+            </div>
+          )}
+        </section>
 
         {/* GMB Performance Stats */}
         {user && hasGoogleConnected && (
