@@ -810,3 +810,73 @@ html, body {
     padding-bottom: max(5rem, env(safe-area-inset-bottom));
   }
 }
+
+
+/* Marketing-page surfaces and scanner controls use the same ClipMotion palette. */
+.reviewsai-launch header,
+.reviewsai-launch header nav,
+.reviewsai-launch header .bg-white\/95,
+.reviewsai-launch .reviewsai-menu-enter {
+  background: rgba(22, 12, 36, .94) !important;
+  border-color: rgba(196, 151, 235, .18) !important;
+  color: #f8efff !important;
+}
+.reviewsai-launch main > section {
+  background-color: #10091d !important;
+  background-image: none !important;
+}
+.reviewsai-launch main > section:first-child {
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(147, 63, 225, .25), transparent 48%),
+    radial-gradient(ellipse at 10% 70%, rgba(222, 69, 171, .12), transparent 52%),
+    linear-gradient(180deg, #180d29 0%, #10091d 100%) !important;
+}
+.reviewsai-launch main > section article,
+.reviewsai-launch main > section [class*="rounded-"][class*="border"] {
+  border-color: rgba(196, 151, 235, .18) !important;
+}
+.reviewsai-launch main > section article:not([class*="bg-[#142447]"]) {
+  background: linear-gradient(155deg, rgba(39, 23, 57, .94), rgba(22, 13, 36, .98)) !important;
+}
+.reviewsai-launch main > section [class*="bg-[#F"],
+.reviewsai-launch main > section [class*="bg-[#f"],
+.reviewsai-launch main > section [class*="bg-white"] {
+  background-color: rgba(38, 23, 55, .94) !important;
+  background-image: none !important;
+}
+.reviewsai-launch main > section [class*="bg-[#142447]"] {
+  background: linear-gradient(120deg, #472078, #28123d 58%, #42183f) !important;
+}
+.reviewsai-launch main > section [class*="text-[#"] {
+  color: #e7d9f4 !important;
+}
+.reviewsai-launch main > section [class*="text-[#3B54F5]"],
+.reviewsai-launch main > section [class*="text-[#5369C3]"] {
+  color: #d78aff !important;
+}
+.reviewsai-launch input#scanner-search {
+  background: transparent !important;
+  color: #fff !important;
+}
+.reviewsai-launch input#scanner-search::placeholder {
+  color: #b7a5cb !important;
+}
+.reviewsai-launch form[role="search"] > div {
+  background: rgba(31, 18, 46, .96) !important;
+  border-color: rgba(190, 130, 255, .36) !important;
+  box-shadow: 0 20px 50px -24px rgba(170, 72, 235, .5) !important;
+}
+.reviewsai-launch form[role="search"] ul {
+  background: #211431 !important;
+  border-color: rgba(190, 130, 255, .24) !important;
+  color: #f8efff !important;
+}
+.reviewsai-launch footer,
+.reviewsai-launch footer [class*="border-[#"] {
+  background: #10091d !important;
+  border-color: rgba(196, 151, 235, .16) !important;
+}
+.reviewsai-launch footer h3,
+.reviewsai-launch footer a {
+  color: #d8cce8 !important;
+}
