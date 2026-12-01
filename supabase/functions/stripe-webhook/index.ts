@@ -266,6 +266,12 @@ serve(async (req) => {
         if (userId && subscriptionId) {
           // Get subscription details
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+          if (subscription.status === "trialing") {
+            // Legacy checkout sessions may still contain an old trial. Cancel it rather than granting unpaid access.
+            await stripe.subscriptions.cancel(subscription.id);
+            console.warn("[StripeWebhook] Cancelled legacy unpaid trial:", subscription.id);
+            break;
+          }
           const best = pickBestItem(subscription);
           const priceId = best?.priceId || subscription.items.data[0]?.price.id;
           const config = best?.config;
@@ -365,6 +371,11 @@ serve(async (req) => {
       case "customer.subscription.updated": {
         const subscription = event.data.object as Stripe.Subscription;
         const customerId = subscription.customer as string;
+        if (subscription.status === "trialing") {
+          // No trial subscription should remain entitled after the paid-only change.
+          await stripe.subscriptions.cancel(subscription.id);
+          break;
+        }
 
         console.log("[customer.subscription.updated] Processing", { customerId });
 
