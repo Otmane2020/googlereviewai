@@ -221,7 +221,7 @@ const Auth = () => {
   ];
 
   return (
-    <div className="reviewai-flow min-h-screen flex flex-col lg:flex-row reviewai-wizard-bg">
+    <div className="reviewai-flow reviewai-flow-page min-h-screen flex flex-col lg:flex-row reviewai-wizard-bg">
       <Helmet>
         <title>{i18n.language?.startsWith("fr") ? "Connexion ou inscription | Reviews AI" : "Sign in or create your account | Reviews AI"}</title>
         <meta name="description" content="Access your Reviews AI account to manage AI review responses, local SEO and GEO ranking for your business." />
