@@ -11,7 +11,7 @@ import { BrandSparkle } from "@/components/BrandSparkle";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RankiPricingSection } from "@/components/ranki/RankiPricingSection";
 import { FAQSection } from "@/components/FAQSection";
-import { ScannerResult, ScannerSearch, useReviewScanner } from "@/components/launch/ReviewScanner";
+import { ScannerResult, ScannerSearch, categoryOf, useReviewScanner } from "@/components/launch/ReviewScanner";
 
 
 // The first fold is orchestrated in CSS, before hydration. Scroll reveals are
