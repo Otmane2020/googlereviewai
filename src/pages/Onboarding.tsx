@@ -356,7 +356,7 @@ const Onboarding = () => {
   })();
 
   return (
-    <div className="reviewai-flow min-h-screen reviewai-wizard-bg flex items-start justify-center px-4 py-5 sm:px-6 sm:py-10">
+    <div className="reviewai-flow reviewai-flow-page min-h-screen reviewai-wizard-bg flex items-start justify-center px-4 py-5 sm:px-6 sm:py-10">
       <div className="w-full max-w-[740px] space-y-5 sm:space-y-7">
         <header className="reviewai-surface px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-3">
           <RankiLogo className="text-foreground" />
