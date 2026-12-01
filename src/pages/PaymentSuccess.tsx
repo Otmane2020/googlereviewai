@@ -72,7 +72,7 @@ const PaymentSuccess = () => {
   }, [clearCart, user, retryKey, isOnboardingPayment]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+    <div className="reviewai-flow min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md w-full text-center bg-card rounded-3xl p-8 shadow-lg border">
         {status === "processing" ? (
           <>
@@ -89,7 +89,7 @@ const PaymentSuccess = () => {
               Nous n'avons pas encore pu confirmer votre abonnement auprès de Stripe.
               Si le paiement a été effectué, ne recommencez pas le paiement : réessayez la vérification.
             </p>
-            <Button onClick={() => { setStatus("processing"); setRetryKey(k => k + 1); }} className="w-full h-12">
+            <Button onClick={() => { setStatus("processing"); setRetryKey(k => k + 1); }} className="reviewai-flow-cta w-full h-12">
               Vérifier à nouveau
             </Button>
             <Button variant="ghost" onClick={() => navigate("/onboarding?step=plan")} className="w-full mt-2">
@@ -107,7 +107,7 @@ const PaymentSuccess = () => {
                 ? `Votre plan ${planName} est actif. Vos crédits ont été ajoutés.`
                 : "Votre abonnement sera activé d'ici quelques instants."}
             </p>
-            <Button onClick={() => navigate("/dashboard")} className="w-full h-12">
+            <Button onClick={() => navigate("/dashboard")} className="reviewai-flow-cta w-full h-12">
               Aller au tableau de bord
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
