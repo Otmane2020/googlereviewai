@@ -248,7 +248,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
         onInteractOutside={locked ? (event) => event.preventDefault() : undefined}
         onEscapeKeyDown={locked ? (event) => event.preventDefault() : undefined}
         className={
-          "w-[calc(100vw-1rem)] max-w-[1024px] max-h-[92dvh] overflow-y-auto p-0 gap-0 rounded-2xl sm:rounded-3xl bg-background shadow-2xl border border-border/70 " +
+          "reviewai-flow w-[calc(100vw-1rem)] max-w-[1024px] max-h-[92dvh] overflow-y-auto p-0 gap-0 rounded-2xl sm:rounded-3xl bg-background shadow-2xl border border-border/70 " +
           (locked ? "[&>button.absolute]:hidden" : "")
         }
       >
@@ -365,7 +365,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
                     type="button"
                     onClick={() => handleCheckout(tier.key)}
                     disabled={Boolean(loadingKey) || loadingCredits || isCurrent}
-                    className="w-full h-11 mt-5 rounded-xl font-semibold gap-2"
+                    className="reviewai-flow-cta w-full h-11 mt-5 rounded-xl font-semibold gap-2"
                     variant={plan.highlight ? "default" : "outline"}
                   >
                     {isLoading
@@ -443,7 +443,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
               type="button"
               onClick={() => handleBuyCredits(selectedPack)}
               disabled={loadingCredits || Boolean(loadingKey)}
-              className="w-full sm:w-auto sm:min-w-72 rounded-xl h-11 font-semibold gap-2"
+              className="reviewai-flow-cta w-full sm:w-auto sm:min-w-72 rounded-xl h-11 font-semibold gap-2"
             >
               {loadingCredits
                 ? <Loader2 className="size-4 animate-spin" />
