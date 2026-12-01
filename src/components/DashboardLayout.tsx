@@ -313,9 +313,10 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
 
   // Access requires a verified active subscription, or a positive balance from a paid one-time credit pack.
   // A legacy free-plan selection or welcome-credit balance is never sufficient.
-  const hasPaidCreditBalance = !access?.planName && (
-    (access?.credits ?? 0) > 0 || (access?.agencyCredits ?? 0) > 0 || (access?.businessCredits ?? 0) > 0
-  );
+  const creditStatus = (access?.subscriptionStatus || "").toLowerCase();
+  const hasPaidCreditBalance = !access?.planName
+    && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
+    && (access?.credits ?? 0) > 0;
   const hasChosenPlan = isActivePaidPlan({
     plan_name: access?.planName,
     subscription_status: access?.subscriptionStatus,
