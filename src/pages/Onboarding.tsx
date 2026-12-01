@@ -31,7 +31,7 @@ const PLANS = [
     name: "Starter",
     monthly: "9,99€",
     yearly: "95,90€",
-    desc: "Réponses IA aux avis Google · 1 établissement ",
+    desc: "50 réponses IA par mois · 1 établissement",
   },
   {
     keyMonthly: "ranki_pro_monthly",
@@ -39,7 +39,7 @@ const PLANS = [
     name: "Pro",
     monthly: "49€",
     yearly: "470€",
-    desc: "Avis + SEO & GEO auto · 3 établissements",
+    desc: "Réponses IA illimitées + SEO & GEO · 3 établissements",
     highlight: true,
   },
   {
@@ -48,7 +48,7 @@ const PLANS = [
     name: "Business",
     monthly: "99€",
     yearly: "950,40€",
-    desc: "Tout illimité · multi-établissements",
+    desc: "Réponses IA illimitées · gestion multi-établissements",
   },
 ];
 
@@ -72,7 +72,6 @@ const Onboarding = () => {
   const [discoveredLocations, setDiscoveredLocations] = useState<{name: string; google_place_id: string; address: string | null; phone: string | null; website: string | null; profile_image_url?: string | null}[]>([]);
   const [locationLimit, setLocationLimit] = useState(1);
   const [step, setStep] = useState(0);
-  const [freeLoading, setFreeLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [hasGoogle, setHasGoogle] = useState(false);
   const [businesses, setBusinesses] = useState<{ id: string; name: string }[]>([]);
@@ -169,7 +168,7 @@ const Onboarding = () => {
     let active = true;
     (async () => {
       const [{ data: profile }, { data: biz }, { data: aiSettings }] = await Promise.all([
-        supabase.from("profiles").select("google_refresh_token,full_name,onboarding_completed,free_plan_selected_at,plan_name,subscription_status,current_period_end,trial_end")
+        supabase.from("profiles").select("google_refresh_token,full_name,onboarding_completed,free_plan_selected_at,plan_name,subscription_status,current_period_end,trial_end,credits")
           .eq("id", user.id).maybeSingle(),
         supabase.from("businesses").select("id,name,is_active").eq("user_id", user.id),
         supabase.from("ai_settings").select("user_id,signature,tone,include_signature").eq("user_id", user.id).maybeSingle(),
@@ -178,9 +177,8 @@ const Onboarding = () => {
       const managed = (biz || []).filter(b => b.is_active);
       // A checkout attempt is NOT a completed onboarding. Legacy accounts may
       // have onboarding_completed=true from an abandoned Stripe checkout.
-      const paid = isActivePaidPlan(profile);
-      const explicitFree = Boolean(profile?.onboarding_completed && profile?.free_plan_selected_at);
-      if ((paid || explicitFree) && managed.length > 0) {
+      const paid = isActivePaidPlan(profile) || (!profile?.plan_name && Number(profile?.credits ?? 0) > 0);
+      if (paid && managed.length > 0) {
         navigate("/dashboard", { replace: true });
         return;
       }
@@ -339,33 +337,6 @@ const Onboarding = () => {
     }
   };
 
-  const handleContinueFree = async () => {
-    if (!user || freeLoading || planLoading) return;
-    setFreeLoading(true);
-    try {
-      // This only records an explicit choice. The original welcome grant is
-      // lifetime-only and must never be reissued or reset by this action.
-      const { data, error } = await supabase.from("profiles")
-        .update({
-          free_plan_selected_at: new Date().toISOString(),
-          onboarding_completed: true,
-        })
-        .eq("id", user.id)
-        .select("id")
-        .maybeSingle();
-      if (error || !data) throw new Error(error?.message || "Unable to save free plan");
-      localStorage.removeItem("reviewsai_onboarding_step_" + user.id);
-      navigate("/dashboard", { replace: true });
-    } catch (error) {
-      toast({
-        title: isFrench ? "Erreur" : "Error",
-        description: error instanceof Error ? error.message : (isFrench ? "Impossible d'activer l'accès gratuit" : "Could not activate free access"),
-        variant: "destructive",
-      });
-    } finally {
-      setFreeLoading(false);
-    }
-  };
 
   const selectedBusiness = businesses.find(b => b.id === selectedBusinessId) || businesses[0];
   const smartBusinessName = shortReviewBrandName(selectedBusiness?.name);
@@ -699,30 +670,6 @@ const Onboarding = () => {
                       </button>
                     );
                   })}
-                </div>
-
-                <div className="reviewai-soft-card rounded-2xl p-4 sm:p-5 text-center space-y-3 border border-primary/15 bg-primary/[0.03]">
-                  <div className="space-y-1">
-                    <p className="font-bold text-foreground">
-                      {isFrench ? "Vous préférez essayer gratuitement ?" : "Prefer to try for free?"}
-                    </p>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
-                      {isFrench
-                        ? "3 crédits IA offerts une seule fois. Sans carte bancaire ni abonnement."
-                        : "3 complimentary AI credits, once per account. No card or subscription required."}
-                    </p>
-                  </div>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full sm:w-auto min-h-11 rounded-xl border-primary/35 font-semibold"
-                    onClick={handleContinueFree}
-                    disabled={freeLoading || planLoading !== null}
-                  >
-                    {freeLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-                    {isFrench ? "Continuer sans forfait — 3 crédits gratuits" : "Continue without a plan — 3 free credits"}
-                    {!freeLoading && <ArrowRight className="w-4 h-4 ml-2" />}
-                  </Button>
                 </div>
 
                 <div className="flex justify-start items-center border-t border-border/60 pt-5">
