@@ -24,15 +24,12 @@ const COUNTRY_TIER: Record<string, number> = {
   US: 3, CA: 3,
 };
 
-// Kept in sync with src/lib/currency.ts (edge functions run in an isolated
-// Deno runtime and can't import frontend code directly).
-const EUR_TO_USD_RATE = 1.08;
-
+// Same numeric amount for USD as EUR (no conversion) — only the currency
+// code changes, in sync with src/lib/currency.ts.
 function shippingForCountry(country: string, currency: "eur" | "usd"): { amount: number; label: string } {
   const idx = COUNTRY_TIER[country?.toUpperCase()] ?? 4;
   const tier = SHIPPING_TIERS[idx];
-  const amount = currency === "usd" ? Math.round(tier.amount * EUR_TO_USD_RATE) : tier.amount;
-  return { amount, label: currency === "usd" ? tier.labelEn : tier.label };
+  return { amount: tier.amount, label: currency === "usd" ? tier.labelEn : tier.label };
 }
 
 serve(async (req) => {
@@ -104,8 +101,7 @@ serve(async (req) => {
       userId = data?.user?.id ?? null;
     }
 
-    const unitPriceEur = Number(product.price_eur);
-    const unitPrice = currency === "usd" ? Math.round(unitPriceEur * EUR_TO_USD_RATE * 100) / 100 : unitPriceEur;
+    const unitPrice = Number(product.price_eur);
     const subtotalCents = Math.round(unitPrice * 100) * quantity;
     const ship = shippingForCountry(country, currency);
     const shippingCents = ship.amount;
