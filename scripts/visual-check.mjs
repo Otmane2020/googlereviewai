@@ -7,7 +7,7 @@ mkdirSync("shots", { recursive: true });
 const browser = await chromium.launch();
 const errors = [];
 const french = (context) => context.addInitScript(() => {
-  for (const key of ["reviewsai_explicit_language", "reviewsai_language", "i18nextLng", "language", "app_language", "reviews_ai_language"]) localStorage.setItem(key, "fr");
+  for (const key of ["app_language", "app_language_explicit", "i18nextLng"]) localStorage.setItem(key, "fr");
 });
 
 // Static pages
