@@ -16,7 +16,7 @@ serve(async (req) => {
 
   try {
     const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\\s+/i, "");
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
     if (!token || token === authHeader) {
       return new Response(JSON.stringify({ error: "Sign in and choose a paid plan to generate AI replies.", code: "PAYMENT_REQUIRED" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
