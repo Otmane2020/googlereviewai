@@ -255,10 +255,11 @@ const Dashboard = () => {
       const date = new Date();
       date.setHours(0, 0, 0, 0);
       date.setDate(date.getDate() - (13 - index));
-      const key = date.toISOString().slice(0, 10);
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
       const dayReviews = scopedReviews.filter(review => {
         const reviewDate = new Date(review.review_date);
-        return !Number.isNaN(reviewDate.getTime()) && reviewDate.toISOString().slice(0, 10) === key;
+        const reviewKey = `${reviewDate.getFullYear()}-${String(reviewDate.getMonth() + 1).padStart(2, "0")}-${String(reviewDate.getDate()).padStart(2, "0")}`;
+        return !Number.isNaN(reviewDate.getTime()) && reviewKey === key;
       });
       return {
         day: date.toLocaleDateString(i18n.language?.startsWith("fr") ? "fr-FR" : "en-US", { day: "2-digit", month: "short" }),
