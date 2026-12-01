@@ -94,7 +94,7 @@ export const RankiPricingSection = () => {
   };
 
   return (
-    <section id="pricing" className="py-20 sm:py-28 bg-background">
+    <section id="pricing" className="reviewai-flow py-14 sm:py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mx-auto text-center mb-10">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
@@ -112,7 +112,7 @@ export const RankiPricingSection = () => {
               type="button"
               onClick={() => setBilling("monthly")}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
-                billing === "monthly" ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:text-foreground"
+                billing === "monthly" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {isFrench ? "Mensuel" : "Monthly"}
@@ -121,7 +121,7 @@ export const RankiPricingSection = () => {
               type="button"
               onClick={() => setBilling("yearly")}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all inline-flex items-center gap-2 ${
-                billing === "yearly" ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:text-foreground"
+                billing === "yearly" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {isFrench ? "Annuel" : "Yearly"}
@@ -141,8 +141,8 @@ export const RankiPricingSection = () => {
                 key={p.name}
                 className={`relative rounded-2xl p-6 border transition-all ${
                   p.highlight
-                    ? "bg-foreground text-background border-foreground shadow-2xl scale-[1.02] md:scale-105"
-                    : "bg-card border-border hover:shadow-xl"
+                    ? "bg-[#10264a] text-foreground border-[#3b82f6] shadow-[0_20px_60px_rgba(37,99,235,0.2)] md:scale-[1.03]"
+                    : "bg-card border-border hover:border-primary/60 hover:shadow-xl"
                 }`}
               >
                 {p.highlight && (
@@ -151,10 +151,10 @@ export const RankiPricingSection = () => {
                   </div>
                 )}
 
-                <h3 className={`text-lg font-bold ${p.highlight ? "text-background" : "text-foreground"}`}>
+                <h3 className={`text-lg font-bold ${"text-foreground"}`}>
                   {p.name}
                 </h3>
-                <p className={`text-sm ${p.highlight ? "text-background/80" : "text-muted-foreground"}`}>
+                <p className={`text-sm ${p.highlight ? "text-foreground/75" : "text-muted-foreground"}`}>
                   {p.tagline}
                 </p>
 
@@ -162,7 +162,7 @@ export const RankiPricingSection = () => {
                   <span className={`text-4xl font-extrabold ${p.highlight ? "text-background" : "text-foreground"}`}>
                     {tier.price}
                   </span>
-                  <span className={`text-sm ${p.highlight ? "text-background/90" : "text-muted-foreground"}`}>
+                  <span className={`text-sm ${p.highlight ? "text-foreground/80" : "text-muted-foreground"}`}>
                     {tier.perMonth}
                   </span>
                 </div>
@@ -182,7 +182,7 @@ export const RankiPricingSection = () => {
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
                       <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${p.highlight ? "text-background" : "text-primary"}`} />
-                      <span className={p.highlight ? "text-background/95" : "text-foreground"}>{f}</span>
+                      <span className={p.highlight ? "text-foreground" : "text-foreground"}>{f}</span>
                     </li>
                   ))}
                 </ul>
@@ -190,8 +190,8 @@ export const RankiPricingSection = () => {
                 <div className="mt-7">
                   <Button
                     size="lg"
-                    variant={p.highlight ? "secondary" : "outline"}
-                    className="w-full font-semibold"
+                    variant="default"
+                    className="reviewai-flow-cta w-full font-semibold"
                     onClick={() => handleCta(p)}
                     disabled={isLoading}
                   >
