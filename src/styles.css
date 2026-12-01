@@ -612,8 +612,15 @@ button.reviewai-brand-gradient:active,
   color: var(--cm-hi);
 }
 
-@media (max-width: 420px) {
+@media (max-width: 350px) {
   .cm-steps li:not(.on) {
+    display: none;
+  }
+}
+
+/* Bars that also hold a language switcher only show the current step on phones. */
+@media (max-width: 520px) {
+  .cm-steps.cm-steps-compact li:not(.on) {
     display: none;
   }
 }

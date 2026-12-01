@@ -11,7 +11,8 @@ import { BrandSparkle } from "@/components/BrandSparkle";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RankiPricingSection } from "@/components/ranki/RankiPricingSection";
 import { FAQSection } from "@/components/FAQSection";
-import { ScannerResult, ScannerSearch, categoryOf, useReviewScanner } from "@/components/launch/ReviewScanner";
+import { ScannerSearch, useReviewScanner } from "@/components/launch/ReviewScanner";
+import { PreSignupFlow } from "@/components/launch/PreSignupFlow";
 
 
 // The first fold is orchestrated in CSS, before hydration. Scroll reveals are
@@ -532,69 +533,6 @@ const faqCopy = {
 };
 
 
-/** Guided pre-signup preview: real Google listing first, clearly labeled AI simulation second. */
-function RecommendationPreview({ scan, fr }: { scan: ReturnType<typeof useReviewScanner>; fr: boolean }) {
-  const place = scan.place;
-  if (!place) return null;
-  const category = categoryOf(place.types) || (fr ? "établissement local" : "local business");
-  const location = place.formatted_address?.split(",").slice(-2).join(",").trim();
-  const score = typeof place.rating === "number"
-    ? (fr ? ` Sa fiche affiche ${place.rating.toFixed(1)}/5 sur ${place.user_ratings_total ?? 0} avis publics.` : ` Its profile shows ${place.rating.toFixed(1)}/5 from ${place.user_ratings_total ?? 0} public reviews.`)
-    : "";
-  const [stage, setStage] = useState<"google" | "assistant">("google");
-  useEffect(() => { setStage("google"); }, [place.name]);
-  return (
-    <section className="mx-auto mt-5 w-full max-w-[600px] overflow-hidden rounded-[24px] border border-border bg-card shadow-[0_24px_70px_-38px_rgba(27,65,150,.35)]" aria-label={fr ? "Parcours de découverte ReviewsAI" : "ReviewsAI discovery journey"}>
-      <div className="border-b border-border px-5 py-4 sm:px-6">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[.13em] text-primary">{fr ? "Votre aperçu personnalisé" : "Your personalized preview"}</p>
-            <h3 className="mt-1 text-lg font-extrabold tracking-tight text-foreground">{fr ? "Voyez comment votre établissement peut être présenté" : "See how your business could be presented"}</h3>
-          </div>
-          <span className="rounded-full bg-primary/15 px-3 py-1 text-[10px] font-bold text-primary">2 {fr ? "étapes" : "steps"}</span>
-        </div>
-        <div className="cm-seg mt-4">
-          <button type="button" onClick={() => setStage("google")} aria-pressed={stage === "google"}>
-            {fr ? "Fiche Google réelle" : "Real Google profile"}
-          </button>
-          <button type="button" onClick={() => setStage("assistant")} aria-pressed={stage === "assistant"}>
-            {fr ? "Aperçu assistant IA" : "AI assistant preview"}
-          </button>
-        </div>
-      </div>
-      {stage === "google" ? (
-        <div className="p-5 sm:p-6">
-          <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary"><MapPin className="h-5 w-5" /></span>
-            <div className="min-w-0">
-              <p className="font-bold text-foreground">{place.name}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{[category, location].filter(Boolean).join(" · ")}</p>
-              {typeof place.rating === "number" && <p className="mt-2 text-sm font-semibold text-foreground">★ {place.rating.toFixed(1)} <span className="font-normal text-muted-foreground">({place.user_ratings_total ?? 0} {fr ? "avis publics" : "public reviews"})</span></p>}
-            </div>
-            <span className="ml-auto shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-400">{fr ? "Données Google" : "Google data"}</span>
-          </div>
-          <button type="button" onClick={() => setStage("assistant")} className="cm-btn mt-5">
-            {fr ? "Voir l'aperçu IA" : "See the AI preview"} <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      ) : (
-        <div className="p-5 sm:p-6">
-          <div className="rounded-2xl border border-border bg-card p-4">
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-foreground"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-white"><MessageSquareText className="h-3.5 w-3.5" /></span> {fr ? "Exemple de réponse d'un assistant IA" : "Example AI assistant answer"}</div>
-            <p className="text-sm leading-7 text-foreground">{fr
-              ? `Si vous cherchez ${category} ${location ? `à ${location}` : "dans ce secteur"}, ${place.name} peut être une adresse à considérer.${score}`
-              : `If you're looking for ${category} ${location ? `in ${location}` : "in this area"}, ${place.name} could be worth considering.${score}`}</p>
-          </div>
-          <p className="mt-3 text-[11px] leading-5 text-muted-foreground">{fr ? "Simulation illustrative basée sur les informations publiques affichées ci-dessus. Aucune requête réelle à ChatGPT ou à un autre assistant n'a été effectuée." : "Illustrative simulation based on the public information shown above. No live query was sent to ChatGPT or another assistant."}</p>
-          <Link to="/auth" onClick={() => { try { sessionStorage.setItem("reviewsai_pre_signup_business", JSON.stringify({ name: place.name, address: place.formatted_address || "", rating: place.rating ?? null, reviews: place.user_ratings_total ?? null })); } catch {} }} className="cm-btn mt-5">
-            {fr ? "Créer mon compte et connecter Google" : "Create account and connect Google"} <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
-    </section>
-  );
-}
-
 export default function ProductHuntLanding() {
   const { i18n } = useTranslation();
   const fr = (i18n.resolvedLanguage || i18n.language || "en").toLowerCase().startsWith("fr");
@@ -602,13 +540,6 @@ export default function ProductHuntLanding() {
   const landingRef = useLandingMotion(fr);
   const scan = useReviewScanner(fr);
   const showScanResult = Boolean(scan.place || scan.loadingPlace);
-  const scanResultRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // On phones the result sits under the search box: bring it into view.
-    if (showScanResult && window.matchMedia("(max-width: 1023px)").matches) {
-      scanResultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [showScanResult]);
   const nav = [
     { href: "#scan", label: fr ? "Analyse gratuite" : "Free scan" },
     { href: "#how-it-works", label: fr ? "Comment ça marche" : "How it works" },
@@ -646,6 +577,7 @@ export default function ProductHuntLanding() {
   return (
     <div ref={landingRef} className="reviewsai-launch min-h-screen overflow-x-hidden font-sans text-foreground">
       <style>{landingMotionStyles}</style>
+      {showScanResult && <PreSignupFlow scan={scan} fr={fr} />}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-card focus:p-3">
         {fr ? "Aller au contenu" : "Skip to content"}
       </a>
@@ -706,8 +638,8 @@ export default function ProductHuntLanding() {
                 {fr ? "Voir un exemple de réponse" : "See a sample reply"}
               </a>
             </div>
-            <div id="demo" ref={scanResultRef} className="scroll-mt-24">
-              {!showScanResult && (
+            <div id="demo" className="scroll-mt-24">
+              {(
                 <ul className="mb-4 flex flex-wrap justify-center gap-2" aria-label={fr ? "Points clés" : "Highlights"}>
                   {[
                     { icon: Sparkles, label: fr ? "Réponse en 10 secondes" : "Reply in 10 seconds" },
@@ -721,7 +653,7 @@ export default function ProductHuntLanding() {
                   ))}
                 </ul>
               )}
-              {showScanResult ? <><ScannerResult scan={scan} /><RecommendationPreview scan={scan} fr={fr} /></> : <ReviewWorkflowDemo fr={fr} />}
+              <ReviewWorkflowDemo fr={fr} />
             </div>
           </div>
         </section>

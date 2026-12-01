@@ -19,14 +19,14 @@ type Place = {
 
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
 const PUBLIC_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
-const photoSrc = (ref: string) => `${FUNCTIONS_URL}/search-places?photo=${encodeURIComponent(ref)}&apikey=${encodeURIComponent(PUBLIC_KEY)}`;
+export const photoSrc = (ref: string) => `${FUNCTIONS_URL}/search-places?photo=${encodeURIComponent(ref)}&apikey=${encodeURIComponent(PUBLIC_KEY)}`;
 const IGNORED_TYPES = new Set(["point_of_interest", "establishment", "food", "store"]);
 export const categoryOf = (types?: string[]) => {
   const type = (types || []).find((t) => !IGNORED_TYPES.has(t));
   return type ? type.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()) : "";
 };
 
-function GoogleStars({ value, size = "h-4 w-4" }: { value: number; size?: string }) {
+export function GoogleStars({ value, size = "h-4 w-4" }: { value: number; size?: string }) {
   return (
     <span className="inline-flex gap-0.5" aria-label={value.toFixed(1) + " / 5"}>
       {Array.from({ length: 5 }, (_, i) => (
@@ -320,7 +320,7 @@ export function ReviewScanner({ fr }: { fr: boolean }) {
 }
 
 /** Up to three real photos from the business's Google listing, laid out like Google's profile header. */
-function PhotoStrip({ refs, name }: { refs: string[]; name: string }) {
+export function PhotoStrip({ refs, name }: { refs: string[]; name: string }) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const usable = refs.filter((ref) => !failed[ref]).slice(0, 3);
   if (usable.length === 0) {
