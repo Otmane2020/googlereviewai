@@ -196,7 +196,7 @@ const Auth = () => {
 
       {/* Right panel */}
       <div className="flex-1 flex flex-col bg-transparent">
-        <div className="cm-header px-4 lg:hidden">
+        <div className="cm-header lg:hidden" style={{ paddingInline: 16 }}>
           <Link to="/" aria-label="Reviews AI"><RankiLogo showBadge={false} compactOnMobile /></Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher variant="dropdown" />
@@ -262,6 +262,10 @@ const Auth = () => {
             </Button>
 
             <p className="text-center text-sm text-muted-foreground">{t("auth.stripeNotice")}</p>
+
+            <ul className="cm-trust justify-center lg:hidden">
+              {benefits.slice(0, 3).map((benefit) => <li key={benefit}>{benefit}</li>)}
+            </ul>
 
             <p className="text-xs text-center text-muted-foreground">
               {t("auth.termsAgree")}{" "}

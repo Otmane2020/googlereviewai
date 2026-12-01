@@ -650,8 +650,8 @@ export default function ProductHuntLanding() {
         {fr ? "Aller au contenu" : "Skip to content"}
       </a>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#060a16]/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-3 px-4 sm:px-8">
-          <Link to="/" aria-label="ReviewsAI homepage" className="shrink-0 text-foreground"><RankiLogo /></Link>
+        <div className="mx-auto flex h-[60px] max-w-[1220px] items-center justify-between gap-2 px-4 sm:h-16 sm:gap-3 sm:px-8">
+          <Link to="/" aria-label="ReviewsAI homepage" className="shrink-0 text-foreground"><RankiLogo compactOnMobile /></Link>
           <nav className="hidden items-center gap-7 lg:flex" aria-label={fr ? "Navigation principale" : "Main navigation"}>
             {nav.map((item) => <a key={item.href} href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{item.label}</a>)}
           </nav>
@@ -661,7 +661,7 @@ export default function ProductHuntLanding() {
             <a href="#scan" className="cm-navbtn cm-on">{fr ? "Commencer" : "Get started"}</a>
             <button type="button" onClick={() => setMobileOpen((x) => !x)}
               aria-label={fr ? "Ouvrir le menu" : "Open menu"} aria-expanded={mobileOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground lg:hidden">
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-border text-foreground sm:flex lg:hidden">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
@@ -690,8 +690,8 @@ export default function ProductHuntLanding() {
               </h1>
               <p data-hero-item data-hero-order="2" className="cm-lead mx-auto mt-5 max-w-[515px] lg:mx-0">
                 {fr
-                  ? "ReviewsAI répond à chaque avis Google avec votre ton, 7 jours sur 7, et transforme cette activité en visibilité sur Google Maps et dans les réponses de ChatGPT. Vous n'intervenez que lorsqu'un avis a vraiment besoin de vous."
-                  : "ReviewsAI answers every Google review in your voice, 24/7, and turns that activity into visibility on Google Maps and in ChatGPT answers. You only step in when a review really needs you."}
+                  ? "ReviewsAI répond à chaque avis Google avec votre ton, 7 jours sur 7, et transforme cette activité en visibilité sur Google Maps et ChatGPT."
+                  : "ReviewsAI answers every Google review in your voice, 24/7, and turns that activity into visibility on Google Maps and ChatGPT."}
               </p>
               <div id="scan" data-hero-item data-hero-order="2" className="mx-auto mt-7 max-w-[560px] scroll-mt-24 lg:mx-0">
                 <ScannerSearch scan={scan} />
@@ -701,8 +701,26 @@ export default function ProductHuntLanding() {
                   <li key={item} data-hero-item>{item}</li>
                 ))}
               </ul>
+              <a href="#demo" data-hero-item className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-white lg:hidden">
+                <span className="cm-grad flex h-8 w-8 items-center justify-center rounded-full"><Play className="h-3.5 w-3.5 fill-white" /></span>
+                {fr ? "Voir un exemple de réponse" : "See a sample reply"}
+              </a>
             </div>
-            <div ref={scanResultRef} className="scroll-mt-24">
+            <div id="demo" ref={scanResultRef} className="scroll-mt-24">
+              {!showScanResult && (
+                <ul className="mb-4 flex flex-wrap justify-center gap-2" aria-label={fr ? "Points clés" : "Highlights"}>
+                  {[
+                    { icon: Sparkles, label: fr ? "Réponse en 10 secondes" : "Reply in 10 seconds" },
+                    { icon: Wand2, label: fr ? "Avec votre ton" : "In your voice" },
+                    { icon: CheckCheck, label: fr ? "Publié sur Google" : "Posted to Google" },
+                  ].map((chip) => (
+                    <li key={chip.label} className="inline-flex items-center gap-2 rounded-2xl border border-sky-300/25 bg-[#0e1628]/90 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-white">
+                      <span className="cm-grad flex h-7 w-7 items-center justify-center rounded-lg"><chip.icon className="h-3.5 w-3.5" /></span>
+                      {chip.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {showScanResult ? <><ScannerResult scan={scan} /><RecommendationPreview scan={scan} fr={fr} /></> : <ReviewWorkflowDemo fr={fr} />}
             </div>
           </div>
@@ -721,50 +739,54 @@ export default function ProductHuntLanding() {
         </section>
 
         <section className="pb-2 pt-10">
-          <div className="mx-auto grid max-w-[1200px] gap-5 px-5 sm:px-8 md:grid-cols-3">
+          <div className="mx-auto grid max-w-[1200px] gap-3 px-4 sm:px-8 md:grid-cols-3">
             {[
               { icon: Clock3, title: fr ? "Vous n'avez pas le temps" : "You don't have time", desc: fr ? "Entre les clients, l'équipe et la caisse, répondre aux avis passe toujours après. Les avis s'accumulent." : "Between customers, staff and the till, replying to reviews always comes last. They pile up." },
               { icon: MessageSquareText, title: fr ? "Vos clients le remarquent" : "Customers notice", desc: fr ? "Une fiche pleine d'avis sans réponse donne l'impression que personne n'écoute, surtout après un avis négatif." : "A profile full of unanswered reviews looks like nobody is listening, especially after a bad one." },
               { icon: TrendingUp, title: fr ? "Google et l'IA aussi" : "So do Google and AI", desc: fr ? "Google Maps et les assistants comme ChatGPT recommandent les établissements dont l'image en ligne est active et rassurante." : "Google Maps and assistants like ChatGPT lean toward businesses whose online presence looks active and trustworthy." },
             ].map((item, index) => (
-              <article key={item.title} data-motion="card" data-motion-delay={index * 65} className="cm-card p-6">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400"><item.icon className="h-5 w-5" /></span>
-                <h3 className="mt-6 text-lg font-extrabold tracking-tight text-foreground">{item.title}</h3>
-                <p className="mt-2 text-sm leading-[1.8] text-muted-foreground">{item.desc}</p>
+              <article key={item.title} data-motion="card" data-motion-delay={index * 65} className="cm-card flex gap-4 p-5">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400"><item.icon className="h-5 w-5" /></span>
+                <div>
+                  <h3 className="text-[17px] font-bold text-foreground">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="features" className="py-14 sm:py-24">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-            <div data-motion="section" className="mx-auto mb-12 max-w-[740px] text-center">
+        <section id="features" className="py-12 sm:py-24">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <div data-motion="section" className="mx-auto mb-8 max-w-[740px] text-center sm:mb-12">
               <span className="cm-eyebrow">{fr ? "VOTRE MISSION : ACCUEILLIR VOS CLIENTS" : "YOU RUN THE BUSINESS. WE ANSWER THE REVIEWS."}</span>
               <h2 className="cm-h2 mt-3">
                 {fr ? "Des réponses aux avis Google, sans y penser" : "Google review replies, without thinking about it"}
               </h2>
-              <p className="mt-5 text-base leading-8 text-muted-foreground">
+              <p className="mt-4 text-base leading-7 text-muted-foreground">
                 {fr ? "Connectez votre fiche une fois. ReviewsAI s'occupe du reste, avec votre ton et sous votre contrôle." : "Connect your profile once. ReviewsAI handles the rest, in your voice and under your control."}
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-3 md:grid-cols-3 md:gap-5">
               {features.map((feature, index) => (
-                <article key={feature.title} data-motion="card" data-motion-delay={index * 65} className="cm-card group p-6 transition-all hover:-translate-y-1 hover:border-sky-300/40">
-                  <span data-motion-icon className={"inline-flex h-12 w-12 items-center justify-center rounded-[15px] " + feature.bg + " " + feature.color}>
+                <article key={feature.title} data-motion="card" data-motion-delay={index * 65} className="cm-card group flex gap-4 p-5 transition-all hover:-translate-y-1 hover:border-sky-300/40 md:block md:p-6">
+                  <span data-motion-icon className={"inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] " + feature.bg + " " + feature.color}>
                     <feature.icon className="h-6 w-6" strokeWidth={1.9} />
                   </span>
-                  <h3 className="mt-8 text-xl font-extrabold tracking-[-0.03em] text-foreground">{feature.title}</h3>
-                  <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">{feature.desc}</p>
+                  <div>
+                    <h3 className="text-[17px] font-bold text-foreground md:mt-6 md:text-xl">{feature.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground md:mt-3">{feature.desc}</p>
+                  </div>
                 </article>
               ))}
             </div>
 
-            <div className="mt-5 grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
+            <div className="mt-3 grid gap-3 md:mt-5 md:gap-5 lg:grid-cols-[1.15fr_.85fr]">
               <article data-motion="card" className="relative overflow-hidden rounded-[28px] border border-sky-300/25 bg-[#12203f] p-7 text-white sm:p-10">
                 <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-primary/30 blur-[65px]" />
                 <span className="relative z-10 text-xs font-bold uppercase tracking-[.14em] text-sky-200">GOOGLE + CHATGPT</span>
-                <h3 className="relative z-10 mt-5 max-w-lg text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-[1.16] tracking-[-0.04em]">
+                <h3 className="relative z-10 mt-5 max-w-lg text-[clamp(1.5rem,3vw,2.2rem)] font-bold leading-[1.15]">
                   {fr ? "Soyez celui qu'on recommande." : "Be the one that gets recommended."}
                 </h3>
                 <p className="relative z-10 mt-4 max-w-lg text-sm leading-7 text-muted-foreground">
@@ -785,7 +807,7 @@ export default function ProductHuntLanding() {
               </article>
               <article data-motion="card" data-motion-delay="85" className="cm-card relative overflow-hidden p-7 sm:p-10" style={{ borderRadius: 28 }}>
                 <span className="text-xs font-bold uppercase tracking-[.14em] text-muted-foreground">{fr ? "UNE VRAIE IDENTITÉ" : "YOUR BRAND VOICE"}</span>
-                <h3 className="mt-5 text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-[1.16] tracking-[-0.04em] text-foreground">
+                <h3 className="mt-5 text-[clamp(1.5rem,3vw,2.2rem)] font-bold leading-[1.15] text-foreground">
                   {fr ? "Pas de réponse robotique." : "Never sound like a bot."}
                 </h3>
                 <p className="mt-4 text-sm leading-7 text-muted-foreground">
@@ -803,9 +825,9 @@ export default function ProductHuntLanding() {
           </div>
         </section>
 
-        <section id="how-it-works" className="py-14 sm:py-24">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-            <div data-motion="section" className="max-w-[650px]">
+        <section id="how-it-works" className="py-12 sm:py-24">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <div data-motion="section" className="mx-auto max-w-[650px] text-center">
               <span className="cm-eyebrow">{fr ? "TROIS ÉTAPES, UNE SEULE FOIS" : "SET IT UP ONCE"}</span>
               <h2 className="cm-h2 mt-3">
                 {fr ? "Comment automatiser vos réponses aux avis Google" : "How to put your Google review replies on autopilot"}
@@ -813,15 +835,15 @@ export default function ProductHuntLanding() {
             </div>
             <div className="relative mt-8 grid gap-3 md:grid-cols-3">
               {steps.map((step, index) => (
-                <article key={step.title} data-motion="card" data-motion-delay={index * 65} className="cm-card relative p-6">
-                  <span data-motion-icon className="cm-how-n mb-4">{index + 1}</span>
-                  <h3 className="text-lg font-extrabold tracking-tight text-foreground">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">{step.desc}</p>
+                <article key={step.title} data-motion="card" data-motion-delay={index * 65} className="cm-card relative p-5">
+                  <span data-motion-icon className="cm-how-n mb-3">{index + 1}</span>
+                  <h3 className="text-[17px] font-bold text-foreground">{step.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
                 </article>
               ))}
             </div>
-            <div data-scroll-extra className="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <div data-scroll-extra className="mt-6 flex items-start justify-center gap-2 text-center text-xs font-semibold text-muted-foreground">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
               {fr ? "Vous pouvez mettre en pause, modifier une réponse ou valider les avis critiques à tout moment." : "Pause anytime, edit any reply, or approve critical reviews yourself."}
             </div>
           </div>
@@ -840,8 +862,8 @@ export default function ProductHuntLanding() {
 
         {/* These editorial links connect high-intent search pages to the main product.
             Real content and clear answers, not thin keyword or doorway pages. */}
-        <section aria-labelledby="learn-reviewsai" className="py-14 sm:py-24">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <section aria-labelledby="learn-reviewsai" className="py-12 sm:py-24">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div data-motion="section" className="max-w-[780px]">
               <span className="cm-eyebrow">
                 {fr ? "GUIDES & CONSEILS" : "GUIDES & REAL-WORLD WORKFLOWS"}
@@ -855,7 +877,7 @@ export default function ProductHuntLanding() {
                   : "AI can draft a response, but a good reply still needs to address the customer's actual experience. Explore practical examples and clear guidelines."}
               </p>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <div className="mt-7 grid gap-3 md:grid-cols-2 md:gap-4">
               {[
                 {
                   to: "/google-review-response-generator",
@@ -882,10 +904,10 @@ export default function ProductHuntLanding() {
                   cta: fr ? "Checklist Google Business" : "Google Business checklist",
                 },
               ].map((item, index) => (
-                <article key={item.to} data-motion="card" data-motion-delay={(index % 2) * 85} className="cm-card group p-6 transition-colors hover:border-sky-300/40 sm:p-7">
-                  <h3 className="text-lg font-extrabold tracking-[-0.03em] text-foreground">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.description}</p>
-                  <Link to={item.to} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+                <article key={item.to} data-motion="card" data-motion-delay={(index % 2) * 85} className="cm-card group p-5 transition-colors hover:border-sky-300/40 sm:p-7">
+                  <h3 className="text-[17px] font-bold text-foreground">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                  <Link to={item.to} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
                     {item.cta} <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </article>
@@ -929,6 +951,7 @@ export default function ProductHuntLanding() {
             <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">
               {fr ? "Vos avis Google répondus automatiquement, pour être recommandé sur Google et ChatGPT." : "Your Google reviews answered automatically, so you get recommended on Google and in ChatGPT."}
             </p>
+            <div className="mt-4"><LanguageSwitcher /></div>
           </div>
           <div>
             <h3 className="mb-4 text-xs font-extrabold uppercase tracking-[.13em] text-foreground">{fr ? "Produit" : "Product"}</h3>
