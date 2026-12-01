@@ -1,7 +1,7 @@
 import { resolveEmailLang } from "./email-lang.ts";
 
 /**
- * Send the one-time free-tier upgrade email on reaching 0 credits.
+ * Send a one-time paid-credit exhaustion email when a prepaid balance reaches 0.
  * A database-level claim prevents duplicate sends across manual/cron workers.
  * Only invoke with the service-role Supabase client (the claim RPC is private).
  */
@@ -41,7 +41,7 @@ export async function sendFreeUpgradeEmail(
       body: JSON.stringify({
         email: profile.email,
         name: profile.full_name || "",
-        type: "free_limit_upgrade",
+        type: "credits_limit_upgrade",
         lang,
         user_id: userId,
       }),
@@ -53,8 +53,8 @@ export async function sendFreeUpgradeEmail(
 
     await supabase.from("notifications").insert({
       user_id: userId,
-      type: "free_credits_exhausted",
-      title: lang === "en" ? "Your free AI replies are used" : "Vos 3 réponses IA gratuites sont utilisées",
+      type: "ai_credits_exhausted",
+      title: lang === "en" ? "Your AI credits are exhausted" : "Votre solde de crédits IA est épuisé",
       message: lang === "en"
         ? "Choose a plan to continue generating AI replies."
         : "Choisissez un abonnement pour continuer à générer des réponses IA.",
