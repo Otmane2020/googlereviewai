@@ -86,17 +86,26 @@ serve(async (req) => {
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const customers = await stripe.customers.list({ email: user.email, limit: 10 });
-    const isUsd = priceKey.endsWith("_usd");
-    const matchingCustomer = customers.data.find((customer) => {
-      const currency = String(customer.metadata?.currency || "").toLowerCase();
-      return currency === (isUsd ? "usd" : "eur");
-    });
-    let customerId = matchingCustomer?.id;
+    const targetCurrency = isUsd ? "usd" : "eur";
+    let customerId: string | undefined;
+
+    for (const candidate of customers.data) {
+      const declaredCurrency = String(candidate.metadata?.currency || "").toLowerCase();
+      if (declaredCurrency && declaredCurrency !== targetCurrency) continue;
+      const candidateSubscriptions = await stripe.subscriptions.list({
+        customer: candidate.id, status: "all", limit: 20,
+      });
+      const currencies = new Set(candidateSubscriptions.data.map((subscription) => subscription.currency));
+      if (currencies.size === 0 || currencies.has(targetCurrency)) {
+        customerId = candidate.id;
+        break;
+      }
+    }
 
     if (!customerId) {
       const customer = await stripe.customers.create({
         email: user.email,
-        metadata: { supabase_user_id: user.id, currency: isUsd ? "usd" : "eur" },
+        metadata: { supabase_user_id: user.id, currency: targetCurrency },
       });
       customerId = customer.id;
     }
