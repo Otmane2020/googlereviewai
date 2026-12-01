@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Star, Building2, TrendingUp, ChevronRight, RefreshCw, Loader2, MessageSquare, AlertCircle, CheckCircle2, Clock, ArrowUpRight, Percent, Link2, Smartphone, Sparkles, Pencil } from "lucide-react";
 import { BrandSparkle } from "@/components/BrandSparkle";
-import plaqueFront from "@/assets/nfc-plaque-front.jpg";
+import { NfcPlaqueVisual } from "@/components/NfcPlaqueVisual";
 
 interface Profile {
   id: string;
@@ -894,7 +894,7 @@ const Dashboard = () => {
         >
           <div className="flex items-center gap-4 p-4">
             <div className="w-20 h-20 rounded-xl bg-white border border-emerald-100 overflow-hidden flex-shrink-0 shadow-xs">
-              <img src={plaqueFront} alt="Plaque NFC + QR Google Avis" className="w-full h-full object-contain" />
+              <NfcPlaqueVisual en={Boolean(i18n.language?.startsWith("en"))} alt={i18n.language?.startsWith("en") ? "NFC plaque + Google review QR code" : "Plaque NFC + QR Google Avis"} />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">

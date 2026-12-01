@@ -8,7 +8,7 @@ import { Loader2, ShoppingCart, Smartphone, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import plaqueFront from "@/assets/nfc-plaque-front.jpg";
+import { NfcPlaqueVisual } from "@/components/NfcPlaqueVisual";
 
 export default function BoutiqueNFC() {
   const navigate = useNavigate();
@@ -73,7 +73,7 @@ export default function BoutiqueNFC() {
         </div>
 
         <div className="aspect-square bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl mb-5 overflow-hidden">
-          <img src={plaqueFront} alt={T.title} className="w-full h-full object-contain" />
+          <NfcPlaqueVisual en={Boolean(en)} alt={T.title} />
         </div>
 
         <div className="space-y-4">
