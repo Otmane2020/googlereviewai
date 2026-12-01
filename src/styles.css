@@ -574,3 +574,239 @@ html, body {
     animation: none;
   }
 }
+
+
+/* ClipMotion-inspired ReviewsAI design system: one violet-to-pink language
+   shared by the public site, guided setup, authentication and workspace. */
+.reviewai-flow,
+.reviewai-app-shell {
+  color-scheme: dark;
+  --background: 263 48% 6%;
+  --foreground: 270 35% 97%;
+  --card: 263 38% 10%;
+  --card-foreground: 270 35% 97%;
+  --popover: 263 38% 10%;
+  --popover-foreground: 270 35% 97%;
+  --primary: 276 91% 65%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 322 88% 63%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 264 28% 16%;
+  --muted-foreground: 265 18% 72%;
+  --accent: 290 88% 68%;
+  --accent-foreground: 0 0% 100%;
+  --border: 267 26% 23%;
+  --input: 267 26% 23%;
+  --ring: 280 92% 68%;
+  --sidebar-background: 263 44% 8%;
+  --sidebar-foreground: 270 30% 94%;
+  --sidebar-primary: 280 92% 68%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 267 30% 15%;
+  --sidebar-accent-foreground: 270 30% 96%;
+  --sidebar-border: 267 26% 20%;
+  --sidebar-ring: 280 92% 68%;
+}
+
+.reviewai-flow,
+.reviewai-app-shell {
+  background:
+    radial-gradient(110% 65% at 50% -18%, rgba(132, 54, 220, .30), transparent 66%),
+    radial-gradient(65% 48% at 100% 18%, rgba(229, 65, 169, .12), transparent 72%),
+    #10091d;
+  color: hsl(var(--foreground));
+}
+
+.reviewai-flow.reviewai-wizard-bg {
+  background:
+    radial-gradient(110% 65% at 50% -18%, rgba(132, 54, 220, .30), transparent 66%),
+    radial-gradient(65% 48% at 100% 18%, rgba(229, 65, 169, .12), transparent 72%),
+    #10091d;
+}
+
+.reviewai-flow .reviewai-surface,
+.reviewai-flow .reviewai-soft-card,
+.reviewai-app-shell .reviewai-surface,
+.reviewai-app-shell .reviewai-soft-card {
+  background: linear-gradient(155deg, rgba(38, 22, 57, .96), rgba(22, 13, 36, .98));
+  border-color: rgba(190, 130, 255, .18);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .24);
+}
+
+.reviewai-flow .reviewai-brand-gradient,
+.reviewai-app-shell .reviewai-brand-gradient {
+  background: linear-gradient(105deg, #7138f5 0%, #a34df4 54%, #ed58b4 100%);
+  color: #fff;
+}
+
+.reviewai-flow button.reviewai-brand-gradient,
+.reviewai-flow .reviewai-flow-cta,
+.reviewai-app-shell button.reviewai-brand-gradient {
+  border: 1px solid rgba(255, 190, 255, .24);
+  border-radius: 17px;
+  min-height: 54px;
+  background: linear-gradient(105deg, #7138f5 0%, #a34df4 54%, #ed58b4 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(153, 63, 225, .27), inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.reviewai-flow .reviewai-flow-plan {
+  border-color: rgba(190, 130, 255, .20);
+  background: linear-gradient(155deg, rgba(38, 22, 57, .96), rgba(22, 13, 36, .98));
+}
+.reviewai-flow .reviewai-flow-plan-featured {
+  border-color: #b65cf4;
+  background: linear-gradient(150deg, rgba(93, 42, 139, .62), rgba(35, 18, 54, .98));
+  box-shadow: 0 0 0 1px rgba(210, 115, 255, .2), 0 20px 52px rgba(153, 63, 225, .2);
+}
+.reviewai-flow .reviewai-flow-card-cta {
+  background: linear-gradient(105deg, #7138f5, #a34df4 54%, #ed58b4);
+  box-shadow: 0 9px 24px rgba(153, 63, 225, .25);
+}
+.reviewai-flow input,
+.reviewai-flow select,
+.reviewai-flow textarea {
+  background-color: rgba(20, 12, 32, .94);
+  border-color: rgba(190, 130, 255, .24);
+}
+.reviewai-flow :focus-visible,
+.reviewai-app-shell :focus-visible {
+  outline-color: #d477ff;
+}
+.reviewai-flow .reviewai-brand-line {
+  background: linear-gradient(90deg, #7138f5, #a34df4 55%, #ed58b4);
+}
+.reviewai-flow details {
+  border-color: rgba(190, 130, 255, .2);
+  background: rgba(25, 14, 39, .82);
+}
+
+/* Auth and checkout inherit the same surfaces without changing their logic. */
+.reviewai-flow .bg-card {
+  background-color: hsl(var(--card));
+}
+.reviewai-flow .border-border,
+.reviewai-app-shell .border-border {
+  border-color: hsl(var(--border));
+}
+
+/* Workspace: dark plum surfaces, clear data hierarchy and violet-pink actions. */
+.reviewai-app-shell {
+  min-height: 100svh;
+}
+.reviewai-app-shell [data-sidebar="sidebar"] {
+  background: hsl(var(--sidebar-background));
+  border-color: hsl(var(--sidebar-border));
+}
+.reviewai-app-shell .bg-background {
+  background-color: transparent;
+}
+.reviewai-app-shell .bg-card {
+  background-color: hsl(var(--card));
+}
+.reviewai-app-shell .bg-muted\/30 {
+  background-color: rgba(255,255,255,.035);
+}
+.reviewai-app-shell .border-border {
+  border-color: hsl(var(--border));
+}
+.reviewai-app-shell .text-foreground {
+  color: hsl(var(--foreground));
+}
+.reviewai-app-shell .text-muted-foreground {
+  color: hsl(var(--muted-foreground));
+}
+.reviewai-app-shell .reviewai-brand-gradient {
+  border-radius: 18px;
+}
+.reviewai-app-shell main {
+  color: hsl(var(--foreground));
+}
+.reviewai-app-shell button,
+.reviewai-app-shell a {
+  -webkit-tap-highlight-color: transparent;
+}
+.reviewai-app-shell input,
+.reviewai-app-shell select,
+.reviewai-app-shell textarea {
+  color-scheme: dark;
+  font-size: 16px;
+}
+.reviewai-app-shell [data-sidebar="menu-button"][data-active="true"] {
+  background: linear-gradient(100deg, rgba(143, 73, 235, .22), rgba(230, 83, 180, .10));
+  color: #f7eaff;
+  box-shadow: inset 2px 0 #c66bff;
+}
+.reviewai-app-shell .bg-primary\/10 {
+  background-color: rgba(177, 91, 246, .14);
+}
+
+/* Public marketing keeps its existing content and SEO, while adopting the
+   same dark purple canvas, luminous gradients and glass-like cards. */
+.reviewsai-launch {
+  color-scheme: dark;
+  background:
+    radial-gradient(90% 55% at 50% -10%, rgba(128, 57, 214, .34), transparent 70%),
+    radial-gradient(65% 42% at 100% 24%, rgba(226, 65, 168, .15), transparent 72%),
+    #10091d !important;
+  color: #faf6ff !important;
+  --background: 263 48% 6%;
+  --foreground: 270 35% 97%;
+  --card: 263 38% 10%;
+  --card-foreground: 270 35% 97%;
+  --primary: 276 91% 65%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 264 28% 16%;
+  --muted-foreground: 265 18% 72%;
+  --border: 267 26% 23%;
+}
+.reviewsai-launch h1,
+.reviewsai-launch h2,
+.reviewsai-launch h3,
+.reviewsai-launch h4 {
+  color: #faf6ff;
+}
+.reviewsai-launch .bg-white,
+.reviewsai-launch [class~="bg-white"] {
+  background-color: rgba(35, 22, 51, .92) !important;
+}
+.reviewsai-launch [class*="bg-[#F"],
+.reviewsai-launch [class*="bg-[#f"],
+.reviewsai-launch [class*="bg-[#E"],
+.reviewsai-launch [class*="bg-[#e"] {
+  background-color: transparent !important;
+}
+.reviewsai-launch [class*="border-[#E"],
+.reviewsai-launch [class*="border-[#e"],
+.reviewsai-launch [class*="border-slate-"],
+.reviewsai-launch [class*="border-gray-"] {
+  border-color: rgba(196, 151, 235, .18) !important;
+}
+.reviewsai-launch [class*="text-[#1"],
+.reviewsai-launch [class*="text-[#2"],
+.reviewsai-launch [class*="text-[#3"],
+.reviewsai-launch [class*="text-slate-"],
+.reviewsai-launch [class*="text-gray-"] {
+  color: #d8cce8 !important;
+}
+.reviewsai-launch a:hover {
+  color: #f08ad0;
+}
+.reviewsai-launch button[class*="bg-[#"],
+.reviewsai-launch a[class*="bg-[#"] {
+  background-image: linear-gradient(105deg, #7138f5 0%, #a34df4 54%, #ed58b4 100%) !important;
+  color: #fff !important;
+  border-color: rgba(255,190,255,.24) !important;
+}
+.reviewsai-launch footer {
+  background: rgba(17, 10, 29, .92) !important;
+  border-color: rgba(196, 151, 235, .16) !important;
+}
+@media (max-width: 767px) {
+  .reviewai-app-shell {
+    min-height: 100svh;
+  }
+  .reviewai-app-shell main {
+    padding-bottom: max(5rem, env(safe-area-inset-bottom));
+  }
+}
