@@ -75,10 +75,16 @@ serve(async (req) => {
       limit: 10,
     });
 
-    // Find active or trialing subscription
+    // Only a paid active subscription grants access. Trials are not offered.
     const activeSubscription = subscriptions.data.find(
-      (sub: Stripe.Subscription) => sub.status === "active" || sub.status === "trialing"
+      (sub: Stripe.Subscription) => sub.status === "active"
     );
+    const legacyTrial = subscriptions.data.find((sub: Stripe.Subscription) => sub.status === "trialing");
+    if (legacyTrial) {
+      await stripe.subscriptions.cancel(legacyTrial.id).catch((error) =>
+        console.error("[verify-subscription] Could not cancel legacy trial:", error)
+      );
+    }
 
     if (!activeSubscription) {
       // No active subscription - reset profile
@@ -101,28 +107,6 @@ serve(async (req) => {
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
-    }
-
-    // Check if trial has expired
-    if (activeSubscription.status === "trialing" && activeSubscription.trial_end) {
-      const trialEndDate = new Date(activeSubscription.trial_end * 1000);
-      if (trialEndDate < new Date()) {
-        // Trial expired
-        await supabaseAdmin
-          .from("profiles")
-          .update({
-            subscription_status: "trial_expired",
-          })
-          .eq("id", user.id);
-
-        return new Response(JSON.stringify({ 
-          valid: false, 
-          reason: "trial_expired",
-          message: "Votre essai gratuit a expiré"
-        }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
     }
 
     // Subscription is valid - pick the highest tier item when multiple exist
@@ -169,10 +153,8 @@ serve(async (req) => {
     const updatePayload: Record<string, unknown> = {
       plan_name: planInfo.name,
       plan_id: priceId,
-      subscription_status: activeSubscription.status === "trialing" ? "trial" : "active",
-      trial_end: activeSubscription.trial_end
-        ? new Date(activeSubscription.trial_end * 1000).toISOString()
-        : null,
+      subscription_status: "active",
+      trial_end: null,
       current_period_start: new Date(activeSubscription.current_period_start * 1000).toISOString(),
       current_period_end: new Date(activeSubscription.current_period_end * 1000).toISOString(),
       max_businesses: planInfo.maxBusinesses,
