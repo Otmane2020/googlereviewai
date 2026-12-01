@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { callOpenRouterWithFallback } from "../_shared/openrouter.ts";
 import { sendFreeUpgradeEmail } from "../_shared/free-upgrade.ts";
-import { hasUnlimitedAiReplies } from "../_shared/plan-access.ts";
+import { activePlanTier, hasUnlimitedAiReplies } from "../_shared/plan-access.ts";
 import { resolveReviewSignature, ensureReviewSignature } from "../_shared/review-signature.ts";
 import { originalGoogleReviewText, reviewOriginalLanguage, languageLabel } from "../_shared/content-language.ts";
 
@@ -162,8 +162,11 @@ serve(async (req) => {
     const lang = requestLanguage || profile?.preferred_language || "fr";
     const t = translations[lang as keyof typeof translations] || translations.fr;
 
+    const activeTier = activePlanTier(profile);
     const unlimitedReplies = hasUnlimitedAiReplies(profile);
-    if (!profile || (!unlimitedReplies && profile.credits < 1)) {
+    // A one-time paid credit pack can be used without a subscription, but an unpaid/trial/free profile cannot.
+    const paidCreditPack = !profile?.plan_name && Number(profile?.credits || 0) > 0;
+    if (!profile || (activeTier === "free" && !paidCreditPack) || (!unlimitedReplies && profile.credits < 1)) {
       if (profile) await sendFreeUpgradeEmail(supabase, userId, supabaseUrl, supabaseKey);
       return new Response(
         JSON.stringify({
