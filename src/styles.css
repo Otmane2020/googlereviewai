@@ -74,7 +74,7 @@
   --popover: 0 0% 100%;
   --popover-foreground: 226 38% 14%;
 
-  --primary: 232 90% 60%;
+  --primary: 214 95% 55%;
   --primary-foreground: 0 0% 100%;
 
   --secondary: 160 84% 39%;
@@ -91,7 +91,7 @@
 
   --border: 225 28% 91%;
   --input: 225 28% 91%;
-  --ring: 232 90% 60%;
+  --ring: 214 95% 55%;
 
   --radius: 1rem;
 
@@ -102,17 +102,17 @@
   --google-red: 4 90% 58%;
 
   /* Gradient variables */
-  --gradient-start: 232 90% 60%;
-  --gradient-end: 218 95% 57%;
+  --gradient-start: 214 95% 55%;
+  --gradient-end: 199 92% 48%;
 
   --sidebar-background: 0 0% 100%;
   --sidebar-foreground: 226 38% 14%;
-  --sidebar-primary: 232 90% 60%;
+  --sidebar-primary: 214 95% 55%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 232 90% 97%;
+  --sidebar-accent: 214 100% 96%;
   --sidebar-accent-foreground: 222 47% 11%;
   --sidebar-border: 225 28% 91%;
-  --sidebar-ring: 232 90% 60%;
+  --sidebar-ring: 214 95% 55%;
 }
 
 .dark {
@@ -125,7 +125,7 @@
   --popover: 222 47% 8%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 232 90% 60%;
+  --primary: 214 95% 55%;
   --primary-foreground: 0 0% 100%;
 
   --secondary: 160 84% 39%;
@@ -142,7 +142,7 @@
 
   --border: 217 33% 17%;
   --input: 217 33% 17%;
-  --ring: 232 90% 60%;
+  --ring: 214 95% 55%;
 
   --sidebar-background: 222 47% 6%;
   --sidebar-foreground: 210 40% 98%;
@@ -172,7 +172,7 @@
   }
 
   .reviewai-brand-gradient {
-    background: linear-gradient(112deg, #3346d9 0%, #3b54f5 60%, #477ff9 100%);
+    background: linear-gradient(105deg, #155eef 0%, #2678f5 58%, #0ea5e9 100%);
     color: #fff;
   }
 
@@ -251,7 +251,7 @@
 }
 
 @utility gradient-hero {
-  background: linear-gradient(142deg, #2437aa 0%, #3b54f5 55%, #437cf8 100%);
+  background: linear-gradient(135deg, #123fbd 0%, #1769ef 58%, #0ea5e9 100%);
 }
 
 @utility gradient-text {
@@ -365,7 +365,7 @@ html, body {
   --foreground: 226 38% 14%;
   --card: 0 0% 100%;
   --card-foreground: 226 38% 14%;
-  --primary: 232 90% 60%;
+  --primary: 214 95% 55%;
   --primary-foreground: 0 0% 100%;
   --muted: 225 40% 96%;
   --muted-foreground: 222 18% 42%;
