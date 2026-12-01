@@ -117,7 +117,7 @@ export const BusinessSubscriptionSelector = ({
             <DialogTitle>{isEN ? `Subscribe to ${moduleLabel}` : `S'abonner à ${moduleLabel}`}</DialogTitle>
             <DialogDescription>
               {t("Choisissez le nombre d'établissements à inclure.", "Choose the number of businesses to include.")}
-              <span className="font-medium text-foreground"> {t("29 €/mois par établissement.", "€29/month per business.")}</span>
+              <span className="font-medium text-foreground"> {t("29 €/mois par établissement.", "$29/month per business.")}</span>
             </DialogDescription>
           </DialogHeader>
 

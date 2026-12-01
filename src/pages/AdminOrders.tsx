@@ -157,8 +157,8 @@ export default function AdminOrders() {
                     ) : "—"}
                   </TableCell>
                   <TableCell className="text-xs">
-                    {Number(o.amount).toFixed(2)} €
-                    {Number(o.shipping_cost) > 0 && <div className="text-muted-foreground">+ {Number(o.shipping_cost).toFixed(2)} € liv.</div>}
+                    {Number(o.amount).toFixed(2)} {(o.currency || "eur").toUpperCase()}
+                    {Number(o.shipping_cost) > 0 && <div className="text-muted-foreground">+ {Number(o.shipping_cost).toFixed(2)} {(o.currency || "eur").toUpperCase()} liv.</div>}
                   </TableCell>
                   <TableCell>
                     <Select value={o.status} onValueChange={(v) => updateStatus(o.id, v)}>

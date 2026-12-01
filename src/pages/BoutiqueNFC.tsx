@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { NfcPlaqueVisual } from "@/components/NfcPlaqueVisual";
+import { formatPrice } from "@/lib/currency";
 
 export default function BoutiqueNFC() {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ export default function BoutiqueNFC() {
     back: "Shop", title: "NFC plaque + Google Review QR", qty: "Quantity",
     unit: "Unit price", q: "Quantity", ship: "Shipping", shipCalc: "Calculated at checkout",
     subtotal: "Subtotal", login: "Please sign in", error: "Error",
-    info: "🇫🇷 France: 3.99 € · 🇪🇺 Europe: 6.99–9.99 € · 🌍 International: 14.99–19.99 €",
+    info: `🇺🇸 North America: ${formatPrice(14.99, true)}–${formatPrice(19.99, true)} · 🌍 International: ${formatPrice(19.99, true)}`,
     info2: "Shipping address and exact method are selected on the next step (secure Stripe Checkout).",
     pay: "Pay", excl: "(excl. shipping)",
   } : {
@@ -43,7 +44,7 @@ export default function BoutiqueNFC() {
         return;
       }
       const { data, error } = await supabase.functions.invoke("create-nfc-checkout", {
-        body: { quantity },
+        body: { quantity, currency: en ? "usd" : "eur" },
       });
       if (error || !data?.url) {
         toast.error(data?.error || error?.message || T.error);
@@ -57,8 +58,10 @@ export default function BoutiqueNFC() {
     }
   };
 
-  const unit = 19.99;
-  const total = (unit * quantity).toFixed(2);
+  const unitEur = 19.99;
+  const totalEur = unitEur * quantity;
+  const unitDisplay = formatPrice(unitEur, Boolean(en));
+  const totalDisplay = formatPrice(totalEur, Boolean(en));
 
   return (
     <div className="container max-w-2xl mx-auto py-6 px-4">
@@ -89,10 +92,10 @@ export default function BoutiqueNFC() {
           </div>
 
           <div className="border-t pt-4 space-y-2 text-sm">
-            <div className="flex justify-between"><span>{T.unit}</span><span>19,99 €</span></div>
+            <div className="flex justify-between"><span>{T.unit}</span><span>{unitDisplay}</span></div>
             <div className="flex justify-between"><span>{T.q}</span><span>× {quantity}</span></div>
             <div className="flex justify-between text-muted-foreground"><span>{T.ship}</span><span>{T.shipCalc}</span></div>
-            <div className="flex justify-between text-lg font-bold pt-2 border-t"><span>{T.subtotal}</span><span>{total} €</span></div>
+            <div className="flex justify-between text-lg font-bold pt-2 border-t"><span>{T.subtotal}</span><span>{totalDisplay}</span></div>
           </div>
 
           <div className="text-xs text-muted-foreground bg-muted/40 p-3 rounded-lg">
@@ -102,7 +105,7 @@ export default function BoutiqueNFC() {
 
           <Button onClick={handleCheckout} disabled={loading} className="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-base">
             {loading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <ShoppingCart className="w-5 h-5 mr-2" />}
-            {T.pay} {total} € {T.excl}
+            {T.pay} {totalDisplay} {T.excl}
           </Button>
         </div>
       </Card>

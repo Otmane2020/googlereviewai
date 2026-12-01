@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { SHOP_IMAGES } from "@/assets/shop";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { formatPrice } from "@/lib/currency";
 
 type Product = {
   id: string;
@@ -42,11 +43,11 @@ export default function Shop() {
 
   const T = en ? {
     title: "Shop — Premium NFC plaques & cards | Reviews AI",
-    desc: "NFC plaques and cards to collect Google reviews, grow Instagram, TikTok, LinkedIn and more. Tap or scan, no app needed. Free shipping in France.",
+    desc: "NFC plaques and cards to collect Google reviews, grow Instagram, TikTok, LinkedIn and more. Tap or scan, no app needed. Worldwide shipping.",
     h1: "NFC Shop", subtitle: "Premium plaques & cards to collect reviews and grow your community.",
     plaques: "NFC Plaques", cards: "NFC Cards",
     promo: "Promo", from: "from",
-    f1: "Free France shipping", f2: "Secure Stripe payment", f3: "iOS & Android compatible",
+    f1: "Worldwide shipping", f2: "Secure Stripe payment", f3: "iOS & Android compatible",
     cta: "View product",
   } : {
     title: "Boutique — Plaques & Cartes NFC premium | Reviews AI",
@@ -91,10 +92,10 @@ export default function Shop() {
             ))}
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-xl font-bold">{Number(p.price_eur).toFixed(2)} €</span>
+            <span className="text-xl font-bold">{formatPrice(Number(p.price_eur), en)}</span>
             {p.compare_at_price && (
               <span className="text-sm text-muted-foreground line-through">
-                {Number(p.compare_at_price).toFixed(2)} €
+                {formatPrice(Number(p.compare_at_price), en)}
               </span>
             )}
           </div>
@@ -160,7 +161,7 @@ export default function Shop() {
                   <div className="flex items-end justify-between mb-4">
                     <h2 className="text-2xl font-bold">{T.plaques}</h2>
                     <span className="text-sm text-muted-foreground">
-                      {T.from} {Math.min(...plaques.map((p) => Number(p.price_eur))).toFixed(2)} €
+                      {T.from} {formatPrice(Math.min(...plaques.map((p) => Number(p.price_eur))), en)}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -174,7 +175,7 @@ export default function Shop() {
                   <div className="flex items-end justify-between mb-4">
                     <h2 className="text-2xl font-bold">{T.cards}</h2>
                     <span className="text-sm text-muted-foreground">
-                      {T.from} {Math.min(...cards.map((p) => Number(p.price_eur))).toFixed(2)} €
+                      {T.from} {formatPrice(Math.min(...cards.map((p) => Number(p.price_eur))), en)}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

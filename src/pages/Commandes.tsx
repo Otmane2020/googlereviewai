@@ -93,7 +93,7 @@ export default function Commandes() {
                   <div className="text-right">
                     <p className="font-bold text-lg">{Number(o.amount).toFixed(2)} {o.currency?.toUpperCase()}</p>
                     {Number(o.shipping_cost) > 0 && (
-                      <p className="text-xs text-muted-foreground">+ {Number(o.shipping_cost).toFixed(2)} € {T.shipping}</p>
+                      <p className="text-xs text-muted-foreground">+ {Number(o.shipping_cost).toFixed(2)} {o.currency?.toUpperCase()} {T.shipping}</p>
                     )}
                   </div>
                 </div>

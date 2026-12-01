@@ -13,9 +13,10 @@ interface InnerFormProps {
   amount: number;
   email: string;
   returnUrl: string;
+  currency?: "usd" | "eur";
 }
 
-const InnerPaymentForm = ({ amount, email, returnUrl }: InnerFormProps) => {
+const InnerPaymentForm = ({ amount, email, returnUrl, currency = "usd" }: InnerFormProps) => {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -64,10 +65,15 @@ const InnerPaymentForm = ({ amount, email, returnUrl }: InnerFormProps) => {
         )}
         {loading
           ? "Processing..."
-          : `Pay $${amount.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}`}
+          : currency === "eur"
+            ? `Pay ${amount.toLocaleString("fr-FR", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })} €`
+            : `Pay $${amount.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}`}
       </Button>
 
       <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
@@ -84,6 +90,7 @@ interface StripePaymentFormProps {
   amount: number;
   returnUrl: string;
   email: string;
+  currency?: "usd" | "eur";
 }
 
 const StripePaymentForm = ({
@@ -92,6 +99,7 @@ const StripePaymentForm = ({
   amount,
   returnUrl,
   email,
+  currency = "usd",
 }: StripePaymentFormProps) => {
   const stripePromise = useMemo(() => loadStripe(publishableKey), [publishableKey]);
 
@@ -104,7 +112,7 @@ const StripePaymentForm = ({
         locale: "en",
       }}
     >
-      <InnerPaymentForm amount={amount} email={email} returnUrl={returnUrl} />
+      <InnerPaymentForm amount={amount} email={email} returnUrl={returnUrl} currency={currency} />
     </Elements>
   );
 };

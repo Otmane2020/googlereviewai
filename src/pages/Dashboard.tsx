@@ -911,7 +911,7 @@ const Dashboard = () => {
               </div>
             </div>
             <div className="flex flex-col items-end gap-1 flex-shrink-0">
-              <span className="text-lg font-bold text-emerald-600">19,99 €</span>
+              <span className="text-lg font-bold text-emerald-600">{i18n.language?.startsWith("en") ? "$19.99" : "19,99 €"}</span>
               <ChevronRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </div>

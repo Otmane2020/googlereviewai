@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
 import { NfcPlaqueVisual } from "@/components/NfcPlaqueVisual";
 import qrStickerVitrine from "@/assets/qr-sticker-vitrine.png";
+import { formatPrice } from "@/lib/currency";
 
 export default function Boutique() {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ export default function Boutique() {
     tapNfc: "tap their phone (NFC)", or: " or ", scanQr: "scan the QR code", arrive: " — and land straight on your Google review form.",
     nfcF1: "Dual access: NFC + dynamic QR code",
     nfcF2: "Link editable anytime from Reviews AI",
-    nfcF3: "France shipping 3.99 € — International available",
+    nfcF3: `Worldwide shipping from ${formatPrice(3.99, true)}`,
     nfcF4: "3 designs (white, black, green)",
     freeBadge: "Free for everyone — limited time",
     free: "Free", qrAdh: "Printed adhesive QR code",
@@ -73,7 +74,7 @@ export default function Boutique() {
         <Card className="p-6 rounded-2xl border-2 hover:border-emerald-400 transition-all">
           <div className="flex items-center justify-between mb-3">
             <Badge className="bg-emerald-100 text-emerald-700">{T.flagship}</Badge>
-            <span className="text-2xl font-bold">19,99 €</span>
+            <span className="text-2xl font-bold">{formatPrice(19.99, Boolean(en))}</span>
           </div>
           <div className="aspect-square bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl mb-4 overflow-hidden">
             <NfcPlaqueVisual en={Boolean(en)} alt={T.nfcTitle} />

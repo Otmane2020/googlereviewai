@@ -14,6 +14,7 @@ import { SHOP_IMAGES } from "@/assets/shop";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import StripePaymentForm from "@/components/StripePaymentForm";
+import { eurToUsd, formatPrice } from "@/lib/currency";
 
 const COUNTRIES = [
   { code: "FR", name: "France" },
@@ -70,7 +71,7 @@ export default function ShopCheckout() {
   const [line2, setLine2] = useState("");
   const [city, setCity] = useState("");
   const [postal, setPostal] = useState("");
-  const [country, setCountry] = useState("FR");
+  const [country, setCountry] = useState(en ? "US" : "FR");
 
   // Payment state
   const [submitting, setSubmitting] = useState(false);
@@ -81,6 +82,7 @@ export default function ShopCheckout() {
     subtotal: number;
     shipping_cost: number;
     shipping_label: string;
+    currency: string;
   } | null>(null);
 
   useEffect(() => {
@@ -102,9 +104,10 @@ export default function ShopCheckout() {
     () => (product ? Number(product.price_eur) * quantity : 0),
     [product, quantity]
   );
+  const displaySubtotal = en ? eurToUsd(subtotal) : subtotal;
 
-  // Indicative shipping (server is source of truth)
-  const indicativeShipping = useMemo(() => {
+  // Indicative shipping in EUR (server is source of truth); converted for display when EN
+  const indicativeShippingEur = useMemo(() => {
     const tiers: Record<string, number> = {
       FR: 0, BE: 6.99, LU: 6.99, DE: 6.99, NL: 6.99,
       CH: 9.99, ES: 9.99, IT: 9.99, GB: 9.99, PT: 9.99, IE: 9.99, AT: 9.99, SE: 9.99, NO: 9.99, DK: 9.99, FI: 9.99, PL: 9.99, CZ: 9.99,
@@ -112,6 +115,7 @@ export default function ShopCheckout() {
     };
     return tiers[country] ?? 19.99;
   }, [country]);
+  const indicativeShipping = en ? eurToUsd(indicativeShippingEur) : indicativeShippingEur;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,6 +133,7 @@ export default function ShopCheckout() {
           quantity,
           email,
           config,
+          currency: en ? "usd" : "eur",
           shipping: { name, phone, line1, line2, city, postal_code: postal, country },
         },
       });
@@ -165,7 +170,12 @@ export default function ShopCheckout() {
   }
 
   const image = SHOP_IMAGES[product.slug];
-  const total = subtotal + (paymentData?.shipping_cost ?? indicativeShipping);
+  // Prefer server-confirmed amounts (already in the right currency) once available
+  const displaySubtotalFinal = paymentData?.subtotal ?? displaySubtotal;
+  const displayShipping = paymentData?.shipping_cost ?? indicativeShipping;
+  const total = paymentData?.amount ?? (displaySubtotalFinal + displayShipping);
+  const isUsd = (paymentData?.currency ?? (en ? "usd" : "eur")) === "usd";
+  const fmt = (n: number) => (isUsd ? `$${n.toFixed(2)}` : `${n.toFixed(2).replace(".", ",")} €`);
 
   return (
     <>
@@ -284,20 +294,20 @@ export default function ShopCheckout() {
                       </p>
                     )}
                   </div>
-                  <p className="font-semibold text-sm">{subtotal.toFixed(2)} €</p>
+                  <p className="font-semibold text-sm">{fmt(displaySubtotalFinal)}</p>
                 </div>
 
                 <div className="border-t pt-3 space-y-2 text-sm">
                   <div className="flex justify-between text-muted-foreground">
                     <span>{en ? "Subtotal" : "Sous-total"}</span>
-                    <span>{subtotal.toFixed(2)} €</span>
+                    <span>{fmt(displaySubtotalFinal)}</span>
                   </div>
                   <div className="flex justify-between text-muted-foreground">
                     <span>{en ? "Shipping" : "Livraison"}</span>
                     <span>
-                      {(paymentData?.shipping_cost ?? indicativeShipping) === 0
+                      {displayShipping === 0
                         ? (en ? "Free" : "Offerte")
-                        : `${(paymentData?.shipping_cost ?? indicativeShipping).toFixed(2)} €`}
+                        : fmt(displayShipping)}
                     </span>
                   </div>
                   {paymentData?.shipping_label && (
@@ -305,7 +315,7 @@ export default function ShopCheckout() {
                   )}
                   <div className="border-t pt-2 flex justify-between font-bold text-base">
                     <span>Total</span>
-                    <span>{total.toFixed(2)} €</span>
+                    <span>{fmt(total)}</span>
                   </div>
                 </div>
 
@@ -336,6 +346,7 @@ export default function ShopCheckout() {
                   publishableKey={paymentData.publishableKey}
                   amount={paymentData.amount}
                   email={email}
+                  currency={(paymentData.currency as "usd" | "eur") ?? (en ? "usd" : "eur")}
                   returnUrl={`${window.location.origin}/payment-success?order_id=${encodeURIComponent(slug || "")}`}
                 />
               </Card>
