@@ -356,7 +356,7 @@ const Onboarding = () => {
   })();
 
   return (
-    <div className="min-h-screen reviewai-wizard-bg flex items-start justify-center px-3 py-5 sm:px-6 sm:py-10">
+    <div className="reviewai-flow min-h-screen reviewai-wizard-bg flex items-start justify-center px-4 py-5 sm:px-6 sm:py-10">
       <div className="w-full max-w-[740px] space-y-5 sm:space-y-7">
         <header className="reviewai-surface px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-3">
           <RankiLogo className="text-foreground" />
@@ -650,11 +650,7 @@ const Onboarding = () => {
                         key={p.name}
                         onClick={() => handleChoosePlan(key)}
                         disabled={planLoading !== null}
-                        className={`relative text-left p-4 sm:p-5 rounded-[20px] border transition-all hover:-translate-y-0.5 disabled:opacity-60 ${
-                          p.highlight
-                            ? "border-primary/50 bg-primary/5 shadow-[0_8px_25px_rgba(59,84,245,0.08)] hover:bg-primary/10"
-                            : "border-border/80 bg-card hover:border-primary/40 hover:shadow-sm"
-                        }`}
+                        className={`reviewai-flow-plan ${p.highlight ? "reviewai-flow-plan-featured" : ""} disabled:opacity-60`}
                       >
                         {p.highlight && <span className="inline-flex mb-2 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold px-2.5 py-1">
                            {isFrench ? "Le plus choisi" : "Most popular"}
@@ -662,9 +658,11 @@ const Onboarding = () => {
                          <div className="font-bold">{p.name}</div>
                         <div className="text-2xl font-extrabold mt-2 tracking-tight">{price}<span className="text-xs font-normal text-muted-foreground">{period}</span></div>
                         <div className="text-xs text-muted-foreground mt-1">{description}</div>
-                        {planLoading === key && (
-                          <Loader2 className="w-4 h-4 animate-spin mt-2 text-primary" />
-                        )}
+                        <span className="reviewai-flow-card-cta">
+                          {planLoading === key
+                            ? <><Loader2 className="w-4 h-4 animate-spin" /> {isFrench ? "Connexion à Stripe…" : "Connecting to Stripe…"}</>
+                            : <>{isFrench ? "Choisir ce forfait" : "Choose this plan"} <ArrowRight className="w-4 h-4" /></>}
+                        </span>
                       </button>
                     );
                   })}
