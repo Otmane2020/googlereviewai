@@ -72,7 +72,7 @@ const PaymentSuccess = () => {
   }, [clearCart, user, retryKey, isOnboardingPayment]);
 
   return (
-    <div className="reviewai-flow min-h-screen flex items-center justify-center bg-background px-4">
+    <div className="reviewai-flow reviewai-flow-page min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md w-full text-center bg-card rounded-3xl p-8 shadow-lg border">
         {status === "processing" ? (
           <>
