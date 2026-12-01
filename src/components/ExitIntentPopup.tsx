@@ -95,10 +95,10 @@ export const ExitIntentPopup = () => {
         <div className="p-6 bg-card">
           {/* Offer */}
           <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 mb-5 text-center">
-            <p className="text-sm text-muted-foreground mb-1">Offer spéciale</p>
-            <p className="text-3xl font-bold text-foreground">2 mois GRATUITS</p>
+            <p className="text-sm text-muted-foreground mb-1">Avant de partir</p>
+            <p className="text-3xl font-bold text-foreground">Sans engagement</p>
             <p className="text-sm text-muted-foreground mt-1">
-              Essayez Reviews AI sans risque pendant 60 jours
+              Résiliable à tout moment, en un clic
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export const ExitIntentPopup = () => {
           {/* CTA */}
           <Button onClick={handleCTA} className="w-full" size="lg">
             <Gift className="w-5 h-5 mr-2" />
-            Démarrer mes 2 mois gratuits
+            Choisir mon offre
           </Button>
 
           {/* Trust */}

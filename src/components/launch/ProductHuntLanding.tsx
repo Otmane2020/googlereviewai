@@ -602,7 +602,7 @@ export default function ProductHuntLanding() {
           <nav className="reviewsai-menu-enter border-t border-white/10 bg-[#060a16] px-4 pb-5 pt-2 lg:hidden" aria-label="Mobile navigation">
             {nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-xl px-2 py-3 text-base font-semibold text-foreground">{item.label}</a>)}
             <div className="mt-2 px-2 sm:hidden"><LanguageSwitcher /></div>
-            <Link to="/auth" className="cm-btn mt-3">{fr ? "Commencer gratuitement" : "Start free"}</Link>
+            <Link to="/auth" className="cm-btn mt-3">{fr ? "Commencer" : "Get started"}</Link>
           </nav>
         )}
         <div aria-hidden="true" className="reviewsai-scroll-progress cm-grad pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left scale-x-0" />

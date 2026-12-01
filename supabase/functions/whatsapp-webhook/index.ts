@@ -75,7 +75,7 @@ serve(async (req) => {
 
         await sendWhatsAppReply(
           from,
-          `Super ! 🎉 Voici votre lien pour démarrer votre essai gratuit de 14 jours :\n\n👉 https://starlinko.app\n\nCreez votre compte en 2 minutes, connectez votre Google Business et l'IA répond à vos avis automatiquement.\n\nJe reste disponible si vous avez des questions !`,
+          `Super ! 🎉 Voici votre lien pour démarrer :\n\n👉 https://reviewsai.store\n\nCreez votre compte en 2 minutes, connectez votre Google Business et l'IA répond à vos avis automatiquement.\n\nJe reste disponible si vous avez des questions !`,
           Deno.env.get("META_WA_PHONE_NUMBER_ID")!,
           Deno.env.get("META_WA_ACCESS_TOKEN")!
         );

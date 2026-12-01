@@ -8,6 +8,7 @@ import {
   Scripts,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
 } from "@tanstack/react-router";
 
 // ported from main.tsx
@@ -30,6 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
 import { homeSeo } from "@/lib/marketingSeo";
+import { isFrenchOnlyPath } from "@/lib/frenchContentRoutes";
 
 const pushAlertHideCss =
   '#pushalert-overlay,#pa-push-notification-widget,.pushalert-subscription-widget,.pushalert-widget,.pa-widget,.pa-subscription-widget,[id*="pushalert"],[id*="pa-push"],[class*="pushalert"],[class*="pa-widget"],div[style*="pushalert"],iframe[src*="pushalert"] {display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;position:absolute!important;left:-9999px!important;top:-9999px!important;width:0!important;height:0!important;}';
@@ -145,7 +147,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
-  const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
+  // These pages are written only in French, whatever the visitor's
+  // detected language — their <html lang> must say so from the first
+  // server-rendered byte, not only once the async visitor-language
+  // lookup resolves (which defaults to English and would otherwise make
+  // these French-URL pages render as lang="en" for Google's crawl).
+  const { pathname } = useLocation();
+  const lang = isFrenchOnlyPath(pathname)
+    ? "fr"
+    : i18n.language?.startsWith("fr") ? "fr" : "en";
   return (
     <html lang={lang} className="dark" suppressHydrationWarning>
       <head>

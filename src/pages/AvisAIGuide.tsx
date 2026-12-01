@@ -53,18 +53,20 @@ const AvisAIGuide = () => {
         { name: "Guide IA Avis Clients", url: "https://reviewsai.store/avis-ai-guide" }
       ]} />
       <Helmet>
+        <html lang="fr" />
         <title>Comment l'IA révolutionne la gestion des avis clients en 2026 | Reviews AI</title>
-        <meta 
-          name="description" 
-          content="Découvrez comment utiliser l'IA pour répondre automatiquement aux avis Google. Guide complet sur l'automatisation des réponses aux avis clients avec Reviews AI." 
+        <meta
+          name="description"
+          content="Découvrez comment utiliser l'IA pour répondre automatiquement aux avis Google. Guide complet sur l'automatisation des réponses aux avis clients avec Reviews AI."
         />
         <meta name="keywords" content="répondre avis clients IA, automatiser avis Google, gestion avis automatique, IA avis clients, Reviews AI" />
         <link rel="canonical" href="https://reviewsai.store/avis-ai-guide" />
-        
+
         <meta property="og:title" content="Comment l'IA révolutionne la gestion des avis clients en 2026" />
         <meta property="og:description" content="Guide complet pour automatiser vos réponses aux avis Google avec l'intelligence artificielle." />
         <meta property="og:url" content="https://reviewsai.store/avis-ai-guide" />
         <meta property="og:type" content="article" />
+        <meta property="og:locale" content="fr_FR" />
         
         <script type="application/ld+json">
           {JSON.stringify({
@@ -85,7 +87,8 @@ const AvisAIGuide = () => {
               }
             },
             "datePublished": "2026-02-01",
-            "dateModified": "2026-02-01"
+            "dateModified": "2026-02-01",
+            "inLanguage": "fr"
           })}
         </script>
       </Helmet>
@@ -321,7 +324,7 @@ const AvisAIGuide = () => {
                     <div className="grid gap-4 mb-8">
                       {[
                         { icon: Globe, text: "Centraliser vos avis Google et réseaux sociaux" },
-                        { icon: Bot, text: "Generate des réponses personnalisées automatiquement" },
+                        { icon: Bot, text: "Générer des réponses personnalisées automatiquement" },
                         { icon: Zap, text: "Répondre à 100 avis en un clic" },
                         { icon: MessageSquare, text: "Conserver une tonalité humaine et professionnelle" },
                         { icon: CheckCircle2, text: "Garder le contrôle (validation ou modification possible)" },
@@ -459,7 +462,7 @@ const AvisAIGuide = () => {
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Button asChild size="lg" className="gap-2">
                       <Link to="/auth">
-                        Essai gratuit 7 jours
+                        Commencer
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </Button>

@@ -30,7 +30,7 @@ const AvisAIHotel = ({
   canonicalSlug = "avis-ai-hotel",
   breadcrumbName = "Avis IA Hôtel",
   pageTitle = "Avis Google Hôtel IA - Réponses Automatiques Multilingues | Reviews AI",
-  pageDescription = "Automatisez la gestion des avis Google de votre hôtel avec l'IA. Réponses multilingues 24h/24, ton hôtelier professionnel. Essai gratuit 7 jours.",
+  pageDescription = "Automatisez la gestion des avis Google de votre hôtel avec l'IA. Réponses multilingues 24h/24, ton hôtelier professionnel.",
 }: AvisAIHotelProps = {}) => {
   const canonicalUrl = `https://reviewsai.store/${canonicalSlug}`;
   const benefits = [
@@ -60,7 +60,7 @@ const AvisAIHotel = ({
     {
       type: "Hôtel de luxe",
       stars: 5,
-      example: "Thank you so much for this wonderful review! We are delighted that our spa and the attention of our team made your stay memorable. We hope to welcome you again soon for another exceptional experience."
+      example: "Merci infiniment pour ce merveilleux avis ! Nous sommes ravis que notre spa et l'attention de notre équipe aient rendu votre séjour mémorable. Nous espérons vous accueillir bientôt pour une nouvelle expérience d'exception."
     },
     {
       type: "Hôtel boutique",
@@ -112,17 +112,19 @@ const AvisAIHotel = ({
         { name: breadcrumbName, url: canonicalUrl }
       ]} />
       <Helmet>
+        <html lang="fr" />
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content="avis google hotel, réponse automatique avis hotel, IA hôtellerie, gestion avis hotel, réputation hôtel" />
         <link rel="canonical" href={canonicalUrl} />
-        
+
         {/* Open Graph */}
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:type" content="website" />
-        
+        <meta property="og:locale" content="fr_FR" />
+
         {/* Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify({
@@ -132,11 +134,12 @@ const AvisAIHotel = ({
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "description": "Solution IA de gestion automatique des avis Google pour hôtels et hébergements",
+            "inLanguage": "fr",
             "offers": {
               "@type": "Offer",
-              "price": "0",
+              "price": "19",
               "priceCurrency": "EUR",
-              "description": "Essai gratuit 7 jours"
+              "description": "À partir de 19€/mois, sans offre gratuite"
             },
             "aggregateRating": {
               "@type": "AggregateRating",
@@ -173,7 +176,7 @@ const AvisAIHotel = ({
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button size="lg" asChild className="bg-blue-500 hover:bg-blue-600">
                     <Link to="/auth">
-                      Essai gratuit 7 jours
+                      Commencer
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
@@ -326,14 +329,14 @@ const AvisAIHotel = ({
           <section className="py-16 sm:py-24 bg-blue-500 text-white">
             <div className="container mx-auto px-4 text-center">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Ready à améliorer votre réputation ?
+                Prêt à améliorer votre réputation ?
               </h2>
               <p className="text-blue-100 mb-8 max-w-xl mx-auto">
                 Rejoignez les hôteliers qui répondent à 100% de leurs avis grâce à Reviews AI.
               </p>
               <Button size="lg" variant="secondary" asChild>
                 <Link to="/auth">
-                  Commencer gratuitement
+                  Commencer
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
