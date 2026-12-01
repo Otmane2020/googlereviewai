@@ -28,8 +28,8 @@ const examples = [
 
 const faqs = [
   {
-    q: "Peut-on répondre gratuitement aux avis Google avec une IA ?",
-    a: "Oui. ReviewsAI permet d'essayer trois réponses générées par IA sans carte bancaire. Ce sont trois crédits offerts, pas un forfait illimité gratuit. Au-delà, des abonnements et packs de crédits sont proposés.",
+    q: "Faut-il un abonnement pour générer des réponses IA aux avis Google ?",
+    a: "Oui. La génération de réponses personnalisées avec ReviewsAI nécessite un abonnement payant ou un pack de crédits acheté. Les exemples affichés sur cette page sont des démonstrations statiques.",
   },
   {
     q: "Comment connecter ma fiche Google Business Profile ?",
@@ -57,7 +57,7 @@ export default function FreeGoogleReviewReplyFR() {
           <Link to="/" aria-label="ReviewsAI — accueil"><RankiLogo /></Link>
           <div className="flex items-center gap-2">
             <Link to="/blog" className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-[#66758F] hover:text-[#3B54F5] sm:inline-flex">Guides</Link>
-            <Link to="/auth" className="inline-flex items-center gap-2 rounded-xl bg-[#3B54F5] px-4 py-3 text-sm font-bold text-white hover:bg-[#2D44DB]">Essayer gratuitement <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/#pricing" className="inline-flex items-center gap-2 rounded-xl bg-[#3B54F5] px-4 py-3 text-sm font-bold text-white hover:bg-[#2D44DB]">Voir les offres <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </header>
@@ -69,17 +69,17 @@ export default function FreeGoogleReviewReplyFR() {
                 <Sparkles className="h-4 w-4" /> Réponses aux avis Google par IA
               </span>
               <h1 className="mt-6 text-[clamp(2.35rem,5vw,4.15rem)] font-extrabold leading-[1.09] tracking-[-0.052em]">
-                Répondre aux avis Google avec l'IA <span className="text-[#3B54F5]">gratuitement.</span>
+                Répondre aux avis Google avec une IA <span className="text-[#3B54F5]">adaptée à votre marque.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-[#63728A]">
-                Un avis positif à remercier, un client insatisfait à rassurer ? ReviewsAI prépare des réponses adaptées à votre activité et à la langue de chaque commentaire. Essayez vos <strong>3 premières réponses IA gratuitement</strong>, sans carte bancaire.
+                Un avis positif à remercier, un client insatisfait à rassurer ? ReviewsAI prépare des réponses adaptées à votre activité et à la langue de chaque commentaire. Choisissez une formule payante selon votre volume de réponses et le nombre de vos établissements.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/auth" className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-[#3B54F5] px-7 font-bold text-white hover:bg-[#2D44DB]">Essayer 3 réponses gratuites <ArrowRight className="h-5 w-5" /></Link>
+                <Link to="/auth" className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-[#3B54F5] px-7 font-bold text-white hover:bg-[#2D44DB]">Découvrir les forfaits <ArrowRight className="h-5 w-5" /></Link>
                 <a href="#exemples" className="inline-flex min-h-14 items-center rounded-2xl border border-[#D7DFEF] bg-white px-6 font-bold text-[#344563] hover:bg-[#EFF3FF]">Voir des exemples</a>
               </div>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#677894]">
-                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#199E69]" /> Sans carte bancaire</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#199E69]" /> Paiement sécurisé Stripe</span>
                 <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#199E69]" /> Signature de marque</span>
                 <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#199E69]" /> Langue du client</span>
               </div>
@@ -162,9 +162,9 @@ export default function FreeGoogleReviewReplyFR() {
         </section>
         <section className="bg-[#152447] py-14 text-center text-white sm:py-20">
           <div className="mx-auto max-w-3xl px-5">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Essayez 3 réponses IA gratuites aux avis Google</h2>
-            <p className="mt-4 text-[#C0CBE5]">Commencez avec trois réponses IA offertes, sans carte bancaire et sans promesse de classement Google.</p>
-            <Link to="/auth" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-extrabold text-[#3048DB] hover:bg-[#EAF0FF]">Essayer ReviewsAI <ArrowUpRight className="h-4 w-4" /></Link>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Des réponses IA professionnelles, avec un forfait adapté à votre activité</h2>
+            <p className="mt-4 text-[#C0CBE5]">Choisissez un abonnement ou un pack de crédits pour générer des réponses IA, suivre vos avis et gérer vos établissements.</p>
+            <Link to="/#pricing" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-extrabold text-[#3048DB] hover:bg-[#EAF0FF]">Choisir mon forfait <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
         </section>
       </main>
