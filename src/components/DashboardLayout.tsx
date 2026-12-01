@@ -311,15 +311,17 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
     };
   }, [userId, retryKey]);
 
-  // Every dashboard module requires either an explicit free choice or verified Stripe plan.
-  // Receiving free credits alone must never complete onboarding.
-  const hasChosenPlan = Boolean(access?.onboardingCompleted && access?.freePlanSelectedAt)
-    || isActivePaidPlan({
-      plan_name: access?.planName,
-      subscription_status: access?.subscriptionStatus,
-      current_period_end: access?.currentPeriodEnd,
-      trial_end: access?.trialEnd,
-    });
+  // Access requires a verified active subscription, or a positive balance from a paid one-time credit pack.
+  // A legacy free-plan selection or welcome-credit balance is never sufficient.
+  const hasPaidCreditBalance = !access?.planName && (
+    (access?.credits ?? 0) > 0 || (access?.agencyCredits ?? 0) > 0 || (access?.businessCredits ?? 0) > 0
+  );
+  const hasChosenPlan = isActivePaidPlan({
+    plan_name: access?.planName,
+    subscription_status: access?.subscriptionStatus,
+    current_period_end: access?.currentPeriodEnd,
+    trial_end: access?.trialEnd,
+  }) || hasPaidCreditBalance;
   const needsOnboarding = Boolean(userId && access?.userId === userId
     && access?.status === "ready" && !hasChosenPlan);
 
@@ -407,7 +409,7 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
           {exhausted && (
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary/10 px-4 py-3" role="status">
               <p className="text-sm text-foreground">
-                {isEN ? "Your free credits are used up. Choose a plan to keep generating AI replies." : "Vos crédits gratuits sont épuisés. Choisissez un forfait pour continuer les réponses IA."}
+                {isEN ? "Your credit balance is exhausted. Choose a plan or purchase credits to keep generating AI replies." : "Votre solde de crédits est épuisé. Choisissez un forfait ou achetez des crédits pour continuer."}
               </p>
               <Button size="sm" onClick={() => setCreditUpgradeOpen(true)} className="gap-2">
                 <CreditCard className="size-4" /> {isEN ? "Choose a plan" : "Choisir un forfait"}
