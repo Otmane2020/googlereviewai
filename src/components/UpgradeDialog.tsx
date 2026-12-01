@@ -318,10 +318,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
 
           <div className="grid grid-cols-1 md:grid-cols-3 items-stretch gap-3 sm:gap-4">
             {PLANS.map((plan) => {
-              const eur = billing === "yearly" ? plan.yearly : plan.monthly;
-              const tier = isEN
-                ? { price: "$" + eur.price.replace("€", "").replace(",", "."), key: eur.key + "_usd" }
-                : eur;
+              const tier = billing === "yearly" ? plan.yearly : plan.monthly;
               const features = isEN ? plan.features.en : plan.features.fr;
               const isCurrent = Boolean(currentNormalized === plan.id && currentPriceId === priceIds[tier.key]);
               const isLoading = loadingKey === tier.key;
