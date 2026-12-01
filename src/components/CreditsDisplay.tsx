@@ -42,7 +42,7 @@ export const CreditsDisplay = ({ credits, planName, compact = false }: CreditsDi
             </div>
             <div className="pt-2 border-t border-border">
               <p className="text-xs text-muted-foreground mb-2">
-                1 credit = 1 AI reply · 3 free replies per account
+                1 credit = 1 AI reply · Paid credit packs only
               </p>
               <Button size="sm" className="w-full gap-2" onClick={() => navigate("/settings?tab=credits")}>
                 <Plus className="w-4 h-4" />
