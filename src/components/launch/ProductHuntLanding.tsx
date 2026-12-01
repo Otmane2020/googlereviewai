@@ -519,7 +519,7 @@ const faqCopy = {
     { question: "What about the reviews I never answered?", answer: "ReviewsAI can work through your backlog of unanswered reviews too, so your profile looks cared-for from day one." },
     { question: "How does this help me on Google and in ChatGPT?", answer: "Google says replying to reviews shows customers you value them, and an active, well-answered profile is a stronger local signal. AI assistants like ChatGPT build their recommendations from what they can find about you online, including your reviews and your replies. ReviewsAI keeps that public picture fresh and checks every week whether AI answer engines mention your business. No tool can guarantee a ranking or a recommendation." },
     { question: "Will the replies sound robotic?", answer: "No. Each reply is based on the customer's actual words and rating, in the review's language, with your tone and a short signature such as “The Sweet Deco team.” You can edit tone, length and signature at any time." },
-    { question: "Can I try it without paying?", answer: "Yes. Scan your business on this page for free, then connect your profile and get 3 complimentary AI replies, no card required." },
+    { question: "Can I try it without paying?", answer: "You can scan your business and see a real AI reply on this page for free, with no account. To turn ReviewsAI on for your profile you choose a paid plan, with no commitment and cancel anytime." },
     { question: "Can I manage more than one location?", answer: "Yes. Starter supports 1 Google Business Profile location, Pro supports up to 3, and Business is designed for unlimited locations." },
   ],
   fr: [
@@ -527,7 +527,7 @@ const faqCopy = {
     { question: "Et les avis auxquels je n'ai jamais répondu ?", answer: "ReviewsAI peut aussi traiter vos anciens avis sans réponse, pour que votre fiche paraisse suivie dès le premier jour." },
     { question: "En quoi cela m'aide sur Google et ChatGPT ?", answer: "Google indique que répondre aux avis montre aux clients que vous les écoutez, et une fiche active et suivie envoie un meilleur signal local. Les assistants IA comme ChatGPT construisent leurs recommandations à partir de ce qu'ils trouvent sur vous en ligne, dont vos avis et vos réponses. ReviewsAI garde cette image à jour et vérifie chaque semaine si les moteurs de réponse IA citent votre établissement. Aucun outil ne peut garantir un classement ou une recommandation." },
     { question: "Les réponses vont-elles sonner robotiques ?", answer: "Non. Chaque réponse part des mots et de la note du client, dans la langue de l'avis, avec votre ton et une signature courte comme « L'équipe Sweet Deco ». Ton, longueur et signature sont modifiables à tout moment." },
-    { question: "Puis-je essayer sans payer ?", answer: "Oui. Analysez gratuitement votre établissement sur cette page, puis connectez votre fiche et profitez de 3 réponses IA offertes, sans carte bancaire." },
+    { question: "Puis-je essayer sans payer ?", answer: "Vous pouvez analyser votre établissement et voir une vraie réponse IA sur cette page, gratuitement et sans compte. Pour activer ReviewsAI sur votre fiche, vous choisissez une offre payante, sans engagement et résiliable à tout moment." },
     { question: "Puis-je gérer plusieurs établissements ?", answer: "Oui. Starter comprend 1 établissement Google Business Profile, Pro jusqu'à 3, et Business permet de gérer un nombre illimité d'établissements." },
   ],
 };
@@ -629,7 +629,7 @@ export default function ProductHuntLanding() {
                 <ScannerSearch scan={scan} />
               </div>
               <ul data-hero-trust className="cm-trust mt-5 justify-center lg:justify-start">
-                {[fr ? "Prêt en 2 minutes" : "Live in 2 minutes", fr ? "Anciens avis inclus" : "Old reviews answered too", fr ? "Sans carte bancaire" : "No credit card"].map((item) => (
+                {[fr ? "Prêt en 2 minutes" : "Live in 2 minutes", fr ? "Anciens avis inclus" : "Old reviews answered too", fr ? "Sans engagement" : "No commitment"].map((item) => (
                   <li key={item} data-hero-item>{item}</li>
                 ))}
               </ul>
@@ -866,7 +866,7 @@ export default function ProductHuntLanding() {
                 {fr ? "Le prochain avis ? Il aura déjà sa réponse." : "Your next review? Already answered."}
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-white/85">
-                {fr ? "Connectez votre fiche Google en 2 minutes. 3 réponses offertes, sans carte bancaire." : "Connect your Google profile in 2 minutes. 3 replies on us, no card required."}
+                {fr ? "Connectez votre fiche Google en 2 minutes. Sans engagement, résiliable à tout moment." : "Connect your Google profile in 2 minutes. No commitment, cancel anytime."}
               </p>
               <Link to="/auth" className="cm-btn cm-light cm-auto mt-7">
                 {fr ? "Activer le pilote automatique" : "Turn on autopilot"} <ArrowRight className="h-5 w-5" />

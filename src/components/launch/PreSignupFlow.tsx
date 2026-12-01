@@ -75,11 +75,12 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
     }
   };
 
-  const samplePost = place
-    ? fr
-      ? `Merci pour votre confiance ! ${typeof place.rating === "number" && place.user_ratings_total ? `Vous êtes ${place.user_ratings_total.toLocaleString("fr-FR")} à nous avoir laissé un avis, avec une note moyenne de ${place.rating.toFixed(1)}/5. ` : ""}Toute l'équipe de ${place.name} vous attend. À très bientôt !`
-      : `Thank you for your trust! ${typeof place.rating === "number" && place.user_ratings_total ? `${place.user_ratings_total.toLocaleString("en-US")} of you have left us a review, with an average rating of ${place.rating.toFixed(1)}/5. ` : ""}The whole ${place.name} team looks forward to seeing you soon!`
-    : "";
+  // The sample post only uses facts from the public listing; the rating is quoted when it is a strong one.
+  const count = place?.user_ratings_total;
+  const strongRating = typeof place?.rating === "number" && place.rating >= 4.3 ? place.rating.toFixed(1) : null;
+  const samplePost = !place ? "" : fr
+    ? `Merci pour votre confiance ! ${count ? `Vous êtes déjà ${count.toLocaleString("fr-FR")} à nous avoir laissé un avis${strongRating ? `, avec une note moyenne de ${strongRating}/5` : ""}. ` : ""}Chaque retour nous aide à mieux vous accueillir. Toute l'équipe de ${place.name} vous attend. À très bientôt !`
+    : `Thank you for your trust! ${count ? `${count.toLocaleString("en-US")} of you have already left us a review${strongRating ? `, with an average rating of ${strongRating}/5` : ""}. ` : ""}Every piece of feedback helps us welcome you better. The whole ${place.name} team looks forward to seeing you soon!`;
 
   return (
     <div id="presignup-flow" role="dialog" aria-modal="true" aria-label={fr ? "Découverte de ReviewsAI" : "ReviewsAI preview"}
@@ -242,8 +243,8 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
             <p className="mt-3 text-muted-foreground">{fr ? "Connectez le compte Google qui gère cette fiche." : "Connect the Google account that manages this profile."}</p>
             <ul className="mt-5 space-y-2">
               {(fr
-                ? ["Réponse à chaque avis, anciens et nouveaux", "Votre ton et votre signature", "3 réponses offertes, sans carte bancaire"]
-                : ["A reply to every review, old and new", "Your tone and your signature", "3 replies on us, no card required"]
+                ? ["Réponse à chaque avis, anciens et nouveaux", "Votre ton et votre signature", "Sans engagement, résiliable à tout moment"]
+                : ["A reply to every review, old and new", "Your tone and your signature", "No commitment, cancel anytime"]
               ).map((label) => (
                 <li key={label} className="cm-card flex items-center gap-3 px-4 py-3 text-sm font-semibold">
                   <span className="cm-grad flex h-6 w-6 shrink-0 items-center justify-center rounded-full"><Check className="h-3.5 w-3.5" /></span>

@@ -74,7 +74,7 @@
     "geoRank": "GEO Rank",
     "reviewsAI": "Reviews AI",
     "howItWorks": "How it works",
-    "startFree": "Start for free",
+    "startFree": "Get started",
     "menu": "Menu"
   },
   "landingUI": {
@@ -124,7 +124,7 @@
     },
     "cta": {
       "title": "Boost your sales today",
-      "subtitle": "Join hundreds of businesses using Reviews AI to improve their ranking and dominate ChatGPT, Gemini and Perplexity. Free forever — no credit card.",
+      "subtitle": "Join hundreds of businesses using Reviews AI to improve their ranking and dominate ChatGPT, Gemini and Perplexity. No commitment, cancel anytime.",
       "button": "Start for free",
       "free": "100% free plan",
       "noCard": "No credit card",
@@ -183,7 +183,7 @@
     "analyzesSentiment": "Analyzes sentiment and adapts the tone",
     "publishesDirect": "Publishes directly to Google Business",
     "recruit": "Recruit Starly",
-    "freeTrial": "3 free AI replies included",
+    "freeTrial": "No commitment, cancel anytime",
     "noCommitment": "No commitment"
   },
   "cta": {
@@ -335,7 +335,7 @@
     "currentPlan": "Current plan",
     "choosePlan": "Choose this plan",
     "getStarted": "Get started",
-    "freeTrial": "3 free AI replies included",
+    "freeTrial": "No commitment, cancel anytime",
     "noCreditCard": "No credit card",
     "cancelAnytime": "Cancel anytime",
     "allinone": {
@@ -436,7 +436,7 @@
     "notifications": "Notifications",
     "settings": "Settings",
     "credits": "credits",
-    "freePlan": "Free plan",
+    "freePlan": "No active plan",
     "plan": "Plan",
     "upgrade": "Upgrade",
     "helpSupport": "Help & support",
@@ -517,7 +517,7 @@
     "manageReviewsWithAI": "Manage your Google reviews with AI",
     "joinBusinesses": "Join hundreds of businesses that automate their review responses.",
     "benefits": {
-      "freeTrial": "3 free AI replies included",
+      "freeTrial": "No commitment, cancel anytime",
       "unlimitedResponses": "Unlimited AI responses",
       "gmbSync": "Google My Business sync",
       "prioritySupport": "Priority support"
@@ -852,7 +852,7 @@
       },
       {
         "q": "Is there a free plan?",
-        "a": "Yes. Every free account gets 3 complimentary AI replies to Google reviews, once per account, without a credit card. After the third reply, choose a paid plan to keep generating replies. Free credits do not renew each month."
+        "a": "No. Scanning your profile and seeing a sample reply are free and need no account. To use ReviewsAI on your profile you choose a paid plan, with no commitment and cancel anytime."
       }
     ]
   },
@@ -860,7 +860,7 @@
     "welcomeBack": "Welcome back,",
     "credits": "Credits",
     "trial": "Free trial",
-    "trialDesc": "3 complimentary AI replies per account",
+    "trialDesc": "No commitment, cancel anytime",
     "upgrade": "Upgrade",
     "responseRate": "Response rate",
     "averageRating": "Average rating",

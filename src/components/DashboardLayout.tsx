@@ -327,7 +327,7 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
     && access?.status === "ready" && !hasChosenPlan);
 
   useEffect(() => {
-    if (needsOnboarding) navigate("/onboarding?step=plan", { replace: true });
+    if (needsOnboarding) navigate("/onboarding", { replace: true });
   }, [needsOnboarding, navigate]);
 
   const checking = !!userId && (!access || access.userId !== userId || access.status === "loading");
