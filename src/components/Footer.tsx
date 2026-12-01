@@ -23,9 +23,9 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-[#111827] text-white py-12 sm:py-14 md:py-16">
+    <footer className="relative overflow-hidden bg-card text-white py-12 sm:py-14 md:py-16">
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] to-[#FBBC05]" />
-      <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-[#4285F4]/10 blur-3xl" />
+      <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
       <div className="absolute left-1/3 bottom-0 h-40 w-40 rounded-full bg-[#34A853]/10 blur-3xl" />
       <div className="container relative mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-10 md:gap-12 mb-10 sm:mb-12">
@@ -43,7 +43,7 @@ export const Footer = () => {
         </div>
         <div className="pt-6 sm:pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-white/60 text-center sm:text-left">© {new Date().getFullYear()} Reviews AI – {t("landingUI.footer.rights")}.</p>
-          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-white/60"><span className="h-1.5 w-1.5 rounded-full bg-[#4285F4]"/><span className="h-1.5 w-1.5 rounded-full bg-[#EA4335]"/><span className="h-1.5 w-1.5 rounded-full bg-[#FBBC05]"/><span className="h-1.5 w-1.5 rounded-full bg-[#34A853] mr-1"/>{t("landingUI.footer.tagShort")}</div>
+          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-white/60"><span className="h-1.5 w-1.5 rounded-full bg-primary"/><span className="h-1.5 w-1.5 rounded-full bg-[#EA4335]"/><span className="h-1.5 w-1.5 rounded-full bg-[#FBBC05]"/><span className="h-1.5 w-1.5 rounded-full bg-[#34A853] mr-1"/>{t("landingUI.footer.tagShort")}</div>
         </div>
       </div>
     </footer>

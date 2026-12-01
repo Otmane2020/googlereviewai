@@ -49,7 +49,7 @@ export const GooglePlayButton = ({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-card rounded-xl font-semibold transition-all hover:bg-foreground/90 shadow-lg hover:shadow-xl hover:-translate-y-0.5",
+          "inline-flex items-center justify-center gap-2 px-6 py-3 keep-white bg-white text-slate-900 rounded-xl font-semibold transition-all hover:bg-foreground/90 shadow-lg hover:shadow-xl hover:-translate-y-0.5",
           sizeClasses[size],
           className
         )}
@@ -67,7 +67,7 @@ export const GooglePlayButton = ({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center gap-2 bg-foreground text-card px-4 rounded-lg transition-all hover:bg-foreground/90 shadow-md hover:shadow-lg",
+        "inline-flex items-center gap-2 keep-white bg-white text-slate-900 px-4 rounded-lg transition-all hover:bg-foreground/90 shadow-md hover:shadow-lg",
         sizeClasses[size],
         className
       )}

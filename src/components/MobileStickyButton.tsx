@@ -17,7 +17,7 @@ export const MobileStickyButton = () => {
           href={GOOGLE_PLAY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-3 w-full h-12 bg-foreground text-card rounded-lg font-semibold shadow-xl hover:bg-foreground/90 transition-colors"
+          className="flex items-center justify-center gap-3 w-full h-12 keep-white bg-white text-slate-900 rounded-lg font-semibold shadow-xl hover:bg-foreground/90 transition-colors"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none">
             <path d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.61 3 21.09 3 20.5Z" fill="#4285F4"/>

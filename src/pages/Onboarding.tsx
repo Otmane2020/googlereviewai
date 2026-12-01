@@ -64,7 +64,7 @@ const Onboarding = () => {
   const { initiateOAuth } = useGoogleOAuth();
   const { i18n } = useTranslation();
   const isFrench = normalizeLanguage(i18n.resolvedLanguage || i18n.language) === "fr";
-  const labels = isFrench ? ["Bienvenue", "Choisir une fiche", "Réponses IA", "Choisir un forfait"] : STEPS;
+  const stepPills = isFrench ? ["Accueil", "Fiche", "Ton", "Offre"] : ["Start", "Profile", "Tone", "Plan"];
   const [syncError, setSyncError] = useState<string | null>(null);
   const [needsReconnect, setNeedsReconnect] = useState(false);
   const [discovering, setDiscovering] = useState(false);
@@ -378,36 +378,24 @@ const Onboarding = () => {
   })();
 
   return (
-    <div className="reviewai-flow reviewai-flow-page min-h-screen reviewai-wizard-bg flex items-start justify-center px-4 py-5 sm:px-6 sm:py-10">
-      <div className="w-full max-w-[740px] space-y-5 sm:space-y-7">
-        <header className="reviewai-surface px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-3">
-          <RankiLogo className="text-foreground" />
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-              {isFrench ? "Configuration du compte" : "Account setup"}
-            </span>
+    <div className="reviewai-flow reviewai-flow-page min-h-screen reviewai-wizard-bg flex items-start justify-center px-4 pb-8 sm:px-6">
+      <div className="w-full max-w-[560px] space-y-4">
+        {/* ClipMotion-style bar: logo on the left, the steps as pills on the right. */}
+        <header className="cm-header">
+          <RankiLogo className="text-foreground" compactOnMobile />
+          <div className="flex min-w-0 items-center gap-2">
+            <ol className="cm-steps" aria-label={isFrench ? "Progression de l'inscription" : "Signup progress"}>
+              {stepPills.map((label, index) => (
+                <li key={label} className={index === step ? "on" : index < step ? "done" : undefined} aria-current={index === step ? "step" : undefined}>
+                  {label}
+                </li>
+              ))}
+            </ol>
             <LanguageSwitcher variant="dropdown" />
           </div>
         </header>
-        <div className="reviewai-surface px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4 space-y-3">
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <span>{isFrench ? "Étape" : "Step"} {step + 1} {isFrench ? "sur" : "of"} {STEPS.length}</span>
-            <span className="text-primary">{labels[step]}</span>
-          </div>
-          <div className="grid grid-cols-4 gap-2" aria-label={isFrench ? "Progression de l'inscription" : "Signup progress"}>
-            {labels.map((label, index) => (
-              <div key={index} className="space-y-1.5 min-w-0">
-                <div className={`h-1.5 rounded-full transition-colors ${index <= step ? "reviewai-brand-gradient" : "bg-muted"}`} />
-                <span className={`hidden sm:block text-[10px] text-center truncate ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>
-                  {label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <Card className="overflow-hidden border-border/75 rounded-[24px] sm:rounded-[28px] shadow-[0_16px_50px_rgba(39,57,121,0.07)] bg-card">
-          <div className="h-1 reviewai-brand-line" aria-hidden="true" />
-          <CardContent className="p-5 sm:p-8 space-y-6">
+        <Card className="rounded-none border-0 bg-transparent shadow-none">
+          <CardContent className="space-y-6 p-0">
             {step === 0 && (
               <div className="reviewai-flow-step text-center space-y-5 py-3 sm:py-6">
                 <div className="h-20 w-20 sm:h-24 sm:w-24 mx-auto rounded-[22px] bg-primary/5 border border-primary/10 flex items-center justify-center">
@@ -438,7 +426,7 @@ const Onboarding = () => {
                     </div>
                   </div>
                 )}
-                <Button size="lg" onClick={next} className="w-full sm:w-auto px-9 h-12 rounded-xl reviewai-brand-gradient font-semibold shadow-md shadow-primary/15">
+                <Button size="lg" onClick={next} className="cm-btn">
                   {isFrench ? "Commencer" : "Get started"} <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
@@ -513,9 +501,9 @@ const Onboarding = () => {
                   </RadioGroup>
                 )}
 
-                <div className="flex justify-between items-center gap-3 border-t border-border/60 pt-5 mt-5">
-                  <Button variant="ghost" onClick={back}>{isFrench ? "Retour" : "Back"}</Button>
-                  <Button className="rounded-xl reviewai-brand-gradient h-11 px-6" onClick={handleContinueLocation} disabled={!selectedBusinessId || discovering}>{isFrench ? "Continuer" : "Continue"} <ArrowRight className="w-4 h-4 ml-2" /></Button>
+                <div className="flex flex-col-reverse pt-1">
+                  <button type="button" className="cm-link" onClick={back}>{isFrench ? "Retour" : "Back"}</button>
+                  <Button className="cm-btn" onClick={handleContinueLocation} disabled={!selectedBusinessId || discovering}>{isFrench ? "Continuer" : "Continue"} <ArrowRight className="w-4 h-4 ml-2" /></Button>
                 </div>
               </div>
             )}
@@ -633,9 +621,9 @@ const Onboarding = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center gap-3 border-t border-border/60 pt-5 mt-5">
-                  <Button variant="ghost" onClick={back}>{isFrench ? "Retour" : "Back"}</Button>
-                  <Button className="rounded-xl reviewai-brand-gradient h-11 px-6" onClick={handleSaveAI} disabled={loading}>
+                <div className="flex flex-col-reverse pt-1">
+                  <button type="button" className="cm-link" onClick={back}>{isFrench ? "Retour" : "Back"}</button>
+                  <Button className="cm-btn" onClick={handleSaveAI} disabled={loading}>
                     {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>{isFrench ? "Enregistrer et continuer" : "Save & continue"} <ArrowRight className="w-4 h-4 ml-2" /></>}
                   </Button>
                 </div>
@@ -654,31 +642,16 @@ const Onboarding = () => {
                   </p>
                 </div>
 
-                <div className="flex justify-center">
-                  <div className="inline-flex items-center p-1 rounded-2xl bg-muted/70 border border-border/70">
-                    <button
-                      type="button"
-                      onClick={() => setBilling("monthly")}
-                      className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        billing === "monthly" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"
-                      }`}
-                    >
-                      {isFrench ? "Mensuel" : "Monthly"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBilling("yearly")}
-                      className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
-                        billing === "yearly" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"
-                      }`}
-                    >
-                      {isFrench ? "Annuel" : "Yearly"}
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600">-20%</span>
-                    </button>
-                  </div>
+                <div className="cm-seg" role="group" aria-label={isFrench ? "Facturation" : "Billing"}>
+                  <button type="button" aria-pressed={billing === "monthly"} onClick={() => setBilling("monthly")}>
+                    {isFrench ? "Mensuel" : "Monthly"}
+                  </button>
+                  <button type="button" aria-pressed={billing === "yearly"} onClick={() => setBilling("yearly")}>
+                    {isFrench ? "Annuel" : "Yearly"} <span className="cm-pro">-20%</span>
+                  </button>
                 </div>
 
-                <div className="grid sm:grid-cols-3 gap-3">
+                <div className="grid gap-3">
                   {PLANS.map((p) => {
                     const key = billing === "yearly" ? p.keyYearly : p.keyMonthly;
                     const price = billing === "yearly" ? p.yearly : p.monthly;
@@ -695,7 +668,7 @@ const Onboarding = () => {
                         disabled={planLoading !== null}
                         className={`reviewai-flow-plan ${p.highlight ? "reviewai-flow-plan-featured" : ""} disabled:opacity-60`}
                       >
-                        {p.highlight && <span className="inline-flex mb-2 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold px-2.5 py-1">
+                        {p.highlight && <span className="cm-badge absolute right-3 top-3">
                            {isFrench ? "Le plus choisi" : "Most popular"}
                          </span>}
                          <div className="font-bold">{p.name}</div>
@@ -711,9 +684,7 @@ const Onboarding = () => {
                   })}
                 </div>
 
-                <div className="flex justify-start items-center border-t border-border/60 pt-5">
-                  <Button variant="ghost" onClick={back}>{isFrench ? "Retour" : "Back"}</Button>
-                </div>
+                <button type="button" className="cm-link" onClick={back}>{isFrench ? "Retour" : "Back"}</button>
               </div>
             )}
 

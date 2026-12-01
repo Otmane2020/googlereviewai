@@ -504,10 +504,10 @@
     "hasAccount": "Déjà un compte ? Se connecter",
     "continueWithGoogle": "Continuer avec Google",
     "orContinueWith": "Ou avec email",
-    "termsAgree": "En continuant, vous acceptez nos",
-    "and": "et notre",
-    "termsOfService": "Conditions d'utilisation",
-    "privacyPolicy": "Politique de confidentialité",
+    "termsAgree": "En continuant, vous acceptez les",
+    "and": "et la",
+    "termsOfService": "Conditions",
+    "privacyPolicy": "Confidentialité",
     "signInButton": "Se connecter",
     "signUpButton": "S'inscrire",
     "backToHome": "Retour à l'accueil",
@@ -543,9 +543,9 @@
       "connecting": "Connexion en cours...",
       "redirecting": "Redirection..."
     },
-    "signInTitle": "Connectez-vous à Reviews AI",
-    "signInSubtitle": "Connexion sécurisée avec votre compte Google — nécessaire pour synchroniser votre fiche Google Business Profile.",
-    "stripeNotice": "Après votre connexion Google, choisissez une offre et payez en toute sécurité avec Stripe."
+    "signInTitle": "Connexion",
+    "signInSubtitle": "Utilisez le compte Google de votre établissement.",
+    "stripeNotice": "Vous choisirez votre offre juste après."
   },
   "footer": {
     "description": "Solution IA pour gérer et répondre automatiquement à vos avis Google.",

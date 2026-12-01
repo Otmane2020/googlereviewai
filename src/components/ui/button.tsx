@@ -5,25 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold ring-offset-background transition-all duration-200 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  // Same shape as ClipMotion's buttons: 16px radius, bold label, press feedback.
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl text-sm font-bold ring-offset-background transition-all duration-150 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-gradient-to-r from-[#155eef] via-[#2678f5] to-[#0ea5e9] text-white border border-blue-400/25 shadow-[0_8px_22px_rgba(21,94,239,0.24)] hover:brightness-110 hover:shadow-[0_12px_28px_rgba(21,94,239,0.34)] hover:-translate-y-0.5",
+        default: "cm-grad text-white border-0 shadow-[0_10px_28px_rgba(37,99,235,0.3)] hover:brightness-110 hover:shadow-[0_14px_34px_rgba(37,99,235,0.4)]",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-lg shadow-destructive/25",
-        outline: "border border-blue-500/30 bg-transparent text-foreground hover:border-blue-400/60 hover:bg-blue-500/10 hover:text-blue-500",
-        secondary: "bg-sky-500 text-white hover:bg-sky-400 shadow-md shadow-sky-500/20",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        outline: "border border-border bg-transparent text-foreground hover:border-sky-300/50 hover:bg-primary/10",
+        secondary: "border border-border bg-muted text-foreground hover:bg-muted/70",
+        ghost: "text-foreground hover:bg-primary/10",
         link: "text-primary underline-offset-4 hover:underline",
-        google: "bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 shadow-sm hover:shadow-md hover:-translate-y-0.5 font-semibold",
-        hero: "bg-gradient-to-r from-[#155eef] via-[#2678f5] to-[#0ea5e9] text-white border-0 shadow-[0_12px_30px_rgba(21,94,239,0.28)] hover:brightness-110 hover:shadow-[0_16px_36px_rgba(21,94,239,0.36)] hover:-translate-y-1 font-semibold",
-        heroOutline: "bg-transparent text-card border-2 border-card/30 hover:bg-card/10 hover:border-card/50 font-medium",
+        google: "keep-white bg-white text-slate-800 border border-slate-200 hover:brightness-95 shadow-sm font-semibold",
+        hero: "cm-grad text-white border-0 rounded-full shadow-[0_12px_30px_rgba(37,99,235,0.34)] hover:brightness-110 hover:shadow-[0_16px_36px_rgba(37,99,235,0.44)]",
+        heroOutline: "bg-transparent text-foreground border border-white/25 rounded-full hover:bg-white/10 hover:border-white/50 font-semibold",
       },
       size: {
         default: "h-11 px-5 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-12 rounded-xl px-8 text-base",
-        xl: "h-14 rounded-xl px-10 text-lg",
+        sm: "h-9 rounded-xl px-3",
+        lg: "h-[54px] px-8 text-[17px]",
+        xl: "h-14 px-10 text-lg",
         icon: "h-10 w-10",
       },
     },

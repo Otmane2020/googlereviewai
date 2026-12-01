@@ -198,7 +198,7 @@ export function GoogleBusinessIntegration({ onBusinessesChanged }: GoogleBusines
         </div>
         <div className="p-4 sm:p-5 space-y-3.5">
           <div className="flex items-start gap-3">
-            <div className="h-11 w-11 rounded-xl border border-border bg-white flex items-center justify-center shrink-0">
+            <div className="h-11 w-11 rounded-xl border border-border keep-white bg-white flex items-center justify-center shrink-0">
               <span className="text-2xl font-bold" style={{ color: "#4285F4" }} aria-hidden="true">G</span>
             </div>
             <div className="min-w-0 flex-1">

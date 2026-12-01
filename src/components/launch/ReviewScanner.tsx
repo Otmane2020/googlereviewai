@@ -30,7 +30,7 @@ function GoogleStars({ value, size = "h-4 w-4" }: { value: number; size?: string
   return (
     <span className="inline-flex gap-0.5" aria-label={value.toFixed(1) + " / 5"}>
       {Array.from({ length: 5 }, (_, i) => (
-        <Star key={i} className={size + " " + (i < Math.round(value) ? "fill-[#FBBC04] text-[#FBBC04]" : "fill-[#DADCE0] text-[#DADCE0]")} />
+        <Star key={i} className={size + " " + (i < Math.round(value) ? "fill-[#FBBC04] text-amber-400" : "fill-[#DADCE0] text-muted-foreground")} />
       ))}
     </span>
   );
@@ -155,45 +155,47 @@ export function ScannerSearch({ scan }: { scan: ReviewScan }) {
       role="search"
       onSubmit={(event) => { event.preventDefault(); if (predictions[0]) void choosePlace(predictions[0]); }}
     >
-      <label htmlFor="scanner-search" className="mb-2.5 flex items-center justify-center gap-2 text-sm font-bold text-[#1C2B46] lg:justify-start">
-        <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34A853] opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#34A853]" /></span>
-        {fr ? "Voyez la réponse que vos clients auraient reçue" : "See the reply your customers would have received"}
+      <label htmlFor="scanner-search" className="sr-only">
+        {fr ? "Le nom de votre établissement" : "Your business name"}
       </label>
-      <div className="flex items-center gap-2 rounded-[20px] border-2 border-[#3B54F5]/25 bg-white p-2 pl-4 shadow-[0_22px_50px_-24px_rgba(59,84,245,.55)] transition focus-within:border-[#3B54F5] focus-within:shadow-[0_22px_60px_-20px_rgba(59,84,245,.7)]">
-        <Search className="h-5 w-5 shrink-0 text-[#3B54F5]" />
-        <input
-          id="scanner-search"
-          value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
-          placeholder={fr ? "Le nom de votre établissement…" : "Type your business name…"}
-          autoComplete="off"
-          aria-autocomplete="list"
-          className="h-12 min-w-0 flex-1 bg-transparent text-base font-medium text-[#172744] outline-none placeholder:font-normal placeholder:text-[#9AA6BA]"
-        />
-        <button type="submit" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-[#3B54F5] px-4 text-sm font-bold text-white transition hover:bg-[#2E45DE] sm:px-6">
-          {searching || loadingPlace ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
-          <span className="hidden sm:inline">{fr ? "Analyser" : "Scan free"}</span>
+      {/* Same form as the ClipMotion hero: pill field, then one big gradient button. */}
+      <div className="cm-field grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-sky-300/30 sm:bg-card sm:p-1.5">
+        <div className="relative">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-sky-300" />
+          <input
+            id="scanner-search"
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
+            placeholder={fr ? "Le nom de votre établissement" : "Type your business name"}
+            autoComplete="off"
+            aria-autocomplete="list"
+            className="w-full pl-12 pr-5 font-medium outline-none sm:border-0! sm:bg-transparent!"
+          />
+        </div>
+        <button type="submit" className="cm-btn cm-pill sm:w-auto sm:px-7">
+          {searching || loadingPlace ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
+          {fr ? "Voir ma réponse IA" : "See my AI reply"} <ArrowRight aria-hidden="true" className="h-5 w-5" />
         </button>
       </div>
       {predictions.length > 0 && (
-        <ul className="absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-2xl border border-[#E2E8F3] bg-white text-left shadow-2xl" role="listbox">
+        <ul className="absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-2xl border border-border bg-card text-left shadow-2xl" role="listbox">
           {predictions.map((p) => (
             <li key={p.place_id}>
-              <button type="button" onClick={() => choosePlace(p)} className="flex w-full items-start gap-3 px-4 py-3 text-left text-sm hover:bg-[#F3F6FF]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3B54F5]" />
+              <button type="button" onClick={() => choosePlace(p)} className="flex min-h-[52px] w-full items-start gap-3 px-4 py-3 text-left text-sm hover:bg-primary/10">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  <span className="block font-bold text-[#1C2B46]">{p.description.split(",")[0]}</span>
-                  <span className="block text-xs text-[#7A879C]">{p.description.split(",").slice(1).join(",").trim()}</span>
+                  <span className="block font-bold text-foreground">{p.description.split(",")[0]}</span>
+                  <span className="block text-xs text-muted-foreground">{p.description.split(",").slice(1).join(",").trim()}</span>
                 </span>
               </button>
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-3 text-center text-xs text-[#687993] lg:text-left">
+      <p className="mt-3 text-center text-xs text-muted-foreground lg:text-left">
         {fr ? "Gratuit, sans compte, 10 secondes. Uniquement vos avis Google publics." : "Free, no account, 10 seconds. We only use your public Google reviews."}
       </p>
-      {error && !place && <p role="alert" className="mt-2 text-center text-sm font-semibold text-[#C2410C] lg:text-left">{error}</p>}
+      {error && !place && <p role="alert" className="mt-2 text-center text-sm font-semibold text-rose-400 lg:text-left">{error}</p>}
     </form>
   );
 }
@@ -205,8 +207,8 @@ export function ScannerResult({ scan }: { scan: ReviewScan }) {
   const review = reviews[reviewIndex];
   if (loadingPlace && !place) {
     return (
-      <div className="mx-auto flex h-[420px] w-full max-w-[600px] items-center justify-center rounded-[22px] border border-[#DADCE0] bg-white">
-        <Loader2 className="h-7 w-7 animate-spin text-[#3B54F5]" />
+      <div className="mx-auto flex h-[420px] w-full max-w-[600px] items-center justify-center rounded-[22px] border border-border bg-card">
+        <Loader2 className="h-7 w-7 animate-spin text-primary" />
       </div>
     );
   }
@@ -215,37 +217,37 @@ export function ScannerResult({ scan }: { scan: ReviewScan }) {
       {place && (
         <div className="shadow-[0_36px_100px_-30px_rgba(19,40,101,.26)] rounded-[22px]">
           {/* Google Business Profile style card, built from the business's public Google data */}
-          <div className="overflow-hidden rounded-[22px] border border-[#DADCE0] bg-white font-[Roboto,Arial,sans-serif]">
+          <div className="overflow-hidden rounded-[22px] border border-border bg-card font-[Roboto,Arial,sans-serif]">
             <PhotoStrip refs={place.photoRefs || []} name={place.name} />
             <div className="px-5 pb-1 pt-4 sm:px-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[22px] font-normal leading-tight text-[#202124]">{place.name}</p>
+                  <p className="text-[22px] font-normal leading-tight text-foreground">{place.name}</p>
                   {typeof place.rating === "number" && (
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-[#70757A]">
-                      <span className="font-medium text-[#202124]">{place.rating.toFixed(1)}</span>
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+                      <span className="font-medium text-foreground">{place.rating.toFixed(1)}</span>
                       <GoogleStars value={place.rating} size="h-3.5 w-3.5" />
-                      {typeof place.user_ratings_total === "number" && <span className="text-[#1A0DAB]">({place.user_ratings_total.toLocaleString()})</span>}
+                      {typeof place.user_ratings_total === "number" && <span className="text-primary">({place.user_ratings_total.toLocaleString()})</span>}
                     </p>
                   )}
-                  <p className="mt-1 text-sm text-[#70757A]">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     {[categoryOf(place.types), place.opening_hours?.open_now === true ? (fr ? "Ouvert" : "Open now") : null].filter(Boolean).join(" · ")}
                   </p>
-                  {place.formatted_address && <p className="mt-1 flex items-start gap-1.5 text-sm text-[#3C4043]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#70757A]" />{place.formatted_address}</p>}
+                  {place.formatted_address && <p className="mt-1 flex items-start gap-1.5 text-sm text-foreground"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />{place.formatted_address}</p>}
                 </div>
-                <button type="button" onClick={reset} className="shrink-0 rounded-full border border-[#DADCE0] px-3 py-1.5 text-xs font-medium text-[#1A73E8] hover:bg-[#F1F3F4]">
+                <button type="button" onClick={reset} className="shrink-0 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:bg-muted">
                   {fr ? "Changer" : "Change"}
                 </button>
               </div>
-              <div className="mt-4 flex gap-6 border-b border-[#E8EAED] text-sm font-medium text-[#5F6368]" aria-hidden="true">
+              <div className="mt-4 flex gap-6 border-b border-border text-sm font-medium text-foreground" aria-hidden="true">
                 <span className="pb-3">{fr ? "Présentation" : "Overview"}</span>
-                <span className="border-b-[3px] border-[#1A73E8] pb-3 text-[#1A73E8]">{fr ? "Avis" : "Reviews"}</span>
+                <span className="border-b-[3px] border-primary pb-3 text-primary">{fr ? "Avis" : "Reviews"}</span>
                 <span className="pb-3">{fr ? "Actualités" : "Updates"}</span>
               </div>
             </div>
 
             {reviews.length === 0 ? (
-              <p className="px-6 py-6 text-sm text-[#5F6368]">
+              <p className="px-6 py-6 text-sm text-foreground">
                 {fr ? "Aucun avis public trouvé pour cet établissement." : "No public reviews were found for this business yet."}
               </p>
             ) : (
@@ -255,7 +257,7 @@ export function ScannerResult({ scan }: { scan: ReviewScan }) {
                     {reviews.slice(0, 5).map((r, i) => (
                       <button key={i} type="button" aria-pressed={i === reviewIndex} disabled={drafting}
                         onClick={() => { setReviewIndex(i); void draftReply(place, i); }}
-                        className={"rounded-full border px-3 py-1.5 text-xs font-medium transition-colors " + (i === reviewIndex ? "border-[#1A73E8] bg-[#E8F0FE] text-[#1967D2]" : "border-[#DADCE0] text-[#3C4043] hover:bg-[#F1F3F4]")}>
+                        className={"rounded-full border px-3 py-1.5 text-xs font-medium transition-colors " + (i === reviewIndex ? "border-primary bg-primary/15 text-primary" : "border-border text-foreground hover:bg-muted")}>
                         {r.rating}★ {r.author_name.split(" ")[0]}
                       </button>
                     ))}
@@ -264,45 +266,45 @@ export function ScannerResult({ scan }: { scan: ReviewScan }) {
                 {review && (
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7B1FA2] text-sm font-medium text-white">{review.author_name[0]}</span>
-                      <span className="text-sm font-medium text-[#202124]">{review.author_name}</span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1A73E8] text-sm font-medium text-white">{review.author_name[0]}</span>
+                      <span className="text-sm font-medium text-foreground">{review.author_name}</span>
                     </div>
-                    <p className="mt-2 flex items-center gap-2 text-xs text-[#70757A]">
+                    <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
                       <GoogleStars value={review.rating} size="h-3 w-3" /> {review.relative_time_description}
                     </p>
-                    <p className="mt-2 text-sm leading-[1.6] text-[#202124]">{review.text || (fr ? "(Note sans commentaire)" : "(Rating with no comment)")}</p>
+                    <p className="mt-2 text-sm leading-[1.6] text-foreground">{review.text || (fr ? "(Note sans commentaire)" : "(Rating with no comment)")}</p>
 
-                    <div className="ml-4 mt-4 border-l-2 border-[#DADCE0] pl-4" aria-live="polite">
+                    <div className="ml-4 mt-4 border-l-2 border-border pl-4" aria-live="polite">
                       <p className="flex flex-wrap items-center gap-2 text-sm">
-                        <span className="font-medium text-[#202124]">{fr ? "Réponse du propriétaire" : "Response from the owner"}</span>
-                        <span className="text-xs text-[#70757A]">{fr ? "à l'instant" : "just now"}</span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF1FF] px-2 py-0.5 text-[10px] font-bold text-[#3B54F5]"><BrandSparkle className="h-3 w-3" /> ReviewsAI</span>
+                        <span className="font-medium text-foreground">{fr ? "Réponse du propriétaire" : "Response from the owner"}</span>
+                        <span className="text-xs text-muted-foreground">{fr ? "à l'instant" : "just now"}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold text-primary"><BrandSparkle className="h-3 w-3" /> ReviewsAI</span>
                       </p>
-                      {drafting && <p className="mt-2 flex items-center gap-2 text-sm text-[#5F6368]"><Loader2 className="h-4 w-4 animate-spin" /> {fr ? "Rédaction en cours…" : "Writing your reply…"}</p>}
-                      {!drafting && reply && <p className="mt-2 whitespace-pre-line text-sm leading-[1.6] text-[#3C4043]">{reply}</p>}
-                      {!drafting && !reply && !error && <p className="mt-2 flex items-center gap-2 text-sm text-[#5F6368]"><Wand2 className="h-4 w-4" /> {fr ? "Choisissez un avis." : "Pick a review."}</p>}
+                      {drafting && <p className="mt-2 flex items-center gap-2 text-sm text-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {fr ? "Rédaction en cours…" : "Writing your reply…"}</p>}
+                      {!drafting && reply && <p className="mt-2 whitespace-pre-line text-sm leading-[1.6] text-foreground">{reply}</p>}
+                      {!drafting && !reply && !error && <p className="mt-2 flex items-center gap-2 text-sm text-foreground"><Wand2 className="h-4 w-4" /> {fr ? "Choisissez un avis." : "Pick a review."}</p>}
                     </div>
                   </div>
                 )}
-                <p className="mt-5 text-[11px] text-[#70757A]">
+                <p className="mt-5 text-[11px] text-muted-foreground">
                   {fr ? "Aperçu : rien n'est publié sur Google tant que vous n'avez pas connecté votre fiche." : "Preview only: nothing is posted to Google until you connect your profile."}
                 </p>
               </div>
             )}
           </div>
 
-          <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-[#16274C] p-5 text-center text-white sm:flex-row sm:justify-between sm:text-left">
+          <div className="cm-cta-end mt-5 flex flex-col items-center gap-4 p-5! sm:flex-row sm:justify-between sm:text-left">
             <p className="text-sm font-semibold leading-6">
               {fr ? "Laissez ReviewsAI répondre à chacun de vos avis, anciens et nouveaux, automatiquement." : "Let ReviewsAI answer every review, old and new, automatically."}
             </p>
-            <Link to="/auth" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#3048DB]">
+            <Link to="/auth" className="cm-btn cm-light sm:w-auto sm:shrink-0">
               {fr ? "Activer le pilote automatique" : "Turn on autopilot"} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       )}
 
-      {error && <p role="alert" className="mt-4 text-sm font-semibold text-[#C2410C]">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-sm font-semibold text-rose-400">{error}</p>}
     </div>
   );
 }
@@ -322,7 +324,7 @@ function PhotoStrip({ refs, name }: { refs: string[]; name: string }) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const usable = refs.filter((ref) => !failed[ref]).slice(0, 3);
   if (usable.length === 0) {
-    return <div className="h-40 bg-[linear-gradient(135deg,#E8F0FE,#FCE8E6_55%,#FEF7E0)] sm:h-52" aria-hidden="true" />;
+    return <div className="h-40 bg-[linear-gradient(135deg,#12203f,#0e1628_55%,#123047)] sm:h-52" aria-hidden="true" />;
   }
   const img = (ref: string, className: string, index: number) => (
     <img key={ref} src={photoSrc(ref)} alt={index === 0 ? name : ""} loading="lazy" decoding="async"

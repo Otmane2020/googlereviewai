@@ -504,9 +504,9 @@
     "hasAccount": "Already have an account? Sign in",
     "continueWithGoogle": "Continue with Google",
     "orContinueWith": "Or with email",
-    "termsAgree": "By continuing, you agree to our",
-    "and": "and our",
-    "termsOfService": "Terms of Service",
+    "termsAgree": "By continuing, you accept the",
+    "and": "and",
+    "termsOfService": "Terms",
     "privacyPolicy": "Privacy Policy",
     "signInButton": "Sign in",
     "signUpButton": "Sign up",
@@ -543,9 +543,9 @@
       "connecting": "Connecting...",
       "redirecting": "Redirecting..."
     },
-    "signInTitle": "Sign in to Reviews AI",
-    "signInSubtitle": "Secure sign-in with your Google account — required to sync your Google Business Profile.",
-    "stripeNotice": "After signing in with Google, you can select a plan and pay securely with Stripe."
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Use the Google account that manages your business.",
+    "stripeNotice": "You pick your plan right after."
   },
   "footer": {
     "description": "AI solution to manage and automatically respond to your Google reviews.",

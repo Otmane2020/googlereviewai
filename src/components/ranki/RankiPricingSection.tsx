@@ -94,11 +94,11 @@ export const RankiPricingSection = () => {
   };
 
   return (
-    <section id="pricing" className="reviewai-flow py-14 sm:py-20 bg-background">
+    <section id="pricing" className="reviewai-flow py-14 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
-            {isFrench ? "Des offres simples." : "Simple plans."} <span className="text-[#3B54F5]">{isFrench ? "Un meilleur suivi de vos avis." : "Better customer conversations."}</span>
+          <h2 className="cm-h2">
+            {isFrench ? "Des offres simples." : "Simple plans."} <span className="cm-grad-text">{isFrench ? "Un meilleur suivi de vos avis." : "Better customer conversations."}</span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             {isFrench ? "Des offres claires, sans engagement. Paiement sécurisé et résiliation à tout moment." : "Straightforward pricing, no commitment. Secure checkout and cancel anytime."}
@@ -106,47 +106,26 @@ export const RankiPricingSection = () => {
         </div>
 
         {/* Billing toggle */}
-        <div className="flex justify-center mb-10">
-          <div className="inline-flex items-center p-1 rounded-full bg-muted border border-border">
-            <button
-              type="button"
-              onClick={() => setBilling("monthly")}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
-                billing === "monthly" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {isFrench ? "Mensuel" : "Monthly"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setBilling("yearly")}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all inline-flex items-center gap-2 ${
-                billing === "yearly" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {isFrench ? "Annuel" : "Yearly"}
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600">
-                -20%
-              </span>
-            </button>
-          </div>
+        <div className="cm-seg mx-auto mb-8 max-w-[360px]" role="group" aria-label={isFrench ? "Facturation" : "Billing"}>
+          <button type="button" aria-pressed={billing === "monthly"} onClick={() => setBilling("monthly")}>
+            {isFrench ? "Mensuel" : "Monthly"}
+          </button>
+          <button type="button" aria-pressed={billing === "yearly"} onClick={() => setBilling("yearly")}>
+            {isFrench ? "Annuel" : "Yearly"} <span className="cm-pro">-20%</span>
+          </button>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="mx-auto grid max-w-5xl items-start gap-3 md:grid-cols-3 md:gap-5">
           {plans.map((p) => {
             const tier = billing === "yearly" ? p.yearly : p.monthly;
             const isLoading = loadingKey === tier.priceKey;
             return (
               <div
                 key={p.name}
-                className={`relative rounded-2xl p-6 border transition-all ${
-                  p.highlight
-                    ? "bg-[#10264a] text-foreground border-[#3b82f6] shadow-[0_20px_60px_rgba(37,99,235,0.2)] md:scale-[1.03]"
-                    : "bg-card border-border hover:border-primary/60 hover:shadow-xl"
-                }`}
+                className={`cm-card relative p-5 sm:p-6 ${p.highlight ? "reviewai-flow-plan-featured" : ""}`}
               >
                 {p.highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-background text-foreground border border-border text-xs font-bold shadow-md">
+                  <div className="cm-badge absolute right-4 top-4">
                     <BrandSparkle className="w-3 h-3" /> {isFrench ? "Le plus populaire" : "Most popular"}
                   </div>
                 )}
@@ -181,7 +160,7 @@ export const RankiPricingSection = () => {
                 <ul className="mt-6 space-y-2.5">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
-                      <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${p.highlight ? "text-background" : "text-primary"}`} />
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-sky-300" />
                       <span className="text-foreground">{f}</span>
                     </li>
                   ))}
@@ -191,7 +170,7 @@ export const RankiPricingSection = () => {
                   <Button
                     size="lg"
                     variant="default"
-                    className="reviewai-flow-cta w-full font-semibold"
+                    className="cm-btn"
                     onClick={() => handleCta(p)}
                     disabled={isLoading}
                   >

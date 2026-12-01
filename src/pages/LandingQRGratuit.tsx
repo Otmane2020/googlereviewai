@@ -83,7 +83,7 @@ export default function LandingQRGratuit() {
             height={1024}
             className="rounded-2xl shadow-2xl w-full h-auto object-cover aspect-[3/2]"
           />
-          <div className="absolute -bottom-4 -left-4 bg-white shadow-xl rounded-xl px-4 py-3 flex items-center gap-2 border">
+          <div className="absolute -bottom-4 -left-4 bg-card shadow-xl rounded-xl px-4 py-3 flex items-center gap-2 border">
             <div className="flex">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
             </div>
@@ -113,7 +113,7 @@ export default function LandingQRGratuit() {
       </section>
 
       {/* Designs */}
-      <section className="bg-white py-16 border-y">
+      <section className="bg-card py-16 border-y">
         <div className="container max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
           <img
             src={designs}
@@ -176,7 +176,7 @@ export default function LandingQRGratuit() {
               { name: "Marc, Coiffeur Urbain", quote: "Mes clients adorent. Plus besoin de demander, ils scannent." },
               { name: "Sofia, Boutique Mode", quote: "Design élégant, ça s'intègre parfaitement à ma déco." },
             ].map((t) => (
-              <Card key={t.name} className="p-5 rounded-2xl bg-white">
+              <Card key={t.name} className="p-5 rounded-2xl bg-card">
                 <div className="flex mb-2">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
                 </div>
@@ -205,7 +205,7 @@ export default function LandingQRGratuit() {
         </p>
       </section>
 
-      <footer className="border-t bg-white">
+      <footer className="border-t bg-card">
         <div className="container max-w-6xl mx-auto px-4 py-6 text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} Reviews AI · <Link to="/privacy" className="underline">Confidentialité</Link> · <Link to="/terms" className="underline">CGV</Link>
         </div>

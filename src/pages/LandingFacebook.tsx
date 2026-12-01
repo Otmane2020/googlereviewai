@@ -91,17 +91,17 @@ const LandingFacebook = () => {
             {/* Urgency badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/20 backdrop-blur-sm rounded-full border border-accent/30 mb-6 animate-fade-in">
               <Gift className="w-4 h-4 text-accent animate-bounce" />
-              <span className="text-card text-sm font-bold">
+              <span className="text-white text-sm font-bold">
                 🎁 2 mois offerts — Offre limitée
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-card leading-tight mb-5 animate-fade-in">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-5 animate-fade-in">
               Vos avis Google répondus
               <span className="block text-accent-gold mt-2">automatiquement par l'IA</span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-card/85 max-w-xl mx-auto mb-8 leading-relaxed animate-fade-in">
+            <p className="text-lg sm:text-xl text-white/85 max-w-xl mx-auto mb-8 leading-relaxed animate-fade-in">
               Reviews AI répond à chaque avis en quelques secondes. 
               Plus de temps perdu, plus de clients satisfaits.
             </p>
@@ -120,7 +120,7 @@ const LandingFacebook = () => {
             </div>
 
             {/* Trust line */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-card/80 text-sm animate-fade-in">
+            <div className="flex flex-wrap items-center justify-center gap-4 text-white/80 text-sm animate-fade-in">
               <span className="flex items-center gap-1.5">
                 <Check className="w-4 h-4 text-secondary" />
                 Sans carte bancaire
@@ -229,13 +229,13 @@ const LandingFacebook = () => {
           <div className="max-w-lg mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/20 rounded-full mb-6">
               <Clock className="w-4 h-4 text-accent" />
-              <span className="text-card text-sm font-bold">Offre limitée — 2 mois gratuits</span>
+              <span className="text-white text-sm font-bold">Offre limitée — 2 mois gratuits</span>
             </div>
             
-            <h2 className="text-2xl sm:text-3xl font-bold text-card mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Ready à automatiser vos avis Google ?
             </h2>
-            <p className="text-card/80 mb-8">
+            <p className="text-white/80 mb-8">
               Commencez votre essai gratuit de 2 mois maintenant. Aucune carte bancaire requise.
             </p>
 
@@ -249,7 +249,7 @@ const LandingFacebook = () => {
               Démarrer maintenant — C'est gratuit
             </Button>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-6 text-card/70 text-xs">
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-6 text-white/70 text-xs">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Paiement sécurisé

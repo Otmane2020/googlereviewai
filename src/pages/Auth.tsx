@@ -7,7 +7,7 @@ import { AppLoadingBar } from "@/components/AppLoadingBar";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
-import { ArrowLeft, Loader2, Check, ShieldCheck, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Loader2, Check, AlertTriangle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import { isActivePaidPlan } from "@/lib/planEntitlements";
@@ -173,15 +173,15 @@ const Auth = () => {
         <div className="absolute w-[220px] h-[220px] rounded-full border border-white/15 -left-28 bottom-20 pointer-events-none" />
         <div className="relative space-y-8">
           <div>
-            <h1 className="text-4xl font-bold text-card mb-4">
+            <h1 className="text-4xl font-bold text-white mb-4">
               {t("auth.manageReviewsWithAI")}
             </h1>
-            <p className="text-card/80 text-lg">{t("auth.joinBusinesses")}</p>
+            <p className="text-white/80 text-lg">{t("auth.joinBusinesses")}</p>
           </div>
           <ul className="space-y-4">
             {benefits.map((benefit) => (
-              <li key={benefit} className="flex items-center gap-3 text-card">
-                <div className="w-6 h-6 rounded-full bg-card/20 flex items-center justify-center">
+              <li key={benefit} className="flex items-center gap-3 text-white">
+                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
                   <Check className="w-4 h-4" />
                 </div>
                 {benefit}
@@ -189,23 +189,18 @@ const Auth = () => {
             ))}
           </ul>
         </div>
-        <p className="text-card/60 text-sm">
+        <p className="text-white/60 text-sm">
           © {new Date().getFullYear()} Reviews AI. {t("common.allRightsReserved")}
         </p>
       </div>
 
       {/* Right panel */}
       <div className="flex-1 flex flex-col bg-transparent">
-        <div className="lg:hidden p-3 sm:p-4 border-b border-border/60 bg-card">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2 text-muted-foreground">
-              <ArrowLeft className="w-5 h-5" />
-              <span>{t("auth.back")}</span>
-            </Link>
-            <div className="flex items-center gap-2">
-              <LanguageSwitcher variant="dropdown" />
-              <RankiLogo showBadge={false} compactOnMobile />
-            </div>
+        <div className="cm-header px-4 lg:hidden">
+          <Link to="/" aria-label="Reviews AI"><RankiLogo showBadge={false} compactOnMobile /></Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher variant="dropdown" />
+            <Link to="/" className="cm-navbtn"><ArrowLeft className="mr-1 h-4 w-4" />{t("auth.back")}</Link>
           </div>
         </div>
 
@@ -213,8 +208,8 @@ const Auth = () => {
           <LanguageSwitcher variant="dropdown" />
         </div>
 
-        <div className="flex-1 flex items-center justify-center px-4 py-7 sm:px-8">
-          <div className="w-full max-w-md reviewai-surface px-5 py-7 sm:p-9 space-y-6">
+        <div className="flex-1 flex items-start justify-center px-4 pb-8 pt-4 sm:px-8 lg:items-center">
+          <div className="w-full max-w-[520px] space-y-6 lg:rounded-[20px] lg:border lg:border-border lg:bg-card lg:p-9">
             <div className="hidden lg:block">
               <Link
                 to="/"
@@ -237,7 +232,7 @@ const Auth = () => {
               </div>
             )}
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              <h2 className="text-[clamp(30px,8vw,40px)] font-extrabold leading-[1.05] tracking-tight text-foreground">
                 {t("auth.signInTitle")}
               </h2>
               <p className="text-muted-foreground mt-2">
@@ -247,7 +242,7 @@ const Auth = () => {
 
             <Button
               type="button"
-              className="w-full h-12 rounded-xl text-base font-semibold reviewai-brand-gradient shadow-md shadow-primary/15 hover:brightness-105"
+              className="cm-btn"
               onClick={handleGoogle}
               disabled={isGoogleLoading}
             >
@@ -266,12 +261,7 @@ const Auth = () => {
               )}
             </Button>
 
-            <div className="flex items-start gap-2 text-xs text-muted-foreground bg-primary/5 border border-primary/10 rounded-xl p-3">
-              <ShieldCheck className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-              <span>
-                {t("auth.stripeNotice")}
-              </span>
-            </div>
+            <p className="text-center text-sm text-muted-foreground">{t("auth.stripeNotice")}</p>
 
             <p className="text-xs text-center text-muted-foreground">
               {t("auth.termsAgree")}{" "}

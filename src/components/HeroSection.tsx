@@ -30,21 +30,21 @@ export const HeroSection = () => {
       <div className="relative container mx-auto px-5 sm:px-6 pt-20 sm:pt-24 md:pt-28 pb-12 md:pb-20">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-card/10 backdrop-blur-sm rounded-full border border-card/20 mb-6 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-card/20 mb-6 animate-fade-in">
             <Rocket className="w-4 h-4 text-accent" />
-            <span className="text-card text-xs sm:text-sm font-medium">
+            <span className="text-white text-xs sm:text-sm font-medium">
               {t("hero.trustedBy")}
             </span>
           </div>
 
           {/* Main headline */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-card leading-tight mb-5 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5 animate-fade-in" style={{ animationDelay: "0.1s" }}>
             {t("hero.title")}
             <span className="block text-accent-gold mt-2">{t("hero.titleHighlight")}</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg md:text-xl text-card/85 max-w-2xl mx-auto mb-8 animate-fade-in leading-relaxed" style={{ animationDelay: "0.2s" }}>
+          <p className="text-base sm:text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-8 animate-fade-in leading-relaxed" style={{ animationDelay: "0.2s" }}>
             {t("hero.subtitle")}
           </p>
 
@@ -71,7 +71,7 @@ export const HeroSection = () => {
                 <Button 
                   variant="outline" 
                   size="xl" 
-                  className="gap-2 bg-card/10 border-card/30 text-card hover:bg-card/20 w-full sm:w-auto" 
+                  className="gap-2 bg-white/10 border-white/30 text-white hover:bg-white/20 w-full sm:w-auto" 
                   onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
                 >
                   {t("hero.ctaSecondary")}
@@ -114,30 +114,30 @@ export const HeroSection = () => {
           {/* Desktop Stats */}
           <div className="hidden sm:grid grid-cols-3 gap-8 max-w-2xl mx-auto mb-10 animate-fade-in" style={{ animationDelay: "0.35s" }}>
             <div className="text-center">
-              <div className="flex items-center justify-center gap-2 text-3xl font-bold text-card mb-1">
+              <div className="flex items-center justify-center gap-2 text-3xl font-bold text-white mb-1">
                 <Bot className="w-6 h-6 text-accent" />
                 <span>ChatGPT</span>
               </div>
-              <p className="text-card/70 text-sm">{t("aeo.title")}</p>
+              <p className="text-white/70 text-sm">{t("aeo.title")}</p>
             </div>
             <div className="text-center border-x border-card/20">
-              <div className="flex items-center justify-center gap-2 text-3xl font-bold text-card mb-1">
+              <div className="flex items-center justify-center gap-2 text-3xl font-bold text-white mb-1">
                 <TrendingUp className="w-6 h-6 text-accent-gold" />
                 <span>+40%</span>
               </div>
-              <p className="text-card/70 text-sm">{t("features.seo")}</p>
+              <p className="text-white/70 text-sm">{t("features.seo")}</p>
             </div>
             <div className="text-center">
-              <div className="flex items-center justify-center gap-2 text-3xl font-bold text-card mb-1">
+              <div className="flex items-center justify-center gap-2 text-3xl font-bold text-white mb-1">
                 <Search className="w-6 h-6 text-secondary" />
                 <span>#1</span>
               </div>
-              <p className="text-card/70 text-sm">{t("maps.title")}</p>
+              <p className="text-white/70 text-sm">{t("maps.title")}</p>
             </div>
           </div>
 
           {/* Trust badges */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-card/80 text-xs sm:text-sm animate-fade-in" style={{ animationDelay: "0.4s" }}>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-white/80 text-xs sm:text-sm animate-fade-in" style={{ animationDelay: "0.4s" }}>
             <div className="flex items-center gap-2">
               <Check className="w-4 h-4 text-secondary" />
               <span>100% gratuit</span>
@@ -150,13 +150,13 @@ export const HeroSection = () => {
               <Check className="w-4 h-4 text-secondary" />
               <span>+500 entreprises</span>
             </div>
-            <TrustAvisLabel className="text-card/80 hover:text-card" />
+            <TrustAvisLabel className="text-white/80 hover:text-white" />
           </div>
         </div>
 
         {/* Demo Preview */}
         <div className="mt-10 sm:mt-14 max-w-4xl mx-auto animate-fade-in" style={{ animationDelay: "0.5s" }}>
-          <div className="bg-card/10 backdrop-blur-lg rounded-2xl border border-card/20 p-3 sm:p-4 shadow-2xl">
+          <div className="bg-white/10 backdrop-blur-lg rounded-2xl border border-card/20 p-3 sm:p-4 shadow-2xl">
             <div className="bg-card rounded-xl p-4 sm:p-6 shadow-lg">
               {/* Review */}
               <div className="flex items-start gap-3 mb-4">
