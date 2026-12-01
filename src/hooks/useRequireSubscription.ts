@@ -36,7 +36,7 @@ export const useRequireSubscription = () => {
       if (cancelled) return;
       if (error || !profile) {
         setState({ loading: false, valid: false, plan: null, status: null });
-        navigate("/onboarding?step=plan", { replace: true });
+        navigate("/onboarding", { replace: true });
         return;
       }
       const paidSubscription = isActivePaidPlan(profile);
@@ -46,7 +46,7 @@ export const useRequireSubscription = () => {
         && Number(profile.credits || 0) > 0;
       const valid = paidSubscription || paidCreditPack;
       setState({ loading: false, valid, plan: profile.plan_name || (paidCreditPack ? "Credits" : null), status: profile.subscription_status });
-      if (!valid) navigate("/onboarding?step=plan", { replace: true });
+      if (!valid) navigate("/onboarding", { replace: true });
     })();
 
     return () => { cancelled = true; };

@@ -76,9 +76,10 @@ const Auth = () => {
     // If there are no managed locations yet, let onboarding discover them
     // using the stored refresh token. Never purge accounts for API failures.
     // A legacy onboarding_completed=true may reflect an abandoned checkout.
-    const hasExplicitFreeChoice = Boolean(profile?.onboarding_completed && profile?.free_plan_selected_at);
     const hasVerifiedPaidPlan = isActivePaidPlan(profile);
-    if ((!hasExplicitFreeChoice && !hasVerifiedPaidPlan) || (businessCount || 0) === 0) {
+    // There is no free plan: without a verified paid plan the account goes
+    // through onboarding, which ends with the payment step.
+    if (!hasVerifiedPaidPlan || (businessCount || 0) === 0) {
       navigate("/onboarding", { replace: true });
     } else if (nextParam !== "/") {
       navigate(nextParam, { replace: true });

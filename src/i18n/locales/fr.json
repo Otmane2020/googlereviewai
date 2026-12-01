@@ -74,7 +74,7 @@
     "geoRank": "GEO Rank",
     "reviewsAI": "Avis IA",
     "howItWorks": "Comment ça marche",
-    "startFree": "Commencer gratuitement",
+    "startFree": "Commencer",
     "menu": "Menu"
   },
   "landingUI": {
@@ -124,7 +124,7 @@
     },
     "cta": {
       "title": "Boostez vos ventes dès aujourd'hui",
-      "subtitle": "Rejoignez les centaines d'établissements qui utilisent Reviews AI pour améliorer leur positionnement et dominer ChatGPT, Gemini et Perplexity. Gratuit à vie — sans carte bancaire.",
+      "subtitle": "Rejoignez les centaines d'établissements qui utilisent Reviews AI pour améliorer leur positionnement et dominer ChatGPT, Gemini et Perplexity. Sans engagement, résiliable à tout moment.",
       "button": "Commencer gratuitement",
       "free": "Offre 100% gratuite",
       "noCard": "Sans carte bancaire",
@@ -183,7 +183,7 @@
     "analyzesSentiment": "Analyse le sentiment et adapte le ton",
     "publishesDirect": "Publie directement sur Google Business",
     "recruit": "Recruter Starly",
-    "freeTrial": "3 réponses IA offertes",
+    "freeTrial": "Sans engagement, résiliable à tout moment",
     "noCommitment": "Sans engagement"
   },
   "cta": {
@@ -335,7 +335,7 @@
     "currentPlan": "Plan actuel",
     "choosePlan": "Choisir ce plan",
     "getStarted": "Commencer",
-    "freeTrial": "3 réponses IA offertes",
+    "freeTrial": "Sans engagement, résiliable à tout moment",
     "noCreditCard": "Sans CB",
     "cancelAnytime": "Sans engagement",
     "allinone": {
@@ -436,7 +436,7 @@
     "notifications": "Notifications",
     "settings": "Paramètres",
     "credits": "crédits",
-    "freePlan": "Offre gratuite",
+    "freePlan": "Aucune offre active",
     "plan": "Offre",
     "upgrade": "Passer Premium",
     "helpSupport": "Aide & support",
@@ -517,7 +517,7 @@
     "manageReviewsWithAI": "Gérez vos avis Google avec l'IA",
     "joinBusinesses": "Rejoignez des centaines d'entreprises qui automatisent leurs réponses aux avis.",
     "benefits": {
-      "freeTrial": "3 réponses IA offertes",
+      "freeTrial": "Sans engagement, résiliable à tout moment",
       "unlimitedResponses": "Réponses IA illimitées",
       "gmbSync": "Synchronisation Google My Business",
       "prioritySupport": "Support prioritaire"
@@ -852,7 +852,7 @@
       },
       {
         "q": "Existe-t-il une offre gratuite ?",
-        "a": "Oui. Chaque compte gratuit reçoit 3 réponses IA offertes pour les avis Google, une seule fois, sans carte bancaire. Après la troisième réponse, choisissez un abonnement pour continuer. Les crédits gratuits ne sont pas renouvelés chaque mois."
+        "a": "Non. L'analyse de votre fiche et l'exemple de réponse sont gratuits et sans compte. Pour utiliser ReviewsAI sur votre fiche, il faut choisir une offre payante, sans engagement et résiliable à tout moment."
       }
     ]
   },
@@ -860,7 +860,7 @@
     "welcomeBack": "Bon retour,",
     "credits": "Crédits",
     "trial": "Essai gratuit",
-    "trialDesc": "3 réponses IA offertes par compte",
+    "trialDesc": "Sans engagement, résiliable à tout moment",
     "upgrade": "Changer d'offre",
     "responseRate": "Taux de réponse",
     "averageRating": "Note moyenne",

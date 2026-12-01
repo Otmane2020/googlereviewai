@@ -9,7 +9,7 @@ const ChoosePlan = () => {
   useEffect(() => {
     if (!loading) {
       if (user) {
-        navigate("/onboarding?step=plan", { replace: true });
+        navigate("/onboarding", { replace: true });
       } else {
         navigate("/auth", { replace: true });
       }

@@ -243,8 +243,8 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
             <p className="mt-3 text-muted-foreground">{fr ? "Connectez le compte Google qui gère cette fiche." : "Connect the Google account that manages this profile."}</p>
             <ul className="mt-5 space-y-2">
               {(fr
-                ? ["Réponse à chaque avis, anciens et nouveaux", "Votre ton et votre signature", "3 réponses offertes, sans carte bancaire"]
-                : ["A reply to every review, old and new", "Your tone and your signature", "3 replies on us, no card required"]
+                ? ["Réponse à chaque avis, anciens et nouveaux", "Votre ton et votre signature", "Sans engagement, résiliable à tout moment"]
+                : ["A reply to every review, old and new", "Your tone and your signature", "No commitment, cancel anytime"]
               ).map((label) => (
                 <li key={label} className="cm-card flex items-center gap-3 px-4 py-3 text-sm font-semibold">
                   <span className="cm-grad flex h-6 w-6 shrink-0 items-center justify-center rounded-full"><Check className="h-3.5 w-3.5" /></span>

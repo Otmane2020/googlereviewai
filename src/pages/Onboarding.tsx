@@ -22,7 +22,9 @@ import {
   buildReviewSignatureChoice, type ReviewSignatureMode,
 } from "../../supabase/functions/_shared/review-signature";
 
-const STEPS = ["Welcome", "Choose location", "AI tone", "Pick a plan"];
+// One decision per screen: profile, reply tone, signature, then payment.
+const STEPS = ["Welcome", "Choose location", "AI tone", "Signature", "Pick a plan"];
+const PLAN_STEP = STEPS.length - 1;
 
 const PLANS = [
   {
@@ -64,7 +66,7 @@ const Onboarding = () => {
   const { initiateOAuth } = useGoogleOAuth();
   const { i18n } = useTranslation();
   const isFrench = normalizeLanguage(i18n.resolvedLanguage || i18n.language) === "fr";
-  const stepPills = isFrench ? ["Accueil", "Fiche", "Ton", "Offre"] : ["Start", "Profile", "Tone", "Plan"];
+  const stepPills = isFrench ? ["Accueil", "Fiche", "Ton", "Signature", "Paiement"] : ["Start", "Profile", "Tone", "Signature", "Payment"];
   const [syncError, setSyncError] = useState<string | null>(null);
   const [needsReconnect, setNeedsReconnect] = useState(false);
   const [discovering, setDiscovering] = useState(false);
@@ -208,12 +210,11 @@ const Onboarding = () => {
       const savedStep = Number(localStorage.getItem("reviewsai_onboarding_step_" + user.id) || "0");
       const returningFromCheckout = new URLSearchParams(window.location.search).get("step") === "plan";
       if (managed.length > 0) {
-        if (returningFromCheckout || profile?.onboarding_completed || savedStep >= 3 || Boolean(aiSettings?.user_id)) {
-          setStep(3);
-        } else if (savedStep >= 2) {
-          setStep(2);
-        } else if (savedStep >= 1) {
-          setStep(1);
+        if (returningFromCheckout || savedStep >= PLAN_STEP) {
+          setStep(PLAN_STEP);
+        } else {
+          // The profile is already chosen: continue with the reply tone, then the signature.
+          setStep(Math.max(2, Math.min(savedStep, PLAN_STEP - 1)));
         }
       } else if (savedStep >= 1) {
         setStep(1);
@@ -339,7 +340,7 @@ const Onboarding = () => {
     setPlanLoading(priceKey);
     try {
       // Never complete onboarding until Stripe confirms an active subscription.
-      localStorage.setItem("reviewsai_onboarding_step_" + user.id, "3");
+      localStorage.setItem("reviewsai_onboarding_step_" + user.id, String(PLAN_STEP));
       const { data, error } = await supabase.functions.invoke("create-checkout", {
         body: {
           priceKey,
@@ -536,9 +537,18 @@ const Onboarding = () => {
                   ))}
                 </RadioGroup>
 
-                <div className="space-y-3 border-t border-border/60 pt-5">
+                <div className="flex flex-col-reverse pt-1">
+                  <button type="button" className="cm-link" onClick={back}>{isFrench ? "Retour" : "Back"}</button>
+                  <Button className="cm-btn" onClick={next}>{isFrench ? "Continuer" : "Continue"} <ArrowRight className="w-4 h-4 ml-2" /></Button>
+                </div>
+              </div>
+            )}
+
+            {step === 3 && (
+              <div className="reviewai-flow-step space-y-4">
+                <div className="space-y-3">
                   <div>
-                    <h3 className="text-base font-bold text-foreground">{isFrench ? "Qui signe vos réponses ?" : "Who signs your replies?"}</h3>
+                    <h2 className="text-xl font-bold text-foreground">{isFrench ? "Qui signe vos réponses ?" : "Who signs your replies?"}</h2>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                       {isFrench
                         ? "Le nom de l'établissement est détecté et raccourci automatiquement. Vous pouvez le modifier."
@@ -624,13 +634,13 @@ const Onboarding = () => {
                 <div className="flex flex-col-reverse pt-1">
                   <button type="button" className="cm-link" onClick={back}>{isFrench ? "Retour" : "Back"}</button>
                   <Button className="cm-btn" onClick={handleSaveAI} disabled={loading}>
-                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>{isFrench ? "Enregistrer et continuer" : "Save & continue"} <ArrowRight className="w-4 h-4 ml-2" /></>}
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>{isFrench ? "Continuer vers le paiement" : "Continue to payment"} <ArrowRight className="w-4 h-4 ml-2" /></>}
                   </Button>
                 </div>
               </div>
             )}
 
-            {step === 3 && (
+            {step === PLAN_STEP && (
               <div className="reviewai-flow-step space-y-5">
                 <div className="text-center">
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-3">
