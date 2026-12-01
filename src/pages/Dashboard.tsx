@@ -308,7 +308,7 @@ const Dashboard = () => {
     }
 
     setLoading(false);
-  }, [user]);
+  }, [user, i18n.language]);
 
 
   const switchDashboardLocation = async (businessId: string) => {
