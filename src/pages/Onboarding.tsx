@@ -82,6 +82,26 @@ const Onboarding = () => {
   const [customSignature, setCustomSignature] = useState("");
   const [planLoading, setPlanLoading] = useState<string | null>(null);
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const [preSignupPreview, setPreSignupPreview] = useState<{name: string; address: string; rating: number | null; reviews: number | null} | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("reviewsai_pre_signup_business");
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.name === "string" && parsed.name.trim()) {
+        setPreSignupPreview({
+          name: parsed.name.trim(),
+          address: typeof parsed.address === "string" ? parsed.address : "",
+          rating: typeof parsed.rating === "number" ? parsed.rating : null,
+          reviews: typeof parsed.reviews === "number" ? parsed.reviews : null,
+        });
+      }
+    } catch {
+      sessionStorage.removeItem("reviewsai_pre_signup_business");
+    }
+  }, []);
+
 
   const loadBusinesses = async () => {
     if (!user) return;
@@ -269,6 +289,8 @@ const Onboarding = () => {
   const handleContinueLocation = () => {
     if (!user || !selectedBusinessId) return;
     localStorage.setItem("googlereviewai.com_selected_business_" + user.id, selectedBusinessId);
+    sessionStorage.removeItem("reviewsai_pre_signup_business");
+    setPreSignupPreview(null);
     next();
   };
 
@@ -393,8 +415,29 @@ const Onboarding = () => {
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{isFrench ? "Bienvenue sur Reviews AI" : "Welcome to Reviews AI"}</h2>
                 <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-md mx-auto">
-                  {isFrench ? "Votre compte Google est connecté. Choisissez un établissement, personnalisez vos réponses et démarrez avec le bon forfait." : "Your Google account is connected. Choose a location, personalize your replies and select your plan."}
+                  {preSignupPreview
+                    ? (isFrench ? "Votre recherche a été conservée. Nous allons retrouver et associer cette fiche à votre compte après la connexion Google Business." : "Your search has been saved. We'll match this listing to your account after you connect Google Business.")
+                    : (isFrench ? "Votre compte Google est connecté. Choisissez un établissement, personnalisez vos réponses et démarrez avec le bon forfait." : "Your Google account is connected. Choose a location, personalize your replies and select your plan.")}
                 </p>
+                {preSignupPreview && (
+                  <div className="mx-auto w-full max-w-md rounded-2xl border border-primary/25 bg-primary/[0.07] p-4 text-left">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary"><Building2 className="h-5 w-5" /></div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-bold uppercase tracking-[.12em] text-primary">{isFrench ? "Établissement recherché" : "Business you looked up"}</p>
+                        <p className="mt-1 font-bold text-foreground">{preSignupPreview.name}</p>
+                        {preSignupPreview.address && <p className="mt-1 text-xs text-muted-foreground">{preSignupPreview.address}</p>}
+                        {(preSignupPreview.rating !== null || preSignupPreview.reviews !== null) && (
+                          <p className="mt-2 text-xs text-muted-foreground">
+                            {preSignupPreview.rating !== null ? `★ ${preSignupPreview.rating.toFixed(1)}` : ""}
+                            {preSignupPreview.reviews !== null ? ` · ${preSignupPreview.reviews.toLocaleString()} ${isFrench ? "avis publics" : "public reviews"}` : ""}
+                          </p>
+                        )}
+                      </div>
+                      <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-bold text-emerald-600">{isFrench ? "Mémorisé" : "Saved"}</span>
+                    </div>
+                  </div>
+                )}
                 <Button size="lg" onClick={next} className="w-full sm:w-auto px-9 h-12 rounded-xl reviewai-brand-gradient font-semibold shadow-md shadow-primary/15">
                   {isFrench ? "Commencer" : "Get started"} <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
