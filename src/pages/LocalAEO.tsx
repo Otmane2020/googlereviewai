@@ -104,7 +104,7 @@ const LocalAEO = () => {
         <title>Local GEO – Apparaissez dans ChatGPT & Gemini | Reviews AI</title>
         <meta
           name="description"
-          content="Optimisez votre visibilité locale dans ChatGPT, Gemini et les assistants IA. Générez automatiquement des Q&A GEO pour être recommandé par l'IA. Essai gratuit."
+          content="Optimisez votre visibilité locale dans ChatGPT, Gemini et les assistants IA. Générez automatiquement des Q&A GEO pour être recommandé par l'IA."
         />
         <link rel="canonical" href="https://reviewsai.store/local-geo" />
         <meta property="og:title" content="Local GEO – Apparaissez dans ChatGPT & Gemini" />
@@ -147,7 +147,7 @@ const LocalAEO = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/auth">
                   <Button size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 font-semibold px-8">
-                    Essayer Gratuitement
+                    Commencer
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>

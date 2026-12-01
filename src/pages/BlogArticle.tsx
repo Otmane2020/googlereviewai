@@ -193,7 +193,7 @@ const BlogArticle = () => {
               <div className="container mx-auto px-4 text-center max-w-2xl">
                 <h2 className="text-2xl font-bold mb-4">Turn review management into a repeatable system</h2>
                 <p className="text-muted-foreground mb-6">Use Reviews AI to organize review replies, local visibility and reputation workflows from one place.</p>
-                <Button asChild size="lg"><Link to="/auth">Start free</Link></Button>
+                <Button asChild size="lg"><Link to="/auth">Get started</Link></Button>
               </div>
             </section>
           </main>
@@ -253,7 +253,6 @@ const BlogArticle = () => {
   return (
     <>
       <Helmet>
-        <html lang="en" />
         <title>{dynamicArticle.title} | Reviews AI Blog</title>
         <meta name="description" content={dynamicDescription} />
         <meta name="robots" content="index, follow" />
@@ -300,7 +299,7 @@ const BlogArticle = () => {
             <div className="container mx-auto px-4 text-center max-w-2xl">
               <h2 className="text-2xl font-bold mb-4">Ready to improve your local visibility?</h2>
               <p className="text-muted-foreground mb-6">Use Reviews AI to manage reviews and strengthen your local presence.</p>
-              <Button asChild size="lg"><Link to="/auth">Start free</Link></Button>
+              <Button asChild size="lg"><Link to="/auth">Get started</Link></Button>
             </div>
           </section>
         </main>

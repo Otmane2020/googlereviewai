@@ -24,6 +24,7 @@ Disallow: /businesses
 Disallow: /notifications
 Disallow: /seo-autopost
 Disallow: /aeo-rank
+Disallow: /geo-rank
 Disallow: /maps-rank
 Disallow: /gmb-post
 Disallow: /commandes
@@ -35,6 +36,10 @@ Disallow: /api/
 
 # Administration
 Disallow: /admin
+
+# Internal QA / dev-only pages
+Disallow: /checklist
+Disallow: /seo-engine-test
 
 # Campaign landing /landing is crawlable but declares noindex + canonical to /.
 # Internal paid campaign variations remain excluded from organic discovery.

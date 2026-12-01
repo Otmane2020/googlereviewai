@@ -44,7 +44,7 @@ serve(async (req) => {
     const twiml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
   <Say language="fr-FR" voice="Polly.Lea">
-    Parfait ! Nous vous envoyons un SMS avec le lien pour commencer votre essai gratuit de 14 jours.
+    Parfait ! Nous vous envoyons un SMS avec le lien pour commencer.
     À très bientôt !
   </Say>
   <Hangup/>
@@ -77,7 +77,7 @@ serve(async (req) => {
     </Say>
   </Gather>
   <Say language="fr-FR" voice="Polly.Lea">
-    Pas de problème. Vous pouvez nous retrouver sur starlinko point app. Bonne journée !
+    Pas de problème. Vous pouvez nous retrouver sur reviews ai point store. Bonne journée !
   </Say>
 </Response>`;
 

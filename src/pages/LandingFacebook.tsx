@@ -24,7 +24,7 @@ const TESTIMONIALS = [
   {
     name: "Karim B.",
     business: "Auto Services Plus",
-    text: "L'essai gratuit m'a convaincu en 2 jours. Le SEO automatique est un game changer.",
+    text: "La mise en route en quelques minutes m'a convaincu tout de suite. Le SEO automatique est un game changer.",
     rating: 5,
   },
 ];
@@ -62,8 +62,8 @@ const LandingFacebook = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Reviews AI - Automatisez vos Avis Google avec l'IA | 2 Mois Gratuits</title>
-        <meta name="description" content="Répondez à tous vos avis Google en 1 clic grâce à l'IA. Essai gratuit 2 mois, sans carte bancaire. +500 entreprises utilisent Reviews AI." />
+        <title>Reviews AI - Automatisez vos Avis Google avec l'IA</title>
+        <meta name="description" content="Répondez à tous vos avis Google en 1 clic grâce à l'IA. +500 entreprises utilisent Reviews AI." />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="canonical" href="https://reviewsai.store/lp/facebook" />
       </Helmet>
@@ -74,7 +74,7 @@ const LandingFacebook = () => {
           <RankiLogo />
           <Button size="sm" onClick={() => navigate("/auth")} className="gap-1.5">
             <Zap className="w-4 h-4" />
-            Essai gratuit
+            Commencer
           </Button>
         </div>
       </header>
@@ -115,7 +115,7 @@ const LandingFacebook = () => {
                 onClick={() => navigate("/auth")}
               >
                 <Gift className="w-5 h-5" />
-                Démarrer 2 mois gratuits
+                Commencer maintenant
               </Button>
             </div>
 
@@ -229,14 +229,14 @@ const LandingFacebook = () => {
           <div className="max-w-lg mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/20 rounded-full mb-6">
               <Clock className="w-4 h-4 text-accent" />
-              <span className="text-white text-sm font-bold">Offre limitée — 2 mois gratuits</span>
+              <span className="text-white text-sm font-bold">Sans engagement, résiliable à tout moment</span>
             </div>
             
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Ready à automatiser vos avis Google ?
             </h2>
             <p className="text-white/80 mb-8">
-              Commencez votre essai gratuit de 2 mois maintenant. Aucune carte bancaire requise.
+              Choisissez votre offre et démarrez en quelques minutes.
             </p>
 
             <Button 
@@ -246,7 +246,7 @@ const LandingFacebook = () => {
               onClick={() => navigate("/auth")}
             >
               <Gift className="w-5 h-5" />
-              Démarrer maintenant — C'est gratuit
+              Démarrer maintenant
             </Button>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-6 text-white/70 text-xs">

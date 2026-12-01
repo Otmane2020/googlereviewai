@@ -5,7 +5,7 @@ const Restaurants = () => (
     canonicalSlug="restaurants"
     breadcrumbName="Restaurants"
     pageTitle="Logiciel d'avis Google pour restaurants — Réponses IA | Reviews AI"
-    pageDescription="Reviews AI automatise les réponses aux avis Google de votre restaurant. Ton hospitalier, réponses en moins de 2h, plus d'avis positifs. Essai gratuit."
+    pageDescription="Reviews AI automatise les réponses aux avis Google de votre restaurant. Ton hospitalier, réponses en moins de 2h, plus d'avis positifs."
   />
 );
 

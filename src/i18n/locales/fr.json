@@ -125,8 +125,8 @@
     "cta": {
       "title": "Boostez vos ventes dès aujourd'hui",
       "subtitle": "Rejoignez les centaines d'établissements qui utilisent Reviews AI pour améliorer leur positionnement et dominer ChatGPT, Gemini et Perplexity. Sans engagement, résiliable à tout moment.",
-      "button": "Commencer gratuitement",
-      "free": "Offre 100% gratuite",
+      "button": "Commencer",
+      "free": "Sans engagement",
       "noCard": "Sans carte bancaire",
       "cancelAnytime": "Annulable à tout moment"
     },
@@ -163,7 +163,7 @@
     "title": "Répondez à vos avis Google",
     "titleHighlight": "en quelques secondes grâce à l'IA",
     "subtitle": "Reviews AI génère des réponses personnalisées et professionnelles pour chaque avis Google de votre établissement. Gagnez du temps et améliorez votre e-réputation.",
-    "cta": "Essai gratuit 3 jours",
+    "cta": "Commencer",
     "ctaSecondary": "Voir la démo",
     "installApp": "Installer l'app",
     "trustedBy": "Utilisé par +500 établissements"
@@ -376,7 +376,7 @@
       "unlimited": "Illimité"
     },
     "trialBadge": "ESSAI {{days}} JOURS",
-    "startTrial": "Démarrer l'essai",
+    "startTrial": "Choisir ce plan",
     "thenPrice": "puis {{price}}/mois",
     "planFeatures": {
       "starter1": "Réponses IA aux avis Google",
@@ -667,7 +667,7 @@
       "googleMaps": "Top 3",
       "googleMapsLabel": "Google Maps"
     },
-    "cta": "Essayer gratuitement pendant 2 mois",
+    "cta": "Essayer maintenant",
     "ctaSubtext": "Sans carte bancaire • Annulation à tout moment"
   },
   "sectorDemo": {

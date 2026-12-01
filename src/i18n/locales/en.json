@@ -125,8 +125,8 @@
     "cta": {
       "title": "Boost your sales today",
       "subtitle": "Join hundreds of businesses using Reviews AI to improve their ranking and dominate ChatGPT, Gemini and Perplexity. No commitment, cancel anytime.",
-      "button": "Start for free",
-      "free": "100% free plan",
+      "button": "Get started",
+      "free": "No commitment",
       "noCard": "No credit card",
       "cancelAnytime": "Cancel anytime"
     },
@@ -163,7 +163,7 @@
     "title": "Respond to your Google reviews",
     "titleHighlight": "in seconds with AI",
     "subtitle": "Reviews AI generates personalized and professional responses for every Google review of your business. Save time and improve your online reputation.",
-    "cta": "Start free 3-day trial",
+    "cta": "Get started",
     "ctaSecondary": "Watch demo",
     "installApp": "Install the app",
     "trustedBy": "Trusted by 500+ businesses"
@@ -376,7 +376,7 @@
       "unlimited": "Unlimited"
     },
     "trialBadge": "{{days}}-DAY TRIAL",
-    "startTrial": "Start free trial",
+    "startTrial": "Choose this plan",
     "thenPrice": "then {{price}}/mo",
     "planFeatures": {
       "starter1": "AI responses to Google reviews",
@@ -667,7 +667,7 @@
       "googleMaps": "Top 3",
       "googleMapsLabel": "Google Maps"
     },
-    "cta": "Try free for 2 months",
+    "cta": "Try it now",
     "ctaSubtext": "No credit card • Cancel anytime"
   },
   "sectorDemo": {

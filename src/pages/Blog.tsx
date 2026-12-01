@@ -255,7 +255,7 @@ const Blog = () => {
             <div className="container mx-auto px-4 text-center">
               <h2 className="text-2xl sm:text-3xl font-bold mb-4">Put the guides into practice</h2>
               <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Manage reviews, monitor local visibility and build a repeatable reputation workflow with Reviews AI.</p>
-              <Link to="/auth" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors">Start free <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/auth" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors">Get started <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </section>
         </main>

@@ -109,9 +109,9 @@ const GmbAutopostingGuide = () => {
             "description": "Solution IA d'autoposting pour Google My Business. Publications automatiques, Q&A GEO, articles SEO locaux.",
             "offers": {
               "@type": "Offer",
-              "price": "0",
+              "price": "19",
               "priceCurrency": "EUR",
-              "description": "Essai gratuit 7 jours"
+              "description": "À partir de 19€/mois, sans offre gratuite"
             },
             "aggregateRating": {
               "@type": "AggregateRating",
@@ -180,7 +180,7 @@ const GmbAutopostingGuide = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button size="lg" asChild>
                     <Link to="/auth">
-                      Commencer gratuitement
+                      Commencer
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
@@ -190,7 +190,7 @@ const GmbAutopostingGuide = () => {
                 </div>
                 
                 <p className="text-sm text-muted-foreground mt-4">
-                  ✓ Essai gratuit 7 jours &nbsp; ✓ Sans carte bancaire &nbsp; ✓ Annulation facile
+                  ✓ Sans engagement &nbsp; ✓ Résiliable à tout moment &nbsp; ✓ Mise en route en 5 minutes
                 </p>
               </div>
             </div>
@@ -444,7 +444,7 @@ const GmbAutopostingGuide = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="secondary" asChild>
                   <Link to="/auth">
-                    Essai gratuit 7 jours
+                    Commencer
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>

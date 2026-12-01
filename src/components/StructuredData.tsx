@@ -8,8 +8,8 @@ export const OrganizationSchema = () => (
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "GoogleReviewAI",
-        "url": "https://googlereviewai.com",
-        "logo": "https://googlereviewai.com/og-image.png",
+        "url": "https://reviewsai.store",
+        "logo": "https://reviewsai.store/og-image.png",
         "description": "GoogleReviewAI est une plateforme IA pour la gestion automatique des avis Google, le SEO local et l'optimisation AEO (Answer Engine Optimization) pour les entreprises locales.",
         "foundingDate": "2024",
         "sameAs": [],
@@ -17,7 +17,7 @@ export const OrganizationSchema = () => (
           "@type": "ContactPoint",
           "contactType": "customer support",
           "availableLanguage": ["French", "English"],
-          "url": "https://googlereviewai.com"
+          "url": "https://reviewsai.store"
         },
         "offers": {
           "@type": "AggregateOffer",
@@ -46,7 +46,7 @@ export const WebSiteSchema = () => (
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "GoogleReviewAI",
-        "url": "https://googlereviewai.com",
+        "url": "https://reviewsai.store",
         "description": "IA pour Google Business Profile & Avis Google – Réponses automatiques, SEO local, AEO ChatGPT",
         "inLanguage": ["fr", "en"],
         "publisher": {
@@ -62,7 +62,7 @@ export const WebSiteSchema = () => (
 export const SoftwareApplicationSchema = ({
   name = "GoogleReviewAI",
   description = "Plateforme IA tout-en-un pour la gestion des avis Google, le SEO local automatisé et l'optimisation AEO pour ChatGPT et les moteurs de réponse IA.",
-  price = "0",
+  price = "19",
   priceCurrency = "EUR",
   ratingValue = "4.8",
   ratingCount = "500",
@@ -86,12 +86,12 @@ export const SoftwareApplicationSchema = ({
         "applicationSubCategory": "Reputation Management",
         "operatingSystem": operatingSystem,
         "description": description,
-        "url": "https://googlereviewai.com",
+        "url": "https://reviewsai.store",
         "offers": {
           "@type": "Offer",
           "price": price,
           "priceCurrency": priceCurrency,
-          "description": "Essai gratuit 7 jours, puis à partir de 32,50€/mois"
+          "description": "À partir de 19€/mois, sans offre gratuite"
         },
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -180,7 +180,7 @@ export const ProductSchema = ({
           "priceCurrency": priceCurrency,
           "availability": "https://schema.org/InStock",
           "priceValidUntil": "2027-12-31",
-          "url": "https://googlereviewai.com/select-plan"
+          "url": "https://reviewsai.store/select-plan"
         },
         "aggregateRating": {
           "@type": "AggregateRating",
