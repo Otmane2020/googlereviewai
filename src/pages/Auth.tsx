@@ -392,7 +392,7 @@ const Auth = () => {
                       : (isFrench ? "Connexion impossible. Vérifiez vos identifiants." : "Unable to sign in. Check your credentials.")}
                   </p>
                 )}
-                <Button type="submit" className="w-full" disabled={isGoogleLoading || isPasswordLoading}>
+                <Button type="submit" className="reviewai-flow-cta w-full" disabled={isGoogleLoading || isPasswordLoading}>
                   {isPasswordLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {isResetMode
                     ? (isFrench ? "Envoyer le lien" : "Send reset link")
