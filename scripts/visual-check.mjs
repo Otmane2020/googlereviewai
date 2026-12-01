@@ -28,6 +28,19 @@ for (const [sizeName, width, height] of [["phone", 390, 844], ["desktop", 1440, 
   await context.close();
 }
 
+// The shop in English
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "en-US" });
+  await context.addInitScript(() => { for (const key of ["app_language", "app_language_explicit", "i18nextLng"]) localStorage.setItem(key, "en"); });
+  const page = await context.newPage();
+  try {
+    await page.goto(base + "/boutique", { waitUntil: "networkidle", timeout: 60000 });
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: "shots/shop-en-phone.png" });
+  } catch (e) { errors.push(`shop-en: ${e.message}`); }
+  await context.close();
+}
+
 // The wizard, on a phone
 {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "fr-FR" });
