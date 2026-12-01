@@ -60,8 +60,8 @@ const PLANS: PlanCard[] = [
     id: "starter",
     name: "Starter",
     tagline: { fr: "Avis Google", en: "Google reviews" },
-    monthly: { price: "9,99€", key: "ranki_starter_monthly" },
-    yearly:  { price: "95,90€", key: "ranki_starter_yearly" },
+    monthly: { price: "$9.99", key: "ranki_starter_monthly_usd" },
+    yearly:  { price: "$95.90", key: "ranki_starter_yearly_usd" },
     features: {
       fr: ["1 établissement", "50 réponses IA par mois", "Alertes email & push", "Tableau de bord avis"],
       en: ["1 location", "50 AI replies per month", "Email & push alerts", "Reviews dashboard"],
@@ -71,8 +71,8 @@ const PLANS: PlanCard[] = [
     id: "pro",
     name: "Pro",
     tagline: { fr: "Avis + SEO & GEO automatiques", en: "Reviews + automated SEO & GEO" },
-    monthly: { price: "49€", key: "ranki_pro_monthly" },
-    yearly:  { price: "470€", key: "ranki_pro_yearly" },
+    monthly: { price: "$49", key: "ranki_pro_monthly_usd" },
+    yearly:  { price: "$470", key: "ranki_pro_yearly_usd" },
     features: {
       fr: ["Jusqu'à 3 établissements", "Réponses IA illimitées", "GEO Rank quotidien", "Posts Google soumis à validation + FAQ GEO générées", "Support prioritaire"],
       en: ["Up to 3 locations", "Unlimited AI replies", "Daily GEO ranking", "Google posts subject to approval + generated GEO FAQs", "Priority support"],
@@ -83,8 +83,8 @@ const PLANS: PlanCard[] = [
     id: "business",
     name: "Business",
     tagline: { fr: "Gestion multi-établissements", en: "Multi-location management" },
-    monthly: { price: "99€", key: "ranki_business_monthly" },
-    yearly:  { price: "950,40€", key: "ranki_business_yearly" },
+    monthly: { price: "$99", key: "ranki_business_monthly_usd" },
+    yearly:  { price: "$950.40", key: "ranki_business_yearly_usd" },
     features: {
       fr: ["Jusqu'à 999 établissements (limite technique)", "Création de posts & FAQ illimitée (diffusion Google sous réserve)", "API & webhooks", "Manager dédié", "Rapports personnalisés"],
       en: ["Up to 999 locations (technical limit)", "Unlimited post & FAQ creation (Google moderation applies)", "API & webhooks", "Dedicated manager", "Custom reports"],
@@ -234,11 +234,13 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
 
   const selectedPack = creditPacks.find((pack) => pack.priceKey === selectedPackKey) ?? creditPacks[1];
   const visiblePacks = showAllPacks ? creditPacks : creditPacks.slice(0, 4);
-  const formatEuros = (price: number) =>
-    new Intl.NumberFormat(isEN ? "en-GB" : "fr-FR", {
+  const formatUSD = (price: number) =>
+    new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
       maximumFractionDigits: 2,
-    }).format(price) + " €";
+    }).format(price);
 
   return (
     <Dialog open={open} onOpenChange={locked ? () => {} : onOpenChange}>
@@ -350,7 +352,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
                   </div>
                   {billing === "yearly" && (
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {isEN ? "Approx." : "Soit env."} {new Intl.NumberFormat(isEN ? "en-US" : "fr-FR", { style: "currency", currency: isEN ? "USD" : "EUR" }).format(Number(tier.price.replace(/[^0-9.,]/g, "").replace(",", ".")) / 12)}/{isEN ? "month" : "mois"}
+                      {isEN ? "Approx." : "Soit env."} {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(tier.price.replace(/[^0-9.,]/g, "").replace(",", ".")) / 12)}/{isEN ? "month" : "mois"}
                     </p>
                   )}
                   <div className="my-4 border-t border-border/60" />
@@ -421,7 +423,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
                   <span className="block text-[11px] text-muted-foreground">
                     {isEN ? "credits" : "crédits"}
                   </span>
-                  <span className="block font-semibold text-primary text-sm mt-1">{formatEuros(pack.price)}</span>
+                  <span className="block font-semibold text-primary text-sm mt-1">{formatUSD(pack.price)}</span>
                 </button>
               );
             })}
@@ -448,7 +450,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
             >
               {loadingCredits
                 ? <Loader2 className="size-4 animate-spin" />
-                : <>{isEN ? "Buy" : "Acheter"} {selectedPack.credits.toLocaleString(isEN ? "en-GB" : "fr-FR")} {isEN ? "credits" : "crédits"} — {formatEuros(selectedPack.price)} <ArrowRight className="size-4" /></>}
+                : <>{isEN ? "Buy" : "Acheter"} {selectedPack.credits.toLocaleString(isEN ? "en-GB" : "fr-FR")} {isEN ? "credits" : "crédits"} — {formatUSD(selectedPack.price)} <ArrowRight className="size-4" /></>}
             </Button>
           </div>
         </div>
