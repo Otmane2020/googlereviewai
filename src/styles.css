@@ -916,6 +916,12 @@ label.reviewai-soft-card:has([data-state="checked"]),
   }
 }
 
+/* The component classes above are unlayered, so they would win over Tailwind's
+   responsive "hidden" utilities. Re-assert those on any element that uses one. */
+@media (min-width: 640px) { [class*="cm-"].sm\:hidden { display: none; } }
+@media (min-width: 768px) { [class*="cm-"].md\:hidden { display: none; } }
+@media (min-width: 1024px) { [class*="cm-"].lg\:hidden { display: none; } }
+
 /* ---------- motion ---------- */
 @keyframes reviewai-flow-enter {
   from { opacity: 0; transform: translateY(10px); }
