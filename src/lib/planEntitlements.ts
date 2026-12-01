@@ -25,9 +25,7 @@ export const normalizePlanTier = (name?: string | null): PlanTier => {
 export const isActivePaidPlan = (profile?: PlanProfile | null): boolean => {
   if (!profile || normalizePlanTier(profile.plan_name) === "free") return false;
   const status = (profile.subscription_status || "").toLowerCase();
-  if (!["active", "trial", "trialing"].includes(status)) return false;
-  const trialEnd = profile.trial_end ? Date.parse(profile.trial_end) : NaN;
-  if ((status === "trial" || status === "trialing") && (!Number.isFinite(trialEnd) || trialEnd <= Date.now())) return false;
+  if (status !== "active") return false;
   const periodEnd = profile.current_period_end ? Date.parse(profile.current_period_end) : NaN;
   if (Number.isFinite(periodEnd) && periodEnd <= Date.now()) return false;
   return true;
@@ -38,7 +36,7 @@ export const effectivePlanTier = (profile?: PlanProfile | null): PlanTier =>
 
 export const managedLocationLimit = (profile?: PlanProfile | null): number => {
   const tier = effectivePlanTier(profile);
-  // Free access may include complimentary credits; only one managed location.
+  // Unsubscribed accounts have no managed-location entitlement.
   if (tier === "business") return 999;
   if (tier === "pro") return 3;
   return 1;
