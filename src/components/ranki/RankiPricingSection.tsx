@@ -151,7 +151,7 @@ export const RankiPricingSection = () => {
                   </div>
                 )}
 
-                <h3 className={`text-lg font-bold ${"text-foreground"}`}>
+                <h3 className="text-lg font-bold text-foreground">
                   {p.name}
                 </h3>
                 <p className={`text-sm ${p.highlight ? "text-foreground/75" : "text-muted-foreground"}`}>
@@ -159,7 +159,7 @@ export const RankiPricingSection = () => {
                 </p>
 
                 <div className="mt-3 flex items-baseline gap-1">
-                  <span className={`text-4xl font-extrabold ${p.highlight ? "text-background" : "text-foreground"}`}>
+                  <span className={`text-4xl font-extrabold ${"text-foreground"}`}>
                     {tier.price}
                   </span>
                   <span className={`text-sm ${p.highlight ? "text-foreground/80" : "text-muted-foreground"}`}>
@@ -168,12 +168,12 @@ export const RankiPricingSection = () => {
                 </div>
 
                 {billing === "yearly" && (
-                  <div className={`mt-1 text-xs ${p.highlight ? "text-background/80" : "text-muted-foreground"}`}>
+                  <div className={`mt-1 text-xs ${p.highlight ? "text-foreground/75" : "text-muted-foreground"}`}>
                     {isFrench ? "Soit" : "That’s"} {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(tier.price.replace(/[^0-9.,]/g, "").replace(",", ".")) / 12)}/{isFrench ? "mois" : "month"}
                   </div>
                 )}
 
-                <div className={`mt-3 inline-flex items-center gap-1.5 text-xs font-medium ${p.highlight ? "text-background/90" : "text-primary"}`}>
+                <div className={`mt-3 inline-flex items-center gap-1.5 text-xs font-medium ${p.highlight ? "text-foreground/90" : "text-primary"}`}>
                   <ShieldCheck className="w-3.5 h-3.5" />
                   {isFrench ? "Accès API Google vérifié" : "Verified Google API access"}
                 </div>
@@ -182,7 +182,7 @@ export const RankiPricingSection = () => {
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
                       <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${p.highlight ? "text-background" : "text-primary"}`} />
-                      <span className={p.highlight ? "text-foreground" : "text-foreground"}>{f}</span>
+                      <span className="text-foreground">{f}</span>
                     </li>
                   ))}
                 </ul>
