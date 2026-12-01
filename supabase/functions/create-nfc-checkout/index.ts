@@ -7,10 +7,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Shipping prices per country (EUR cents). Converted to USD cents when the
-// buyer's currency is USD. Kept in sync with src/lib/currency.ts.
-const EUR_TO_USD_RATE = 1.08;
-
+// Shipping prices per country (same numeric amount for USD as EUR — only
+// the currency code changes, in sync with src/lib/currency.ts).
 const SHIPPING_RATES: Record<string, { amount: number; label: string; labelEn: string }> = {
   FR: { amount: 399, label: "Livraison France (3-5 jours)", labelEn: "France shipping (3-5 days)" },
   BE: { amount: 699, label: "Livraison Belgique", labelEn: "Belgium shipping" },
@@ -64,11 +62,10 @@ serve(async (req) => {
     // Build shipping options - all allowed countries with their flat rate
     const shippingOptions = ALLOWED_COUNTRIES.map((code) => {
       const rate = SHIPPING_RATES[code] ?? SHIPPING_RATES.INTL;
-      const amount = isEn ? Math.round(rate.amount * EUR_TO_USD_RATE) : rate.amount;
       return {
         shipping_rate_data: {
           type: "fixed_amount" as const,
-          fixed_amount: { amount, currency },
+          fixed_amount: { amount: rate.amount, currency },
           display_name: `${code} - ${isEn ? rate.labelEn : rate.label}`,
           delivery_estimate: {
             minimum: { unit: "business_day" as const, value: 3 },
@@ -79,8 +76,7 @@ serve(async (req) => {
     });
 
     // Pre-create order
-    const unitPriceEur = 19.99;
-    const unitPrice = isEn ? Math.round(unitPriceEur * EUR_TO_USD_RATE * 100) / 100 : unitPriceEur;
+    const unitPrice = 19.99;
     const { data: order, error: orderErr } = await supabase.from("orders").insert({
       user_id: userId,
       customer_email: userEmail,

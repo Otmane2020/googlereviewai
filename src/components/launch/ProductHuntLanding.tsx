@@ -757,25 +757,25 @@ export default function ProductHuntLanding() {
           </div>
         </section>
 
-        <section id="how-it-works" className="py-12 sm:py-24">
+        <section id="how-it-works" className="bg-white py-12 sm:py-24">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div data-motion="section" className="mx-auto max-w-[650px] text-center">
-              <span className="cm-eyebrow">{fr ? "TROIS ÉTAPES, UNE SEULE FOIS" : "SET IT UP ONCE"}</span>
-              <h2 className="cm-h2 mt-3">
+              <span className="text-xs font-bold uppercase tracking-[.1em] text-blue-600">{fr ? "TROIS ÉTAPES, UNE SEULE FOIS" : "SET IT UP ONCE"}</span>
+              <h2 className="mt-3 text-[clamp(26px,5.2vw,42px)] font-bold leading-[1.1] tracking-[-.03em] text-slate-900">
                 {fr ? "Comment automatiser vos réponses aux avis Google" : "How to put your Google review replies on autopilot"}
               </h2>
             </div>
             <div className="relative mt-8 grid gap-3 md:grid-cols-3">
               {steps.map((step, index) => (
-                <article key={step.title} data-motion="card" data-motion-delay={index * 65} className="cm-card relative p-5">
+                <article key={step.title} data-motion="card" data-motion-delay={index * 65} className="relative rounded-[20px] border border-slate-200 bg-slate-50 p-5 shadow-sm">
                   <span data-motion-icon className="cm-how-n mb-3">{index + 1}</span>
-                  <h3 className="text-[17px] font-bold text-foreground">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
+                  <h3 className="text-[17px] font-bold text-slate-900">{step.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.desc}</p>
                 </article>
               ))}
             </div>
-            <div data-scroll-extra className="mt-6 flex items-start justify-center gap-2 text-center text-xs font-semibold text-muted-foreground">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+            <div data-scroll-extra className="mt-6 flex items-start justify-center gap-2 text-center text-xs font-semibold text-slate-500">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
               {fr ? "Vous pouvez mettre en pause, modifier une réponse ou valider les avis critiques à tout moment." : "Pause anytime, edit any reply, or approve critical reviews yourself."}
             </div>
           </div>
