@@ -384,7 +384,7 @@ const Onboarding = () => {
         <header className="cm-header">
           <RankiLogo className="text-foreground" compactOnMobile />
           <div className="flex min-w-0 items-center gap-2">
-            <ol className="cm-steps" aria-label={isFrench ? "Progression de l'inscription" : "Signup progress"}>
+            <ol className="cm-steps cm-steps-compact" aria-label={isFrench ? "Progression de l'inscription" : "Signup progress"}>
               {stepPills.map((label, index) => (
                 <li key={label} className={index === step ? "on" : index < step ? "done" : undefined} aria-current={index === step ? "step" : undefined}>
                   {label}
