@@ -398,7 +398,7 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
 
   return (
     <SidebarProvider defaultOpen={true}>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="reviewai-app-shell min-h-screen flex w-full bg-background">
         {/* Desktop sidebar — always visible (fixed), hidden on mobile (mobile uses bottom nav) */}
         <div className="hidden md:block">
           <RankiSidebar />
