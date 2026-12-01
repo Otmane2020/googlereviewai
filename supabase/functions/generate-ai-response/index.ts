@@ -165,7 +165,10 @@ serve(async (req) => {
     const activeTier = activePlanTier(profile);
     const unlimitedReplies = hasUnlimitedAiReplies(profile);
     // A one-time paid credit pack can be used without a subscription, but an unpaid/trial/free profile cannot.
-    const paidCreditPack = !profile?.plan_name && Number(profile?.credits || 0) > 0;
+    const creditStatus = (profile?.subscription_status || "").toLowerCase();
+    const paidCreditPack = !profile?.plan_name
+      && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
+      && Number(profile?.credits || 0) > 0;
     if (!profile || (activeTier === "free" && !paidCreditPack) || (!unlimitedReplies && profile.credits < 1)) {
       if (profile) await sendFreeUpgradeEmail(supabase, userId, supabaseUrl, supabaseKey);
       return new Response(
