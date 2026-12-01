@@ -25,14 +25,10 @@ interface CartContextType {
   getItem: (priceKey: string) => CartItem | undefined;
   totalToday: number;
   totalRecurring: number;
-  hasTrialPlan: boolean;
   itemCount: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
-
-// Plans that get free trial
-const TRIAL_PRICE_KEYS = ["starter_monthly", "starter_yearly"];
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -98,20 +94,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     [items]
   );
 
-  const hasTrialPlan = useMemo(
-    () => items.some((item) => TRIAL_PRICE_KEYS.includes(item.priceKey)),
+  const totalToday = useMemo(
+    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     [items]
   );
-
-  const totalToday = useMemo(() => {
-    // If has trial plan, subscription items are 0€ today
-    if (hasTrialPlan) {
-      return items
-        .filter((item) => !item.isRecurring)
-        .reduce((sum, item) => sum + item.price * item.quantity, 0);
-    }
-    return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  }, [items, hasTrialPlan]);
 
   const totalRecurring = useMemo(
     () =>
@@ -138,7 +124,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         getItem,
         totalToday,
         totalRecurring,
-        hasTrialPlan,
         itemCount,
       }}
     >
