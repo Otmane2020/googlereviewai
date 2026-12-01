@@ -1,4 +1,4 @@
-import { defineTool } from "@lovable.dev/mcp-js";
+import { defineTool, type ToolHandlerResult } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { runReviewsAiTool } from "../reviewsai-tool";
 
@@ -11,5 +11,5 @@ export default defineTool({
     reply_text: z.string().max(4000).optional().describe("Final text approved by the user. Omit to publish the saved draft."),
   },
   annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
-  handler: (args, ctx) => runReviewsAiTool("publish_review_reply", args, ctx),
+  handler: (args, ctx): Promise<ToolHandlerResult> => runReviewsAiTool("publish_review_reply", args, ctx),
 });

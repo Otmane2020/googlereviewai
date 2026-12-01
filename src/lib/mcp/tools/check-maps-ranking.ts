@@ -1,4 +1,4 @@
-import { defineTool } from "@lovable.dev/mcp-js";
+import { defineTool, type ToolHandlerResult } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { runReviewsAiTool } from "../reviewsai-tool";
 
@@ -13,5 +13,5 @@ export default defineTool({
     spacing_m: z.number().int().min(200).max(5000).optional().describe("Meters between grid points (default 1000)."),
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
-  handler: (args, ctx) => runReviewsAiTool("check_maps_ranking", args, ctx),
+  handler: (args, ctx): Promise<ToolHandlerResult> => runReviewsAiTool("check_maps_ranking", args, ctx),
 });

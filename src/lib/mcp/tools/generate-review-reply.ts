@@ -1,4 +1,4 @@
-import { defineTool } from "@lovable.dev/mcp-js";
+import { defineTool, type ToolHandlerResult } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { runReviewsAiTool } from "../reviewsai-tool";
 
@@ -11,5 +11,5 @@ export default defineTool({
     language: z.string().optional().describe("Reply language code (fr, en, es…). Defaults to the review's language."),
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  handler: (args, ctx) => runReviewsAiTool("generate_review_reply", args, ctx),
+  handler: (args, ctx): Promise<ToolHandlerResult> => runReviewsAiTool("generate_review_reply", args, ctx),
 });

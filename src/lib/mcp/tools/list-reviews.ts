@@ -1,4 +1,4 @@
-import { defineTool } from "@lovable.dev/mcp-js";
+import { defineTool, type ToolHandlerResult } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { runReviewsAiTool } from "../reviewsai-tool";
 
@@ -15,5 +15,5 @@ export default defineTool({
     limit: z.number().int().min(1).max(50).optional().describe("Default 20."),
   },
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-  handler: (args, ctx) => runReviewsAiTool("list_reviews", args, ctx),
+  handler: (args, ctx): Promise<ToolHandlerResult> => runReviewsAiTool("list_reviews", args, ctx),
 });
