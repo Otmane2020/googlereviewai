@@ -76,10 +76,7 @@ const CREDIT_AMOUNTS: Record<string, number> = {
   credits_10000: 10000,
 };
 
-// Reviews AI plans charge immediately: no 7-day free trial.
-// Preserve the separate, legacy all-in-one yearly offer below.
-// All-in-one yearly gets 60 days trial (2 months free)
-const ALLINONE_YEARLY_TRIAL_DAYS = 60;
+// Every subscription is billed immediately by Stripe Checkout. No free trials.
 
 // Per-business pricing modules (49€/establishment)
 const PER_BUSINESS_MODULES = ["aeo_monthly", "aeo_yearly", "seo_monthly", "seo_yearly"];
@@ -202,7 +199,6 @@ serve(async (req) => {
     });
 
     let customerId: string;
-    let skipTrial = false;
 
     if (customers.data.length > 0) {
       const existingCustomer = customers.data[0];
@@ -242,7 +238,6 @@ serve(async (req) => {
         // but we handle it gracefully
         console.log("[create-checkout] Customer already has active subscription, using existing customer");
         customerId = existingCustomer.id;
-        skipTrial = true; // No trial if they already have an active sub
       } else {
         // Customer exists but has NO active subscription (canceled, expired, deleted user re-created, etc.)
         // They can create a new subscription normally
@@ -256,7 +251,6 @@ serve(async (req) => {
         
         if (hadCompletedTrialSubscription) {
           console.log("[create-checkout] Customer already used trial, skipping trial for new subscription");
-          skipTrial = true;
         }
       }
     } else {
@@ -347,23 +341,6 @@ serve(async (req) => {
       cancel_url: sameOriginCheckoutUrl(cancelUrl, "/settings?canceled=true"),
       metadata,
     };
-
-    // Only the separate legacy all-in-one yearly offer retains its own promotion.
-    const hasAllinoneYearly = items.some(item => item.priceKey === "allinone_yearly");
-    
-    // Add trial period for eligible plans (if not skipped)
-    if (checkoutMode === "subscription" && !skipTrial) {
-      if (hasAllinoneYearly) {
-        // 60 days trial for all-in-one yearly (2 months free)
-        sessionParams.subscription_data = {
-          trial_period_days: ALLINONE_YEARLY_TRIAL_DAYS,
-          metadata: {
-            supabase_user_id: user.id,
-          },
-        };
-        console.log(`[create-checkout] Adding 60-day trial for allinone_yearly`);
-      }
-    }
 
     const session = await stripe.checkout.sessions.create(sessionParams);
     if (!session.url) {
