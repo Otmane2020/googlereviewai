@@ -34,7 +34,10 @@ serve(async (req) => {
       .eq("id", authData.user.id).maybeSingle();
     if (profileError || !profile) throw new Error("User profile not found");
     const tier = activePlanTier(profile);
-    const paidCreditPack = !profile.plan_name && Number(profile.credits || 0) > 0;
+    const creditStatus = (profile.subscription_status || "").toLowerCase();
+    const paidCreditPack = !profile.plan_name
+      && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
+      && Number(profile.credits || 0) > 0;
     if (tier === "free" && !paidCreditPack) {
       return new Response(JSON.stringify({ error: "A paid subscription or purchased credit pack is required.", code: "PAYMENT_REQUIRED", upgrade_required: true }), {
         status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
