@@ -238,7 +238,7 @@ const Checkout = () => {
   }
 
   return (
-    <div className="reviewai-flow min-h-screen bg-muted/30 safe-area-insets pb-32">
+    <div className="reviewai-flow reviewai-flow-page min-h-screen bg-muted/30 safe-area-insets pb-32">
       {/* Mobile Header - iOS style */}
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="flex items-center justify-between px-4 py-3">
