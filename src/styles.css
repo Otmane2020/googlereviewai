@@ -880,3 +880,80 @@ html, body {
 .reviewsai-launch footer a {
   color: #d8cce8 !important;
 }
+
+
+/* Guided setup controls: compact stage tracker and high-contrast selectable cards. */
+.reviewai-flow [aria-label="Progression de l'inscription"],
+.reviewai-flow [aria-label="Signup progress"] {
+  gap: 7px;
+}
+.reviewai-flow [aria-label="Progression de l'inscription"] > div > div:first-child,
+.reviewai-flow [aria-label="Signup progress"] > div > div:first-child {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.09);
+}
+.reviewai-flow [aria-label="Progression de l'inscription"] > div > div:first-child.reviewai-brand-gradient,
+.reviewai-flow [aria-label="Signup progress"] > div > div:first-child.reviewai-brand-gradient {
+  background: linear-gradient(90deg, #7138f5, #a34df4 55%, #ed58b4);
+  box-shadow: 0 0 14px rgba(196, 93, 255, .35);
+}
+.reviewai-flow [role="radio"],
+.reviewai-flow [role="option"] {
+  transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.reviewai-flow [role="radio"][aria-checked="true"],
+.reviewai-flow [role="radio"][data-state="on"],
+.reviewai-flow [role="option"][aria-selected="true"] {
+  border-color: rgba(207, 123, 255, .85) !important;
+  background: linear-gradient(145deg, rgba(125, 62, 195, .28), rgba(226, 77, 171, .12)) !important;
+  box-shadow: 0 0 0 1px rgba(207, 123, 255, .18), 0 12px 30px rgba(107, 46, 155, .16);
+}
+.reviewai-flow .reviewai-flow-step h2,
+.reviewai-flow .reviewai-flow-step h3 {
+  letter-spacing: -.035em;
+}
+.reviewai-flow .reviewai-surface {
+  border-radius: 22px;
+}
+
+/* Dashboard information architecture: consistent elevated panels and data cards. */
+.reviewai-app-shell .reviewai-surface,
+.reviewai-app-shell .reviewai-soft-card,
+.reviewai-app-shell main article,
+.reviewai-app-shell main section {
+  border-radius: 20px;
+}
+.reviewai-app-shell main a[class*="reviewai-surface"],
+.reviewai-app-shell main .reviewai-surface {
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.reviewai-app-shell main a[class*="reviewai-surface"]:hover {
+  border-color: rgba(205, 126, 255, .38);
+  box-shadow: 0 16px 38px rgba(0,0,0,.2);
+}
+.reviewai-app-shell [data-sidebar="sidebar"] {
+  box-shadow: 12px 0 36px rgba(0,0,0,.16);
+}
+.reviewai-app-shell [data-sidebar="menu-button"] {
+  border-radius: 12px;
+  min-height: 42px;
+}
+.reviewai-app-shell [data-sidebar="group-label"] {
+  color: #a996bd;
+  letter-spacing: .09em;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 767px) {
+  .reviewai-app-shell main .grid {
+    min-width: 0;
+  }
+  .reviewai-app-shell main [class*="overflow-x-auto"] {
+    scrollbar-width: none;
+  }
+  .reviewai-app-shell main [class*="overflow-x-auto"]::-webkit-scrollbar {
+    display: none;
+  }
+}
