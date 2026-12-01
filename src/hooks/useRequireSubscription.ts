@@ -40,7 +40,10 @@ export const useRequireSubscription = () => {
         return;
       }
       const paidSubscription = isActivePaidPlan(profile);
-      const paidCreditPack = !profile.plan_name && Number(profile.credits || 0) > 0;
+      const creditStatus = (profile.subscription_status || "").toLowerCase();
+      const paidCreditPack = !profile.plan_name
+        && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
+        && Number(profile.credits || 0) > 0;
       const valid = paidSubscription || paidCreditPack;
       setState({ loading: false, valid, plan: profile.plan_name || (paidCreditPack ? "Credits" : null), status: profile.subscription_status });
       if (!valid) navigate("/onboarding?step=plan", { replace: true });
