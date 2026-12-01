@@ -63,8 +63,8 @@ const PLANS: PlanCard[] = [
     monthly: { price: "9,99€", key: "ranki_starter_monthly" },
     yearly:  { price: "95,90€", key: "ranki_starter_yearly" },
     features: {
-      fr: ["1 établissement", "Réponses IA 24/7 aux avis Google", "Alertes email & push", "Tableau de bord avis"],
-      en: ["1 location", "24/7 AI replies to Google reviews", "Email & push alerts", "Reviews dashboard"],
+      fr: ["1 établissement", "50 réponses IA par mois", "Alertes email & push", "Tableau de bord avis"],
+      en: ["1 location", "50 AI replies per month", "Email & push alerts", "Reviews dashboard"],
     },
   },
   {
@@ -82,12 +82,12 @@ const PLANS: PlanCard[] = [
   {
     id: "business",
     name: "Business",
-    tagline: { fr: "Multi-établissements illimités", en: "Unlimited locations" },
+    tagline: { fr: "Gestion multi-établissements", en: "Multi-location management" },
     monthly: { price: "99€", key: "ranki_business_monthly" },
     yearly:  { price: "950,40€", key: "ranki_business_yearly" },
     features: {
-      fr: ["Établissements illimités", "Création de posts & FAQ illimitée (diffusion Google sous réserve)", "API & webhooks", "Manager dédié", "Rapports personnalisés"],
-      en: ["Unlimited locations", "Unlimited post & FAQ creation (Google moderation applies)", "API & webhooks", "Dedicated manager", "Custom reports"],
+      fr: ["Jusqu'à 999 établissements (limite technique)", "Création de posts & FAQ illimitée (diffusion Google sous réserve)", "API & webhooks", "Manager dédié", "Rapports personnalisés"],
+      en: ["Up to 999 locations (technical limit)", "Unlimited post & FAQ creation (Google moderation applies)", "API & webhooks", "Dedicated manager", "Custom reports"],
     },
   },
 ];
