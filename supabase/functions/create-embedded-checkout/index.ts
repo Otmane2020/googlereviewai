@@ -1,155 +1,135 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-// Price IDs mapping
-const PRICE_IDS = {
-  // Monthly plans
-  starter_monthly: "price_1SrHtCEfti9t9nN9L8Fytsni",
-  pro_monthly: "price_1SrHtDEfti9t9nN96yIPGiOo",
-  business_monthly: "price_1SrHtEEfti9t9nN9mq7MrV3G",
-  aeo_monthly: "price_1SsBcUEfti9t9nN9aqWMiw7Y", // Recurring monthly
+// Keep this legacy embedded endpoint aligned with the paid catalog used by create-checkout.
+const PRICE_IDS: Record<string, string> = {
+  ranki_starter_monthly: "price_1TjxSJEfti9t9nN9XgMVswCh",
+  ranki_starter_yearly: "price_1TjxSJEfti9t9nN91VDBOxZX",
+  ranki_pro_monthly: "price_1TjxSKEfti9t9nN9HAzRfqz8",
+  ranki_pro_yearly: "price_1TjxSKEfti9t9nN9iv48DJvm",
+  ranki_business_monthly: "price_1TjxSLEfti9t9nN9DqcufGNo",
+  ranki_business_yearly: "price_1TjxSLEfti9t9nN9GrF6F0Pw",
+  ranki_starter_monthly_usd: "price_1UQtGKEfti9t9nN9XyTCtHYK",
+  ranki_starter_yearly_usd: "price_1UQtGMEfti9t9nN973J7Avoy",
+  ranki_pro_monthly_usd: "price_1UQtGUEfti9t9nN9Fsfqwlfj",
+  ranki_pro_yearly_usd: "price_1UQtGWEfti9t9nN9QNQxVIYI",
+  ranki_business_monthly_usd: "price_1UQtGZEfti9t9nN9143Lii65",
+  ranki_business_yearly_usd: "price_1UQtGbEfti9t9nN9cNGQpdnJ",
+  // Legacy client aliases resolve to the current EUR catalog.
+  starter_monthly: "price_1TjxSJEfti9t9nN9XgMVswCh",
+  starter_yearly: "price_1TjxSJEfti9t9nN91VDBOxZX",
+  pro_monthly: "price_1TjxSKEfti9t9nN9HAzRfqz8",
+  pro_yearly: "price_1TjxSKEfti9t9nN9iv48DJvm",
+  business_monthly: "price_1TjxSLEfti9t9nN9DqcufGNo",
+  business_yearly: "price_1TjxSLEfti9t9nN9GrF6F0Pw",
+  aeo_monthly: "price_1SsBcUEfti9t9nN9aqWMiw7Y",
+  aeo_yearly: "price_1SsBcVEfti9t9nN9oFgHq9x8",
   seo_monthly: "price_1SrHtIEfti9t9nN9qfdPvSY5",
-  // Yearly plans (-20%)
-  starter_yearly: "price_1SrHtOEfti9t9nN9fG4lSroa",
-  pro_yearly: "price_1SrHtPEfti9t9nN9dnZ0sXpi",
-  business_yearly: "price_1SrHtQEfti9t9nN9GKvr4NSt",
-  aeo_yearly: "price_1SsBcVEfti9t9nN9oFgHq9x8", // Recurring yearly
   seo_yearly: "price_1SrHtSEfti9t9nN9rXMfteyT",
 };
 
-// Embedded Checkout also charges immediately; no trial periods are offered.
-
-// Decode JWT payload without verification (verification done by Supabase)
-function decodeJwtPayload(token: string): { sub: string; email: string } | null {
-  try {
-    const parts = token.split(".");
-    if (parts.length !== 3) return null;
-    const payload = JSON.parse(atob(parts[1]));
-    return payload;
-  } catch {
-    return null;
-  }
-}
-
 serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    console.log("[create-embedded-checkout] Function started");
-    
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
-    
-    if (!stripeKey) {
-      throw new Error("STRIPE_SECRET_KEY not configured");
-    }
-
-    const stripe = new Stripe(stripeKey, {
-      apiVersion: "2025-08-27.basil",
-    });
-
-    // Get auth header
-    const authHeader = req.headers.get("Authorization");
-    
-    if (!authHeader?.startsWith("Bearer ")) {
-      console.error("[create-embedded-checkout] No valid auth header");
-      throw new Error("Unauthorized");
-    }
-
-    const token = authHeader.replace("Bearer ", "");
-    const payload = decodeJwtPayload(token);
-    
-    if (!payload || !payload.sub || !payload.email) {
-      console.error("[create-embedded-checkout] Invalid token payload");
-      throw new Error("Unauthorized");
-    }
-
-    const userId = payload.sub;
-    const userEmail = payload.email;
-    
-    console.log("[create-embedded-checkout] User from JWT:", userId, userEmail);
-
-    const { priceKey } = await req.json();
-
-    if (!priceKey || !PRICE_IDS[priceKey as keyof typeof PRICE_IDS]) {
-      throw new Error("Invalid price key");
-    }
-
-    const priceId = PRICE_IDS[priceKey as keyof typeof PRICE_IDS];
-    const origin = req.headers.get("origin") || "https://reviewsai.store";
-
-    // Check if customer already exists
-    const customers = await stripe.customers.list({
-      email: userEmail,
-      limit: 1,
-    });
-
-    let customerId: string;
-
-    if (customers.data.length > 0) {
-      const existingCustomer = customers.data[0];
-      
-      // Check customer's currency from existing subscriptions/invoices
-      const subscriptions = await stripe.subscriptions.list({
-        customer: existingCustomer.id,
-        status: "all",
-        limit: 10,
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY")?.trim() || "";
+    if (!/^(sk|rk)_(test|live)_/.test(stripeKey)) {
+      return new Response(JSON.stringify({ error: "Stripe payments are not configured.", code: "STRIPE_NOT_CONFIGURED" }), {
+        status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
 
-      // Check if customer has subscriptions with different currency (USD vs EUR)
-      const hasUsdSubscriptions = subscriptions.data.some((sub: Stripe.Subscription) => 
-        sub.currency === "usd"
-      );
+    const authHeader = req.headers.get("Authorization") || "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    if (!token) {
+      return new Response(JSON.stringify({ error: "Sign in to continue.", code: "AUTH_REQUIRED" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
-      // If customer has USD subscriptions and we're trying to use EUR prices, create new customer
-      if (hasUsdSubscriptions) {
-        console.log("Customer has USD subscriptions, creating new customer for EUR prices");
-        const newCustomer = await stripe.customers.create({
-          email: userEmail,
-          metadata: {
-            supabase_user_id: userId,
-            currency: "eur",
-          },
-        });
-        customerId = newCustomer.id;
-      } else {
-        customerId = existingCustomer.id;
-        
+    const supabase = createClient(Deno.env.get("SUPABASE_URL") || "", Deno.env.get("SUPABASE_ANON_KEY") || "");
+    const { data: authData, error: authError } = await supabase.auth.getUser(token);
+    const user = authData?.user;
+    if (authError || !user?.id || !user.email) {
+      return new Response(JSON.stringify({ error: "Your session has expired. Sign in again.", code: "AUTH_EXPIRED" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
-      }
-    } else {
+    const body = await req.json();
+    const priceKey = typeof body?.priceKey === "string" ? body.priceKey : "";
+    const priceId = PRICE_IDS[priceKey];
+    if (!priceId) {
+      return new Response(JSON.stringify({ error: "Invalid paid plan.", code: "INVALID_PRICE_KEY" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const originHeader = req.headers.get("origin") || "https://reviewsai.store";
+    let origin = "https://reviewsai.store";
+    try {
+      const parsed = new URL(originHeader);
+      if (parsed.protocol === "https:" && (
+        parsed.hostname === "reviewsai.store" ||
+        parsed.hostname === "www.reviewsai.store" ||
+        parsed.hostname === "starlinko.lovable.app" ||
+        parsed.hostname.endsWith(".lovable.app")
+      )) origin = parsed.origin;
+    } catch { /* use trusted production origin */ }
+
+    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const customers = await stripe.customers.list({ email: user.email, limit: 10 });
+    const isUsd = priceKey.endsWith("_usd");
+    const matchingCustomer = customers.data.find((customer) => {
+      const currency = String(customer.metadata?.currency || "").toLowerCase();
+      return currency === (isUsd ? "usd" : "eur");
+    });
+    let customerId = matchingCustomer?.id;
+
+    if (!customerId) {
       const customer = await stripe.customers.create({
-        email: userEmail,
-        metadata: {
-          supabase_user_id: userId,
-        },
+        email: user.email,
+        metadata: { supabase_user_id: user.id, currency: isUsd ? "usd" : "eur" },
       });
       customerId = customer.id;
     }
 
-    const session = await stripe.checkout.sessions.create(sessionParams);
+    const existing = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 20 });
+    if (existing.data.some((subscription) => ["active", "trialing", "past_due"].includes(subscription.status))) {
+      return new Response(JSON.stringify({ error: "An existing subscription must be managed through Stripe Billing.", code: "SUBSCRIPTION_EXISTS" }), {
+        status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
-    console.log("[create-embedded-checkout] Session created:", session.id);
+    const session = await stripe.checkout.sessions.create({
+      customer: customerId,
+      client_reference_id: user.id,
+      line_items: [{ price: priceId, quantity: 1 }],
+      mode: "subscription",
+      ui_mode: "embedded",
+      locale: req.headers.get("accept-language")?.toLowerCase().startsWith("fr") ? "fr" : "en",
+      return_url: `${origin}/payment-success?source=onboarding&session_id={CHECKOUT_SESSION_ID}`,
+      allow_promotion_codes: true,
+      metadata: { supabase_user_id: user.id, price_key: priceKey, paid_only: "true" },
+      subscription_data: { metadata: { supabase_user_id: user.id, paid_only: "true" } },
+    });
 
-    return new Response(JSON.stringify({ 
-      clientSecret: session.client_secret,
-      sessionId: session.id,
-    }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 200,
+    if (!session.client_secret) throw new Error("Stripe did not return an embedded checkout client secret.");
+    return new Response(JSON.stringify({ clientSecret: session.client_secret, sessionId: session.id }), {
+      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Unknown error";
-    console.error("Error creating embedded checkout session:", message);
-    return new Response(JSON.stringify({ error: message }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 400,
+    console.error("[create-embedded-checkout] Stripe checkout failed:", message);
+    return new Response(JSON.stringify({ error: "Unable to start secure Stripe checkout.", code: "STRIPE_CHECKOUT_FAILED" }), {
+      status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });
