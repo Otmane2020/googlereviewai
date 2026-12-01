@@ -8,7 +8,7 @@ import { RankiLogo } from "@/components/StarlinkoLogo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { ShoppingCart, Plus, Minus, Trash2, ArrowLeft, Lock, Gift, Check, Zap, FileText, CreditCard, ChevronRight } from "lucide-react";
+import { ShoppingCart, Plus, Minus, Trash2, ArrowLeft, Lock, Check, Zap, FileText, CreditCard, ChevronRight } from "lucide-react";
 import StripePaymentForm from "@/components/StripePaymentForm";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { BrandSparkle } from "@/components/BrandSparkle";
@@ -59,7 +59,6 @@ const Checkout = () => {
     hasItem,
     totalToday,
     totalRecurring,
-    hasTrialPlan,
     clearCart,
   } = useCart();
   const [isProcessing, setIsProcessing] = useState(false);
@@ -318,12 +317,7 @@ const Checkout = () => {
                   <span className="text-xs text-muted-foreground">/{billingCycle === "yearly" ? "yr" : "mo"}</span>
                 </div>
               </div>
-              {hasTrialPlan && (
-                <div className="mt-3 flex items-center gap-2 bg-secondary/10 text-secondary text-xs font-medium rounded-lg px-3 py-2">
-                  <Gift className="h-4 w-4" />
-                  3-day free trial
-                </div>
-              )}
+}
             </div>
           </div>
         )}
