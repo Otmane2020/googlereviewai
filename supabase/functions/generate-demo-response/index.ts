@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { callOpenRouterWithFallback } from "../_shared/openrouter.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { activePlanTier } from "../_shared/plan-access.ts";
 import { defaultReviewSignature, ensureReviewSignature } from "../_shared/review-signature.ts";
 
 const corsHeaders = {
@@ -13,6 +15,31 @@ serve(async (req) => {
   }
 
   try {
+    const authHeader = req.headers.get("authorization") || "";
+    const token = authHeader.replace(/^Bearer\\s+/i, "");
+    if (!token || token === authHeader) {
+      return new Response(JSON.stringify({ error: "Sign in and choose a paid plan to generate AI replies.", code: "PAYMENT_REQUIRED" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const supabase = createClient(Deno.env.get("SUPABASE_URL") || "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "");
+    const { data: authData, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !authData?.user) {
+      return new Response(JSON.stringify({ error: "Unauthorized", code: "AUTH_REQUIRED" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { data: profile, error: profileError } = await supabase.from("profiles")
+      .select("plan_name, subscription_status, current_period_end, trial_end, credits")
+      .eq("id", authData.user.id).maybeSingle();
+    if (profileError || !profile) throw new Error("User profile not found");
+    const tier = activePlanTier(profile);
+    const paidCreditPack = !profile.plan_name && Number(profile.credits || 0) > 0;
+    if (tier === "free" && !paidCreditPack) {
+      return new Response(JSON.stringify({ error: "A paid subscription or purchased credit pack is required.", code: "PAYMENT_REQUIRED", upgrade_required: true }), {
+        status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const { review, businessName, language } = await req.json();
     const lang = typeof language === "string" && language.toLowerCase().startsWith("en") ? "en" : "fr";
     
@@ -72,6 +99,15 @@ Commentaire: ${review.text || "(Aucun commentaire)"}`;
     }
 
     const signedResponse = ensureReviewSignature(aiResponse, signature);
+    if (tier !== "pro" && tier !== "business") {
+      const { data: remaining, error: debitError } = await supabase.rpc("consume_demo_ai_credit", { p_user_id: authData.user.id });
+      if (debitError) throw debitError;
+      if (typeof remaining !== "number" || remaining < 0) {
+        return new Response(JSON.stringify({ error: "Your paid AI credits are exhausted. Choose a plan or purchase credits.", code: "UPGRADE_REQUIRED", upgrade_required: true }), {
+          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
     console.log(`[generate-demo-response] Generated response: ${signedResponse.substring(0, 50)}...`);
 
     return new Response(
