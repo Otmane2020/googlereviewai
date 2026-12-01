@@ -22,9 +22,7 @@ const PRICE_IDS = {
   seo_yearly: "price_1SrHtSEfti9t9nN9rXMfteyT",
 };
 
-// Plans that get a free trial (only Starter)
-const TRIAL_PLANS = ["starter_monthly", "starter_yearly"];
-const TRIAL_DAYS = 3;
+// Embedded Checkout also charges immediately; no trial periods are offered.
 
 // Decode JWT payload without verification (verification done by Supabase)
 function decodeJwtPayload(token: string): { sub: string; email: string } | null {
@@ -93,7 +91,6 @@ serve(async (req) => {
     });
 
     let customerId: string;
-    let skipTrial = false;
 
     if (customers.data.length > 0) {
       const existingCustomer = customers.data[0];
@@ -124,13 +121,7 @@ serve(async (req) => {
       } else {
         customerId = existingCustomer.id;
         
-        // Check if customer already had a trial
-        const hadTrial = subscriptions.data.some((sub: Stripe.Subscription) => sub.trial_end !== null);
-        
-        // If customer already had a trial, don't offer another one
-        if (hadTrial && TRIAL_PLANS.includes(priceKey)) {
-          skipTrial = true;
-        }
+
       }
     } else {
       const customer = await stripe.customers.create({
@@ -140,33 +131,6 @@ serve(async (req) => {
         },
       });
       customerId = customer.id;
-    }
-
-    // Determine if this plan gets a free trial
-    const hasTrial = TRIAL_PLANS.includes(priceKey) && !skipTrial;
-
-    // Create checkout session for embedded checkout
-    const sessionParams: Stripe.Checkout.SessionCreateParams = {
-      customer: customerId,
-      line_items: [{ price: priceId, quantity: 1 }],
-      mode: "subscription",
-      ui_mode: "embedded",
-      locale: "fr",
-      return_url: `${origin}/dashboard?session_id={CHECKOUT_SESSION_ID}`,
-      metadata: {
-        supabase_user_id: userId,
-        price_key: priceKey,
-      },
-    };
-
-    // Add trial period for Starter plan only
-    if (hasTrial) {
-      sessionParams.subscription_data = {
-        trial_period_days: TRIAL_DAYS,
-        metadata: {
-          supabase_user_id: userId,
-        },
-      };
     }
 
     const session = await stripe.checkout.sessions.create(sessionParams);
