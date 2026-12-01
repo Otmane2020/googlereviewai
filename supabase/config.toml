@@ -24,7 +24,7 @@ allow_dynamic_registration = true
   [functions.create-portal-session]
     verify_jwt = true
   [functions.create-embedded-checkout]
-    verify_jwt = false
+    verify_jwt = true
   [functions.create-nfc-checkout]
     verify_jwt = false
   [functions.create-printed-qr-order]
@@ -48,7 +48,7 @@ allow_dynamic_registration = true
   [functions.generate-ai-response]
     verify_jwt = true
   [functions.generate-demo-response]
-    verify_jwt = false
+    verify_jwt = true
   [functions.generate-old-reviews-batch]
     verify_jwt = false
   [functions.manage-google-connection]
