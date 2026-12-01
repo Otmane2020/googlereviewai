@@ -26,28 +26,28 @@ const STEPS = ["Welcome", "Choose location", "AI tone", "Pick a plan"];
 
 const PLANS = [
   {
-    keyMonthly: "ranki_starter_monthly",
-    keyYearly: "ranki_starter_yearly",
+    keyMonthly: "ranki_starter_monthly_usd",
+    keyYearly: "ranki_starter_yearly_usd",
     name: "Starter",
-    monthly: "9,99€",
-    yearly: "95,90€",
+    monthly: "$9.99",
+    yearly: "$95.90",
     desc: "50 réponses IA par mois · 1 établissement",
   },
   {
-    keyMonthly: "ranki_pro_monthly",
-    keyYearly: "ranki_pro_yearly",
+    keyMonthly: "ranki_pro_monthly_usd",
+    keyYearly: "ranki_pro_yearly_usd",
     name: "Pro",
-    monthly: "49€",
-    yearly: "470€",
+    monthly: "$49",
+    yearly: "$470",
     desc: "Réponses IA illimitées + SEO & GEO · 3 établissements",
     highlight: true,
   },
   {
-    keyMonthly: "ranki_business_monthly",
-    keyYearly: "ranki_business_yearly",
+    keyMonthly: "ranki_business_monthly_usd",
+    keyYearly: "ranki_business_yearly_usd",
     name: "Business",
-    monthly: "99€",
-    yearly: "950,40€",
+    monthly: "$99",
+    yearly: "$950.40",
     desc: "Réponses IA illimitées · gestion multi-établissements",
   },
 ];
@@ -637,10 +637,8 @@ const Onboarding = () => {
 
                 <div className="grid sm:grid-cols-3 gap-3">
                   {PLANS.map((p) => {
-                    const euroKey = billing === "yearly" ? p.keyYearly : p.keyMonthly;
-                    const key = isFrench ? euroKey : euroKey + "_usd";
-                    const euroPrice = billing === "yearly" ? p.yearly : p.monthly;
-                    const price = isFrench ? euroPrice : "$" + euroPrice.replace("€", "").replace(",", ".");
+                    const key = billing === "yearly" ? p.keyYearly : p.keyMonthly;
+                    const price = billing === "yearly" ? p.yearly : p.monthly;
                     const period = billing === "yearly" ? (isFrench ? "/an" : "/year") : (isFrench ? "/mois" : "/month");
                     const description = isFrench ? p.desc : (p.name === "Starter"
                       ? "AI replies to Google reviews · 1 location"
