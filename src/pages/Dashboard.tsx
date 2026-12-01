@@ -890,7 +890,7 @@ const Dashboard = () => {
         {/* Cross-sell : Plaque NFC + QR Google Avis */}
         <Link
           to="/boutique/nfc"
-          className="group relative block overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 hover:shadow-lg transition-all"
+          className="group relative block overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-500/15 via-transparent to-emerald-500/10 hover:shadow-lg transition-all"
         >
           <div className="flex items-center gap-4 p-4">
             <div className="w-20 h-20 rounded-xl bg-white border border-emerald-100 overflow-hidden flex-shrink-0 shadow-xs">

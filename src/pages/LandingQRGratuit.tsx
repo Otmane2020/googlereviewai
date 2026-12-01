@@ -25,11 +25,11 @@ export default function LandingQRGratuit() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50/40 via-white to-emerald-50/30">
+    <div className="min-h-screen bg-gradient-to-b from-amber-500/10 via-transparent to-emerald-500/10">
 
 
       {/* Top sticky CTA */}
-      <header className="sticky top-0 z-30 bg-white/80 backdrop-blur border-b">
+      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur border-b">
         <div className="container max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link to="/" className="font-bold flex items-center gap-2">
             <span className="text-amber-500">★</span> Reviews AI

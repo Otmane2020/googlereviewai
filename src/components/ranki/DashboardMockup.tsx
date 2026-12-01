@@ -7,7 +7,7 @@ const Stars = ({ count }: { count: number }) => (
     {Array.from({ length: 5 }).map((_, i) => (
       <Star
         key={i}
-        className={`w-3 h-3 ${i < count ? "fill-amber-400 text-amber-400" : "fill-muted text-muted"}`}
+        className={`w-3 h-3 ${i < count ? "fill-amber-400 text-amber-400" : "fill-muted text-muted-foreground/40"}`}
       />
     ))}
   </div>

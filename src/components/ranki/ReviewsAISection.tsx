@@ -70,7 +70,7 @@ export const ReviewsAISection = () => {
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-4 h-4 ${i < e.rating ? "fill-foreground text-foreground" : "text-muted"}`}
+                      className={`w-4 h-4 ${i < e.rating ? "fill-foreground text-foreground" : "text-muted-foreground/40"}`}
                     />
                   ))}
                 </div>

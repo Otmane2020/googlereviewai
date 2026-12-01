@@ -106,7 +106,7 @@ export const DemoSection = () => {
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star
                           key={i}
-                          className={`w-3.5 h-3.5 ${i < reviewRating ? "text-accent fill-accent" : "text-muted"}`}
+                          className={`w-3.5 h-3.5 ${i < reviewRating ? "text-accent fill-accent" : "text-muted-foreground/40"}`}
                         />
                       ))}
                     </div>
