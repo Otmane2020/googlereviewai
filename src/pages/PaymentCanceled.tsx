@@ -6,7 +6,7 @@ const PaymentCanceled = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+    <div className="reviewai-flow min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md w-full text-center bg-card rounded-3xl p-8 shadow-lg border">
         <div className="w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
           <XCircle className="w-12 h-12 text-destructive" />
@@ -16,7 +16,7 @@ const PaymentCanceled = () => {
           Your payment was not completed. Your card has not been charged.
         </p>
         <div className="space-y-2">
-          <Button onClick={() => navigate("/onboarding?step=plan")} className="w-full h-12">
+          <Button onClick={() => navigate("/onboarding?step=plan")} className="reviewai-flow-cta w-full h-12">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to choose a plan
           </Button>
