@@ -1,7 +1,7 @@
 /**
  * Centralized display and access rules for the primary GoogleReviewAI plan.
  * The plan name alone NEVER grants paid access: Stripe webhook status must
- * report active (or a non-expired legacy trial).
+ * report active or a verified, unexpired Stripe trial.
  */
 export type PlanTier = "free" | "starter" | "pro" | "business";
 
@@ -25,6 +25,10 @@ export const normalizePlanTier = (name?: string | null): PlanTier => {
 export const isActivePaidPlan = (profile?: PlanProfile | null): boolean => {
   if (!profile || normalizePlanTier(profile.plan_name) === "free") return false;
   const status = (profile.subscription_status || "").toLowerCase();
+  if (status === "trialing") {
+    const trialEnd = profile.trial_end ? Date.parse(profile.trial_end) : NaN;
+    return Number.isFinite(trialEnd) && trialEnd > Date.now() && trialEnd <= Date.now() + 3 * 86400000 + 60000;
+  }
   if (status !== "active") return false;
   const periodEnd = profile.current_period_end ? Date.parse(profile.current_period_end) : NaN;
   if (Number.isFinite(periodEnd) && periodEnd <= Date.now()) return false;

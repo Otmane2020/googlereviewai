@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { checkoutTrialData, isBlockingSubscription, trialAlreadyUsed } from "../_shared/subscription-trial.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -85,37 +86,44 @@ serve(async (req) => {
     } catch { /* use trusted production origin */ }
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: user.email, limit: 10 });
-    const targetCurrency = isUsd ? "usd" : "eur";
+    const targetCurrency = (await stripe.prices.retrieve(priceId)).currency;
     let customerId: string | undefined;
+    let usedTrial = false;
 
-    for (const candidate of customers.data) {
-      const declaredCurrency = String(candidate.metadata?.currency || "").toLowerCase();
-      if (declaredCurrency && declaredCurrency !== targetCurrency) continue;
-      const candidateSubscriptions = await stripe.subscriptions.list({
-        customer: candidate.id, status: "all", limit: 20,
-      });
-      const currencies = new Set(candidateSubscriptions.data.map((subscription) => subscription.currency));
-      if (currencies.size === 0 || currencies.has(targetCurrency)) {
+    for await (const candidate of stripe.customers.list({ email: user.email, limit: 100 })) {
+      const owned = !candidate.metadata?.supabase_user_id || candidate.metadata.supabase_user_id === user.id;
+      const currencies = new Set<string>();
+      for await (const subscription of stripe.subscriptions.list({ customer: candidate.id, status: "all", limit: 100 })) {
+        usedTrial ||= trialAlreadyUsed(subscription);
+        currencies.add(subscription.currency);
+        if (owned && isBlockingSubscription(subscription.status)) {
+          return new Response(JSON.stringify({ error: "An existing subscription must be managed through Stripe Billing.", code: "SUBSCRIPTION_EXISTS" }), {
+            status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+      }
+      const declaredCurrency = candidate.metadata?.currency;
+      if (owned && !customerId && (!declaredCurrency || declaredCurrency === targetCurrency) &&
+          (currencies.size === 0 || currencies.has(targetCurrency))) {
         customerId = candidate.id;
-        break;
+        if (!candidate.metadata?.supabase_user_id) {
+          await stripe.customers.update(candidate.id, { metadata: { supabase_user_id: user.id } });
+        }
       }
     }
-
     if (!customerId) {
       const customer = await stripe.customers.create({
-        email: user.email,
-        metadata: { supabase_user_id: user.id, currency: targetCurrency },
+        email: user.email, metadata: { supabase_user_id: user.id, currency: targetCurrency },
       });
       customerId = customer.id;
     }
-
-    const existing = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 20 });
-    if (existing.data.some((subscription) => ["active", "trialing", "past_due"].includes(subscription.status))) {
-      return new Response(JSON.stringify({ error: "An existing subscription must be managed through Stripe Billing.", code: "SUBSCRIPTION_EXISTS" }), {
-        status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    {
+      const admin = createClient(Deno.env.get("SUPABASE_URL") || "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "");
+      const { data: priorTrial, error: historyError } = await admin.from("stripe_subscription_credit_grants").select("grant_key").eq("user_id", user.id).eq("trial_grant", true).limit(1);
+      if (historyError) throw new Error("Unable to verify trial eligibility. Please try again.");
+      usedTrial ||= Boolean(priorTrial?.length);
     }
+    const eligibleForTrial = !usedTrial;
 
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
@@ -126,12 +134,13 @@ serve(async (req) => {
       locale: req.headers.get("accept-language")?.toLowerCase().startsWith("fr") ? "fr" : "en",
       return_url: `${origin}/payment-success?source=onboarding&session_id={CHECKOUT_SESSION_ID}`,
       allow_promotion_codes: true,
-      metadata: { supabase_user_id: user.id, price_key: priceKey, paid_only: "true" },
-      subscription_data: { metadata: { supabase_user_id: user.id, paid_only: "true" } },
+      metadata: { supabase_user_id: user.id, price_key: priceKey },
+      payment_method_collection: "always",
+      subscription_data: checkoutTrialData(eligibleForTrial, user.id),
     });
 
     if (!session.client_secret) throw new Error("Stripe did not return an embedded checkout client secret.");
-    return new Response(JSON.stringify({ clientSecret: session.client_secret, sessionId: session.id }), {
+    return new Response(JSON.stringify({ clientSecret: session.client_secret, sessionId: session.id, trialDays: eligibleForTrial ? 3 : 0 }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error: unknown) {

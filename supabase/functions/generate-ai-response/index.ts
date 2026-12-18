@@ -164,7 +164,7 @@ serve(async (req) => {
 
     const activeTier = activePlanTier(profile);
     const unlimitedReplies = hasUnlimitedAiReplies(profile);
-    // A one-time paid credit pack can be used without a subscription, but an unpaid/trial/free profile cannot.
+    // A one-time paid credit pack can be used without a subscription. Verified trials are handled by activePlanTier.
     const creditStatus = (profile?.subscription_status || "").toLowerCase();
     const paidCreditPack = !profile?.plan_name
       && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)

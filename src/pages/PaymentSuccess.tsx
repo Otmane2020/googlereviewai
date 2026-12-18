@@ -15,6 +15,7 @@ const PaymentSuccess = () => {
   const [retryKey, setRetryKey] = useState(0);
   const isOnboardingPayment = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("source") === "onboarding";
   const [planName, setPlanName] = useState<string | null>(null);
+  const [trialEnd, setTrialEnd] = useState<string | null>(null);
 
   useEffect(() => {
     clearCart();
@@ -36,10 +37,7 @@ const PaymentSuccess = () => {
         .eq("id", user.id)
         .maybeSingle();
 
-      const activeStatuses = ["active", "trial", "trialing"];
-      const active = isOnboardingPayment
-        ? isActivePaidPlan(profile)
-        : Boolean(profile?.plan_name && activeStatuses.includes(profile.subscription_status || ""));
+      const active = isActivePaidPlan(profile);
       if (active && profile) {
         // The subscription is server-confirmed; ONLY now finish onboarding.
         if (isOnboardingPayment) {
@@ -49,6 +47,7 @@ const PaymentSuccess = () => {
         }
         if (!cancelled) {
           setPlanName(profile.plan_name);
+          setTrialEnd(profile.subscription_status === "trialing" ? profile.trial_end : null);
           setStatus("success");
         }
         return;
@@ -101,11 +100,11 @@ const PaymentSuccess = () => {
             <div className="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-12 h-12 text-emerald-500" />
             </div>
-            <h1 className="text-2xl font-bold mb-2">Paiement confirmé !</h1>
+            <h1 className="text-2xl font-bold mb-2">{trialEnd ? "Essai gratuit activé !" : "Abonnement confirmé !"}</h1>
             <p className="text-muted-foreground mb-6">
-              {planName
-                ? `Votre plan ${planName} est actif. Vos crédits ont été ajoutés.`
-                : "Votre abonnement sera activé d'ici quelques instants."}
+              {trialEnd
+                ? `Votre forfait ${planName || ""} est gratuit jusqu’au ${new Date(trialEnd).toLocaleString("fr-FR")}. Le prélèvement automatique démarre ensuite, sauf résiliation avant cette date.`
+                : planName ? `Votre plan ${planName} est actif.` : "Votre abonnement sera activé d'ici quelques instants."}
             </p>
             <Button onClick={() => navigate("/dashboard")} className="reviewai-flow-cta w-full h-12">
               Aller au tableau de bord

@@ -82,7 +82,7 @@ const T = {
     creditsAvail: "Crédits disponibles",
     nextSteps: "Prochaines étapes :",
     cta: "Commencer maintenant",
-    trialEnd: (d: number) => `⏰ Votre essai se termine dans <strong>${d} jours</strong>. Après cette période, votre carte sera automatiquement débitée.`,
+    trialEnd: (d: number) => `⏰ Votre essai se termine dans <strong>${d} jours</strong>. Après cette période, votre carte sera automatiquement débitée au tarif de votre forfait, sauf résiliation avant la fin de l’essai depuis les paramètres de votre compte.`,
     questions: "Des questions ? Répondez directement à cet email ou contactez-nous à",
   },
   en: {
@@ -110,7 +110,7 @@ const T = {
     creditsAvail: "Available credits",
     nextSteps: "Next steps:",
     cta: "Get started",
-    trialEnd: (d: number) => `⏰ Your trial ends in <strong>${d} days</strong>. Your card will then be charged automatically.`,
+    trialEnd: (d: number) => `⏰ Your trial ends in <strong>${d} days</strong>. Your payment method will then be charged at your plan price unless you cancel before the trial ends in your account settings.`,
     questions: "Questions? Reply to this email or contact us at",
   },
 };

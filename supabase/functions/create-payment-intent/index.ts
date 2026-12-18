@@ -54,6 +54,13 @@ serve(async (req) => {
     const items: CartItem[] = body.items ?? [];
     const email: string = body.email || userEmail || "";
 
+    // Subscription checkouts must save a payment method and honor the trial.
+    // Older clients using this endpoint cannot charge a recurring plan immediately.
+    if (items.some(item => !/^credits_\d+$/.test(item.productKey || ""))) {
+      return new Response(JSON.stringify({ error: "Subscription plans must use Stripe Checkout.", code: "SUBSCRIPTION_CHECKOUT_REQUIRED" }), {
+        status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     if (!items.length) {
       return new Response(JSON.stringify({ error: "Cart is empty" }), {
         status: 400,

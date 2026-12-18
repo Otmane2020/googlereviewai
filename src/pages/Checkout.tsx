@@ -9,8 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Plus, Minus, Trash2, ArrowLeft, Lock, Check, Zap, FileText, CreditCard, ChevronRight } from "lucide-react";
-import StripePaymentForm from "@/components/StripePaymentForm";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { BrandSparkle } from "@/components/BrandSparkle";
 
 // Available modules for upsell
@@ -177,53 +175,32 @@ const Checkout = () => {
     }
   };
 
-  const [paymentData, setPaymentData] = useState<{
-    clientSecret: string;
-    publishableKey: string;
-    amount: number;
-  } | null>(null);
+  const hasRecurring = items.some(item => item.isRecurring);
+  const hasOneTime = items.some(item => !item.isRecurring);
+  const mixedCart = hasRecurring && hasOneTime;
 
   const handleProceedToPayment = async () => {
     if (!user || items.length === 0) return;
-
+    if (mixedCart) {
+      toast.error("Subscriptions and one-time credit packs require separate checkouts.");
+      return;
+    }
     setIsProcessing(true);
     try {
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("email, full_name")
-        .eq("id", user.id)
-        .maybeSingle();
-
-      const { data, error } = await supabase.functions.invoke(
-        "create-payment-intent",
-        {
-          body: {
-            email: profile?.email,
-            items: items.map((item) => ({
-              name: item.name,
-              productKey: item.priceKey,
-              price: item.price,
-              quantity: item.quantity,
-            })),
-          },
-        }
-      );
-
-      if (error) throw error;
-      if (!data?.clientSecret) throw new Error("Missing client secret");
-
-      setPaymentData({
-        clientSecret: data.clientSecret,
-        publishableKey: data.publishableKey,
-        amount: data.amount,
+      // Recurring AND one-time purchases must use server-side catalog IDs.
+      // A raw PaymentIntent would charge a subscription immediately.
+      const { data, error } = await supabase.functions.invoke("create-checkout", {
+        body: {
+          items: items.map(item => ({ priceKey: item.priceKey, quantity: item.quantity })),
+          successUrl: `${window.location.origin}/payment-success${hasRecurring ? "?source=onboarding" : ""}`,
+          cancelUrl: `${window.location.origin}/checkout`,
+        },
       });
-
-      if (typeof window !== "undefined" && (window as any).lintrk) {
-        (window as any).lintrk("track", { conversion_id: 21122002 });
-      }
+      if (error || !data?.url) throw error || new Error("Missing checkout URL");
+      window.location.assign(data.url);
     } catch (error) {
       console.error("Checkout error:", error);
-      toast.error("Erreur de paiement. Veuillez réessayer.");
+      toast.error("Unable to open Stripe Checkout. Please try again.");
     } finally {
       setIsProcessing(false);
     }
@@ -450,14 +427,14 @@ const Checkout = () => {
           {/* Pricing Summary */}
           <div className="flex items-end justify-between mb-3">
             <div>
-              <p className="text-xs text-muted-foreground">Total today</p>
+              <p className="text-xs text-muted-foreground">{hasRecurring ? "With an eligible trial · Today" : "Total today"}</p>
               <p className="text-2xl font-bold">
-                ${totalToday.toFixed(2)}
+                ${(hasRecurring && !mixedCart ? 0 : totalToday).toFixed(2)}
               </p>
             </div>
             {totalRecurring > 0 && (
               <p className="text-sm text-muted-foreground">
-                Then ${totalRecurring.toFixed(2)}/{billingCycle === "yearly" ? "yr" : "mo"}
+                Then ${totalRecurring.toFixed(2)}/{billingCycle === "yearly" ? "yr" : "mo"} after 3 days
               </p>
             )}
           </div>
@@ -467,42 +444,25 @@ const Checkout = () => {
             className="cm-btn"
             size="lg"
             onClick={handleProceedToPayment}
-            disabled={isProcessing || items.length === 0}
+            disabled={isProcessing || items.length === 0 || mixedCart}
           >
             {isProcessing ? (
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
             ) : (
               <>
                 <Lock className="mr-2 h-4 w-4" />
-                Continue to payment
+                {hasRecurring ? "Continue to Stripe" : "Continue to payment"}
                 <ChevronRight className="ml-2 h-4 w-4" />
               </>
             )}
           </Button>
           
           <p className="text-[10px] text-center text-muted-foreground mt-2">
-            Secure payment by Stripe · Cancel anytime
+            {mixedCart ? "Remove one-time credits to start a subscription; buy credits separately." : hasRecurring ? "First trial only. Payment method required; auto-renewal unless cancelled. Returning customers pay at checkout. Confirm the final price and date in Stripe." : "Secure payment by Stripe · One-time purchase"}
           </p>
         </div>
       </div>
 
-      {/* Embedded Stripe Payment Dialog */}
-      <Dialog open={!!paymentData} onOpenChange={(o) => !o && setPaymentData(null)}>
-        <DialogContent className="reviewai-flow max-w-md border-border bg-card text-foreground">
-          <DialogHeader>
-            <DialogTitle>Complete payment</DialogTitle>
-          </DialogHeader>
-          {paymentData && user?.email && (
-            <StripePaymentForm
-              clientSecret={paymentData.clientSecret}
-              publishableKey={paymentData.publishableKey}
-              amount={paymentData.amount}
-              email={user.email}
-              returnUrl={`${window.location.origin}/payment-success`}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };

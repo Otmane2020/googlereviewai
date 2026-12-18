@@ -26,6 +26,14 @@ Supabase **lié à ce projet** : `hlruprayqfnatnldrski` (voir `supabase/config.t
 6. Tester **sans encaisser d'argent** : être connecté dans ReviewsAI, sélectionner un pack (ex. 100 crédits) puis s'assurer qu'une URL de Checkout Stripe s'ouvre. Annuler sans payer. Faire de même pour Starter. Les crédits ne doivent être ajoutés **qu'après un paiement réellement confirmé** par un webhook vérifié.
 7. Pour vérifier le crédit d'un véritable achat payé, contrôler la table `stripe_credit_purchases`, une ligne `credits_history` type `purchase` et le solde `profiles.credits`. Aucun doublon sur webhook répété.
 
+## Essai de 3 jours — déploiement à partir du 18 décembre 2026
+
+- Appliquer **avant** les fonctions la migration `20261218200000_idempotent_subscription_credit_grants.sql` : ledger d’activation, d’essai utilisé et de renouvellement idempotent.
+- Redéployer aussi `create-embedded-checkout`, `verify-subscription`, `get-subscription` si utilisé, `create-payment-intent`, `generate-demo-response`, `send-subscription-email` et toutes les fonctions qui importent `_shared/plan-access.ts` avec leur configuration JWT existante. Déployer les fonctions de paiement ensemble pour éviter un ancien webhook qui annulerait les essais.
+- Vérifier les événements Stripe `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed` et les événements Checkout existants. Le ledger déduplique les deux événements de paiement d’une même facture.
+- Vérifier que le portail client permet l’annulation avant la fin de l’essai et que les emails Stripe de rappel d’essai sont configurés. Tester en environnement Stripe de test : premier essai EUR/USD mensuel/annuel avec moyen de paiement requis et facture initiale à zéro, accès pendant trois jours, annulation sans débit, conversion et échec du paiement, renouvellement et rejeu des événements, puis achat ponctuel sans essai. Ne pas lancer un vrai prélèvement pour tester.
+- Les forfaits récurrents existants et les prix Stripe ne sont pas modifiés. Un utilisateur ayant déjà utilisé l’essai paie à la souscription, comme indiqué avant la confirmation Stripe.
+
 ## Diagnostics
 La fenêtre `UpgradeDialog` affiche désormais le code d'erreur retourné par `create-checkout` (ex. `STRIPE_NOT_CONFIGURED`, `STRIPE_AUTH_FAILED`, `STRIPE_PRICE_MISMATCH`).
 Le frontend ne doit jamais afficher la clé secrète. Ne pas affirmer « fonctionnel en production » avant un test réussi et la confirmation du webhook.

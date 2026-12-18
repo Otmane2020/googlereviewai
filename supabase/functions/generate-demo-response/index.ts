@@ -39,7 +39,7 @@ serve(async (req) => {
       && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
       && Number(profile.credits || 0) > 0;
     if (tier === "free" && !paidCreditPack) {
-      return new Response(JSON.stringify({ error: "A paid subscription or purchased credit pack is required.", code: "PAYMENT_REQUIRED", upgrade_required: true }), {
+      return new Response(JSON.stringify({ error: "An active subscription, valid trial or purchased credit pack is required.", code: "PAYMENT_REQUIRED", upgrade_required: true }), {
         status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

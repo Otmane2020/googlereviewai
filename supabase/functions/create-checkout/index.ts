@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { checkoutTrialData, isBlockingSubscription, trialAlreadyUsed } from "../_shared/subscription-trial.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -76,7 +77,7 @@ const CREDIT_AMOUNTS: Record<string, number> = {
   credits_10000: 10000,
 };
 
-// Every subscription is billed immediately by Stripe Checkout. No free trials.
+// New subscription customers get one three-day free trial across all recurring plans.
 
 // Per-business pricing modules (49€/establishment)
 const PER_BUSINESS_MODULES = ["aeo_monthly", "aeo_yearly", "seo_monthly", "seo_yearly"];
@@ -192,77 +193,54 @@ serve(async (req) => {
 
     console.log(`[create-checkout] Mode: ${checkoutMode}, Subscription items: ${subscriptionItems.length}, One-time items: ${oneTimeItems.length}`);
 
-    // Check if customer already exists
-    const customers = await stripe.customers.list({
-      email: user.email,
-      limit: 1,
-    });
-
-    let customerId: string;
-
-    if (customers.data.length > 0) {
-      const existingCustomer = customers.data[0];
-      console.log(`[create-checkout] Found existing Stripe customer: ${existingCustomer.id}`);
-      
-      // Check customer's subscriptions
-      const subscriptions = await stripe.subscriptions.list({
-        customer: existingCustomer.id,
-        status: "all",
-        limit: 10,
-      });
-
-      console.log(`[create-checkout] Customer has ${subscriptions.data.length} subscriptions`);
-
-      // Check if customer has ACTIVE subscriptions (not canceled/incomplete)
-      const hasActiveSubscription = subscriptions.data.some((sub: Stripe.Subscription) => 
-        ["active", "trialing", "past_due"].includes(sub.status)
-      );
-
-      // Check if customer has subscriptions with different currency (USD vs EUR)
-      const hasUsdSubscriptions = subscriptions.data.some((sub: Stripe.Subscription) => 
-        sub.currency === "usd"
-      );
-
-      if (hasUsdSubscriptions && !subscriptionItems.some(item => item.priceKey.endsWith("_usd"))) {
-        console.log("[create-checkout] Customer has USD subscriptions, creating a distinct EUR customer");
-        const newCustomer = await stripe.customers.create({
-          email: user.email,
-          metadata: {
-            supabase_user_id: user.id,
-            currency: "eur",
-          },
-        });
-        customerId = newCustomer.id;
-      } else if (hasActiveSubscription) {
-        // Customer already has an active subscription - this shouldn't happen normally
-        // but we handle it gracefully
-        console.log("[create-checkout] Customer already has active subscription, using existing customer");
-        customerId = existingCustomer.id;
-      } else {
-        // Customer exists but has NO active subscription (canceled, expired, deleted user re-created, etc.)
-        // They can create a new subscription normally
-        customerId = existingCustomer.id;
-        console.log("[create-checkout] Existing customer with no active subscription, allowing new checkout");
-        
-        // Check if customer already had a trial on a COMPLETED subscription (not just any trial)
-        const hadCompletedTrialSubscription = subscriptions.data.some((sub: Stripe.Subscription) => 
-          sub.trial_end !== null && ["canceled", "ended"].includes(sub.status)
-        );
-        
-        if (hadCompletedTrialSubscription) {
-          console.log("[create-checkout] Customer already used trial, skipping trial for new subscription");
+    // Check every customer for this authenticated email (including currency-specific
+    // customers). Do not grant another trial by switching currency or renewing.
+    const targetPrice = await stripe.prices.retrieve(PRICE_IDS[items[0].priceKey]);
+    const targetCurrency = targetPrice.currency;
+    let customerId: string | undefined;
+    let usedTrial = false;
+    for await (const candidate of stripe.customers.list({ email: user.email, limit: 100 })) {
+      if (candidate.metadata?.supabase_user_id && candidate.metadata.supabase_user_id !== user.id) {
+        // Still count previous trials for the verified email, but never attach to another account.
+        if (hasSubscriptions) {
+          for await (const sub of stripe.subscriptions.list({ customer: candidate.id, status: "all", limit: 100 })) {
+            usedTrial ||= trialAlreadyUsed(sub);
+          }
+        }
+        continue;
+      }
+      const currencies = new Set<string>();
+      for await (const sub of stripe.subscriptions.list({ customer: candidate.id, status: "all", limit: 100 })) {
+        currencies.add(sub.currency);
+        usedTrial ||= trialAlreadyUsed(sub);
+        if (hasSubscriptions && isBlockingSubscription(sub.status)) {
+          return new Response(JSON.stringify({
+            error: "An existing subscription must be managed or cancelled in Billing first.", code: "SUBSCRIPTION_EXISTS",
+          }), { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         }
       }
-    } else {
-      console.log("[create-checkout] No existing customer found, creating new one");
+      const declaredCurrency = candidate.metadata?.currency;
+      if (!customerId && (!declaredCurrency || declaredCurrency === targetCurrency) &&
+          (currencies.size === 0 || currencies.has(targetCurrency))) {
+        customerId = candidate.id;
+        if (!candidate.metadata?.supabase_user_id) {
+          await stripe.customers.update(candidate.id, { metadata: { supabase_user_id: user.id } });
+        }
+      }
+    }
+    if (!customerId) {
       const customer = await stripe.customers.create({
-        email: user.email,
-        metadata: {
-          supabase_user_id: user.id,
-        },
+        email: user.email, metadata: { supabase_user_id: user.id, currency: targetCurrency },
       });
       customerId = customer.id;
     }
+    if (hasSubscriptions) {
+      const admin = createClient(Deno.env.get("SUPABASE_URL") || "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "");
+      const { data: priorTrial, error: historyError } = await admin.from("stripe_subscription_credit_grants").select("grant_key").eq("user_id", user.id).eq("trial_grant", true).limit(1);
+      if (historyError) throw new Error("Unable to verify trial eligibility. Please try again.");
+      usedTrial ||= Boolean(priorTrial?.length);
+    }
+    const eligibleForTrial = hasSubscriptions && !usedTrial;
 
     // Build line items
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
@@ -340,6 +318,10 @@ serve(async (req) => {
       success_url: sameOriginCheckoutUrl(successUrl, "/dashboard?success=true"),
       cancel_url: sameOriginCheckoutUrl(cancelUrl, "/settings?canceled=true"),
       metadata,
+      ...(hasSubscriptions ? {
+        payment_method_collection: "always" as const,
+        subscription_data: checkoutTrialData(eligibleForTrial, user.id),
+      } : {}),
     };
 
     const session = await stripe.checkout.sessions.create(sessionParams);
@@ -347,7 +329,7 @@ serve(async (req) => {
       throw new Error("Stripe did not return a payment URL");
     }
 
-    return new Response(JSON.stringify({ url: session.url }), {
+    return new Response(JSON.stringify({ url: session.url, trialDays: eligibleForTrial ? 3 : 0 }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });

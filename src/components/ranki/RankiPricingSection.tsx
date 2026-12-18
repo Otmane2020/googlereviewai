@@ -28,7 +28,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     features: isFrench
       ? ["1 établissement Google My Business", "Réponses IA automatiques 24/7 aux avis Google", "50 crédits de réponses IA par mois", "Alertes email & push sur nouveaux avis", "Tableau de bord avis", "Accès API Google Business vérifié"]
       : ["1 Google Business Profile location", "24/7 automatic AI replies to Google reviews", "50 AI reply credits per month", "Email and push alerts for new reviews", "Review management dashboard", "Verified Google Business API access"],
-    cta: isFrench ? "Choisir cette offre" : "Choose this plan",
+    cta: isFrench ? "Essayer 3 jours" : "Try 3 days free",
   },
   {
     name: "Pro",
@@ -38,7 +38,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     features: isFrench
       ? ["Jusqu'à 3 établissements", "Réponses IA illimitées aux avis Google", "Analyse du positionnement sur Google Maps", "Posts Google soumis à validation + FAQ GEO générées", "Notifications temps réel", "Support client"]
       : ["Up to 3 locations", "Unlimited AI replies to Google reviews", "Google Maps ranking analysis", "Google posts subject to approval + generated GEO FAQs", "Real-time notifications", "Customer support"],
-    cta: isFrench ? "Choisir cette offre" : "Choose this plan",
+    cta: isFrench ? "Essayer 3 jours" : "Try 3 days free",
     highlight: true,
   },
   {
@@ -49,7 +49,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     features: isFrench
       ? ["Jusqu'à 999 établissements (limite technique)", "Réponses IA illimitées + outils SEO et suivi Google Maps", "Création de posts et FAQ assistée par IA (publication soumise à Google)", "Fonctions de gestion multi-établissements", "Gestion centralisée des établissements", "Tableau de bord Analytics"]
       : ["Up to 999 locations (technical limit)", "Unlimited AI replies + SEO tools and Google Maps ranking", "AI-assisted posts and FAQs (Google publication subject to approval)", "Multi-location management tools", "Centralized location management", "Analytics dashboard"],
-    cta: isFrench ? "Choisir cette offre" : "Choose this plan",
+    cta: isFrench ? "Essayer 3 jours" : "Try 3 days free",
   },
 ];
 
@@ -101,7 +101,7 @@ export const RankiPricingSection = () => {
             {isFrench ? "Des offres simples." : "Simple plans."} <span className="cm-grad-text">{isFrench ? "Un meilleur suivi de vos avis." : "Better customer conversations."}</span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            {isFrench ? "Des offres claires, sans engagement. Paiement sécurisé et résiliation à tout moment." : "Straightforward pricing, no commitment. Secure checkout and cancel anytime."}
+            {isFrench ? "3 jours gratuits sur tous les forfaits pour le premier essai. Moyen de paiement requis, puis prélèvement automatique au tarif choisi, sauf résiliation avant la fin de l’essai." : "3 days free on every plan for your first trial. Payment method required, then automatic billing at the selected price unless you cancel before the trial ends."}
           </p>
         </div>
 
@@ -146,6 +146,7 @@ export const RankiPricingSection = () => {
                   </span>
                 </div>
 
+                <p className="mt-2 text-sm font-semibold text-primary">{isFrench ? "0 $ aujourd’hui avec l’essai éligible" : "$0 today with an eligible trial"}</p>
                 {billing === "yearly" && (
                   <div className={`mt-1 text-xs ${p.highlight ? "text-foreground/75" : "text-muted-foreground"}`}>
                     {isFrench ? "Soit" : "That’s"} {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(tier.price.replace(/[^0-9.,]/g, "").replace(",", ".")) / 12)}/{isFrench ? "mois" : "month"}
@@ -183,7 +184,7 @@ export const RankiPricingSection = () => {
         </div>
 
         <p className="mt-8 text-center text-xs text-muted-foreground">
-          {isFrench ? "Paiement sécurisé Stripe • TVA incluse • Résiliation en 1 clic" : "Secure Stripe payment • VAT included • Cancel in one click"}
+          {isFrench ? "Premier essai uniquement. Si vous avez déjà bénéficié de l’essai, paiement à la souscription. Résiliation dans les paramètres." : "First trial only. If you have already used it, payment is due at checkout. Cancel in Settings."}
         </p>
       </div>
     </section>

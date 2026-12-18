@@ -401,7 +401,7 @@ const SettingsPage = () => {
                 <span className="font-semibold text-foreground">
                   Plan {profile?.plan_name?.charAt(0).toUpperCase()}{profile?.plan_name?.slice(1) || "Gratuit"}
                 </span>
-                {profile?.subscription_status === "trial" && (
+                {profile?.subscription_status === "trialing" && (
                   <Badge variant="secondary">{t("settingsPage.freeTrial")}</Badge>
                 )}
               </div>
@@ -429,9 +429,9 @@ const SettingsPage = () => {
                 <p className="text-xl font-bold text-foreground">{profile?.max_businesses ?? 1}</p>
               </div>
             </div>
-            {profile?.trial_end && profile?.subscription_status === "trial" && (
+            {profile?.trial_end && profile?.subscription_status === "trialing" && (
               <p className="text-xs text-muted-foreground mt-3">
-                {t("settingsPage.trialUntil", { date: new Date(profile.trial_end).toLocaleDateString(i18n.language === "fr" ? "fr-FR" : "en-US") })}
+                {t("settingsPage.trialUntil", { date: new Date(profile.trial_end).toLocaleString(i18n.language?.startsWith("fr") ? "fr-FR" : "en-US") })} · {i18n.language?.startsWith("fr") ? "Prélèvement automatique ensuite, sauf résiliation avant cette date." : "Automatic billing afterwards, unless cancelled before this date."}
               </p>
             )}
           </div>

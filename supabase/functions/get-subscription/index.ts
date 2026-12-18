@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { hasSubscriptionAccess, subscriptionPeriod } from "../_shared/subscription-trial.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -30,37 +31,25 @@ serve(async (req) => {
       throw new Error("Unauthorized");
     }
 
-    // Find customer
-    const customers = await stripe.customers.list({
-      email: user.email,
-      limit: 1,
-    });
-
-    if (customers.data.length === 0) {
-      return new Response(JSON.stringify({ subscription: null }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    // Include the verified current trial, even if it belongs to a different currency customer.
+    const subscriptions: Stripe.Subscription[] = [];
+    for await (const customer of stripe.customers.list({ email: user.email, limit: 100 })) {
+      if (customer.metadata?.supabase_user_id && customer.metadata.supabase_user_id !== user.id) continue;
+      for await (const sub of stripe.subscriptions.list({ customer: customer.id, status: "all", limit: 100 })) {
+        if (hasSubscriptionAccess(sub)) subscriptions.push(sub);
+      }
     }
-
-    // Get all subscriptions (active and trialing)
-    const subscriptions = await stripe.subscriptions.list({
-      customer: customers.data[0].id,
-      limit: 10,
-    });
-
-    const activeSubscriptions = subscriptions.data
-      .filter((sub: Stripe.Subscription) => ["active", "trialing"].includes(sub.status))
-      .map((sub: Stripe.Subscription) => ({
-        id: sub.id,
-        status: sub.status,
-        priceId: sub.items.data[0]?.price.id,
-        productId: sub.items.data[0]?.price.product,
-        currentPeriodEnd: new Date(sub.current_period_end * 1000).toISOString(),
-        currentPeriodStart: new Date(sub.current_period_start * 1000).toISOString(),
-        cancelAtPeriodEnd: sub.cancel_at_period_end,
-        trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000).toISOString() : null,
+    const iso = (value: number | null | undefined) => value ? new Date(value * 1000).toISOString() : null;
+    const activeSubscriptions = subscriptions.map((sub) => {
+      const period = subscriptionPeriod(sub);
+      return {
+        id: sub.id, status: sub.status, priceId: sub.items.data[0]?.price.id,
+        productId: sub.items.data[0]?.price.product, currentPeriodEnd: iso(period.end),
+        currentPeriodStart: iso(period.start), cancelAtPeriodEnd: sub.cancel_at_period_end,
+        trialEnd: sub.status === "trialing" ? iso(sub.trial_end) : null,
         isTrialing: sub.status === "trialing",
-      }));
+      };
+    });
 
     return new Response(JSON.stringify({ subscriptions: activeSubscriptions }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

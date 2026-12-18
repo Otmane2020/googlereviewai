@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { isBlockingSubscription } from "../_shared/subscription-trial.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -56,13 +57,23 @@ serve(async (req) => {
       )) safeReturnUrl = parsed.toString();
     } catch { /* use trusted production URL */ }
 
-    // Find customer
-    const customers = await stripe.customers.list({
-      email: user.email,
-      limit: 1,
-    });
-
-    if (customers.data.length === 0) {
+    // Prefer the customer owning the current trial/subscription rather than a
+    // stale customer in another currency, so cancellation is always accessible.
+    let customerId: string | undefined;
+    let activeCustomerId: string | undefined;
+    for await (const customer of stripe.customers.list({ email: user.email, limit: 100 })) {
+      if (customer.metadata?.supabase_user_id && customer.metadata.supabase_user_id !== user.id) continue;
+      customerId ||= customer.id;
+      for await (const subscription of stripe.subscriptions.list({ customer: customer.id, status: "all", limit: 100 })) {
+        if (isBlockingSubscription(subscription.status)) {
+          activeCustomerId = customer.id;
+          break;
+        }
+      }
+      if (activeCustomerId) break;
+    }
+    customerId = activeCustomerId || customerId;
+    if (!customerId) {
       return new Response(JSON.stringify({ error: "No Stripe billing customer for this email yet.", code: "STRIPE_CUSTOMER_NOT_FOUND" }), {
         status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -70,7 +81,7 @@ serve(async (req) => {
 
     // Create portal session
     const session = await stripe.billingPortal.sessions.create({
-      customer: customers.data[0].id,
+      customer: customerId,
       return_url: safeReturnUrl,
     });
 

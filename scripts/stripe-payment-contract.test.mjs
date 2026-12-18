@@ -54,3 +54,57 @@ test("payment modal surfaces server error rather than hiding it", () => {
   expect(checkout).toContain("STRIPE_PRICE_MISMATCH");
   expect(checkout).toContain("safeOrigin");
 });
+
+
+import { checkoutTrialData, isVerifiedTrial, trialAlreadyUsed, invoiceSubscriptionId, subscriptionPeriod } from "../supabase/functions/_shared/subscription-trial.ts";
+import { isActivePaidPlan } from "../src/lib/planEntitlements.ts";
+import { activePlanTier } from "../supabase/functions/_shared/plan-access.ts";
+
+test("all first recurring checkouts require a payment method and offer exactly three days", () => {
+  const embedded = readFileSync("supabase/functions/create-embedded-checkout/index.ts", "utf8");
+  for (const source of [checkout, embedded]) {
+    expect(source).toContain('payment_method_collection: "always"');
+    expect(source).toContain("subscription_data: checkoutTrialData(eligibleForTrial, user.id)");
+  }
+  expect(checkout).toContain("hasSubscriptions && !usedTrial");
+  expect(checkoutTrialData(true, "user").trial_period_days).toBe(3);
+  expect(checkoutTrialData(true, "user").trial_settings.end_behavior.missing_payment_method).toBe("cancel");
+  expect(checkoutTrialData(false, "user").trial_period_days).toBeUndefined();
+  expect(trialAlreadyUsed({ status: "canceled", trial_start: 1 })).toBe(true);
+});
+
+test("only marked, payment-method-backed, unexpired Stripe trials grant access", () => {
+  const start = Math.floor(Date.now() / 1000);
+  const trial = {status:"trialing", trial_start:start, trial_end:start + 259200, metadata:{reviewsai_trial_days:"3"}, default_payment_method:"pm_test"};
+  expect(isVerifiedTrial(trial)).toBe(true);
+  expect(isVerifiedTrial({...trial, metadata:{}})).toBe(false);
+  expect(isVerifiedTrial({...trial, default_payment_method:null})).toBe(false);
+  expect(isVerifiedTrial(trial, (trial.trial_end + 1) * 1000)).toBe(false);
+  for (const plan_name of ["Starter", "Pro", "Business"]) {
+    const profile = {plan_name, subscription_status:"trialing", trial_end:new Date(trial.trial_end * 1000).toISOString()};
+    expect(isActivePaidPlan(profile)).toBe(true);
+    expect(activePlanTier(profile)).toBe(plan_name.toLowerCase());
+    const expired = {...profile, trial_end:"2000-01-01T00:00:00Z"};
+    expect(isActivePaidPlan(expired)).toBe(false);
+    expect(activePlanTier(expired)).toBe("free");
+    expect(isActivePaidPlan({...profile, subscription_status:"past_due"})).toBe(false);
+    expect(activePlanTier({...profile, subscription_status:"trial"})).toBe("free");
+  }
+});
+
+test("Basil invoice and period fields, first charge failure and credit-grant idempotency", () => {
+  expect(invoiceSubscriptionId({parent:{subscription_details:{subscription:"sub_test"}}})).toBe("sub_test");
+  expect(invoiceSubscriptionId({subscription:"sub_legacy"})).toBe("sub_legacy");
+  expect(subscriptionPeriod({items:{data:[{current_period_start:1,current_period_end:2}]}})).toEqual({start:1,end:2});
+  expect(webhook).toContain('case "invoice.payment_failed"');
+  expect(webhook).toContain('case "invoice.paid"');
+  expect(webhook).toContain('subscription_status: "past_due"');
+  expect(webhook).not.toContain("stripe.subscriptions.cancel(subscription.id)");
+  expect(webhook).toContain("grant_stripe_subscription_credits");
+  const migration = readFileSync("supabase/migrations/20261218200000_idempotent_subscription_credit_grants.sql","utf8");
+  expect(migration).toContain("ON CONFLICT (grant_key) DO NOTHING");
+  expect(migration).toContain("TO service_role");
+  const cart = readFileSync("src/pages/Checkout.tsx", "utf8");
+  expect(cart).toContain('invoke("create-checkout"');
+  expect(cart).not.toContain('invoke("create-payment-intent"');
+});

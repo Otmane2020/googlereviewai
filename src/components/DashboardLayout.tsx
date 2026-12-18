@@ -311,7 +311,7 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
     };
   }, [userId, retryKey]);
 
-  // Access requires a verified active subscription, or a positive balance from a paid one-time credit pack.
+  // Access requires an active subscription, a verified unexpired Stripe trial, or purchased credits.
   // A legacy free-plan selection or welcome-credit balance is never sufficient.
   const creditStatus = (access?.subscriptionStatus || "").toLowerCase();
   const hasPaidCreditBalance = !access?.planName

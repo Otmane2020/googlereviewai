@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { hasSubscriptionAccess, isVerifiedTrial, subscriptionPeriod } from "../_shared/subscription-trial.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -39,74 +40,35 @@ serve(async (req) => {
       });
     }
 
-    // Find customer in Stripe
-    const customers = await stripe.customers.list({
-      email: user.email,
-      limit: 1,
-    });
-
-    if (customers.data.length === 0) {
-      // No Stripe customer = no valid subscription
-      await supabaseAdmin
-        .from("profiles")
-        .update({
-          plan_name: null,
-          plan_id: null,
-          subscription_status: null,
-          trial_end: null,
-          current_period_start: null,
-          current_period_end: null,
-        })
-        .eq("id", user.id);
-
-      return new Response(JSON.stringify({ 
-        valid: false, 
-        reason: "no_customer",
-        message: "Aucun abonnement trouvé"
-      }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    // Stripe is the source of truth; an eligible trial is not cancelled by verification.
+    const validSubscriptions: Stripe.Subscription[] = [];
+    let foundCustomer = false;
+    let failedStatus: string | null = null;
+    for await (const customer of stripe.customers.list({ email: user.email, limit: 100 })) {
+      if (customer.metadata?.supabase_user_id && customer.metadata.supabase_user_id !== user.id) continue;
+      foundCustomer = true;
+      for await (const sub of stripe.subscriptions.list({ customer: customer.id, status: "all", limit: 100 })) {
+        if (hasSubscriptionAccess(sub)) validSubscriptions.push(sub);
+        else if (["past_due", "unpaid", "paused", "incomplete"].includes(sub.status)) failedStatus = sub.status;
+      }
     }
-
-    // Get active subscriptions
-    const subscriptions = await stripe.subscriptions.list({
-      customer: customers.data[0].id,
-      status: "all",
-      limit: 10,
-    });
-
-    // Only a paid active subscription grants access. Trials are not offered.
-    const activeSubscription = subscriptions.data.find(
-      (sub: Stripe.Subscription) => sub.status === "active"
-    );
-    const legacyTrial = subscriptions.data.find((sub: Stripe.Subscription) => sub.status === "trialing");
-    if (legacyTrial) {
-      await stripe.subscriptions.cancel(legacyTrial.id).catch((error) =>
-        console.error("[verify-subscription] Could not cancel legacy trial:", error)
-      );
-    }
+    const activeSubscription = validSubscriptions.sort((a, b) =>
+      Number(b.status === "active") - Number(a.status === "active") || b.created - a.created
+    )[0];
 
     if (!activeSubscription) {
-      // No active subscription - reset profile
-      await supabaseAdmin
-        .from("profiles")
-        .update({
-          plan_name: null,
-          plan_id: null,
-          subscription_status: "cancelled",
+      // Do not erase independent paid credit purchases or grant legacy trial access.
+      const { data: profile } = await supabaseAdmin.from("profiles").select("plan_name").eq("id", user.id).maybeSingle();
+      if (profile?.plan_name) {
+        await supabaseAdmin.from("profiles").update({
+          subscription_status: failedStatus || "canceled",
           trial_end: null,
-          current_period_start: null,
-          current_period_end: null,
-        })
-        .eq("id", user.id);
-
-      return new Response(JSON.stringify({ 
-        valid: false, 
-        reason: "no_active_subscription",
-        message: "Aucun abonnement actif"
-      }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+        }).eq("id", user.id);
+      }
+      return new Response(JSON.stringify({
+        valid: false, reason: foundCustomer ? "no_active_subscription" : "no_customer",
+        message: "Aucun abonnement actif",
+      }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     // Subscription is valid - pick the highest tier item when multiple exist
@@ -150,16 +112,18 @@ serve(async (req) => {
       }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
+    const isTrial = isVerifiedTrial(activeSubscription);
+    const period = subscriptionPeriod(activeSubscription);
+    const iso = (value: number | null | undefined) => value ? new Date(value * 1000).toISOString() : null;
     const updatePayload: Record<string, unknown> = {
       plan_name: planInfo.name,
       plan_id: priceId,
-      subscription_status: "active",
-      trial_end: null,
-      current_period_start: new Date(activeSubscription.current_period_start * 1000).toISOString(),
-      current_period_end: new Date(activeSubscription.current_period_end * 1000).toISOString(),
+      subscription_status: isTrial ? "trialing" : "active",
+      trial_end: isTrial ? iso(activeSubscription.trial_end) : null,
+      current_period_start: iso(period.start),
+      current_period_end: iso(period.end),
       max_businesses: planInfo.maxBusinesses,
     };
-    if (planInfo.agencyPool) updatePayload.agency_total_credits = planInfo.agencyPool;
 
     await supabaseAdmin.from("profiles").update(updatePayload).eq("id", user.id);
 
@@ -170,7 +134,7 @@ serve(async (req) => {
       trialEnd: activeSubscription.trial_end 
         ? new Date(activeSubscription.trial_end * 1000).toISOString() 
         : null,
-      periodEnd: new Date(activeSubscription.current_period_end * 1000).toISOString(),
+      periodEnd: iso(period.end),
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

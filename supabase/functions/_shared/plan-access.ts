@@ -10,8 +10,11 @@ export interface PlanRecord {
 export function activePlanTier(p?: PlanRecord | null): "free" | "starter" | "pro" | "business" {
   if (!p) return "free";
   const status = (p.subscription_status || "").toLowerCase();
-  if (status !== "active") return "free";
-  if (p.current_period_end) {
+  if (status === "trialing") {
+    const trialEnd = p.trial_end ? Date.parse(p.trial_end) : NaN;
+    if (!Number.isFinite(trialEnd) || trialEnd <= Date.now() || trialEnd > Date.now() + 3 * 86400000 + 60000) return "free";
+  } else if (status !== "active") return "free";
+  if (status === "active" && p.current_period_end) {
     const periodEnd = Date.parse(p.current_period_end);
     if (Number.isFinite(periodEnd) && periodEnd <= Date.now()) return "free";
   }

@@ -3,6 +3,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { resolveEmailLang } from "../_shared/email-lang.ts";
+import { hasSubscriptionAccess, isVerifiedTrial, invoiceSubscriptionId, subscriptionPeriod, stripeObjectId } from "../_shared/subscription-trial.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
   apiVersion: "2025-08-27.basil",
@@ -171,7 +172,7 @@ serve(async (req) => {
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session;
         const userId = session.metadata?.supabase_user_id;
-        const subscriptionId = session.subscription as string;
+        const subscriptionId = stripeObjectId(session.subscription);
 
         console.log("[checkout.session.completed] Processing", { userId, subscriptionId });
 
@@ -266,12 +267,10 @@ serve(async (req) => {
         if (userId && subscriptionId) {
           // Get subscription details
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-          if (subscription.status === "trialing") {
-            // Legacy checkout sessions may still contain an old trial. Cancel it rather than granting unpaid access.
-            await stripe.subscriptions.cancel(subscription.id);
-            console.warn("[StripeWebhook] Cancelled legacy unpaid trial:", subscription.id);
-            break;
-          }
+          const isTrial = isVerifiedTrial(subscription);
+          if (!hasSubscriptionAccess(subscription) ||
+              (!isTrial && !["paid", "no_payment_required"].includes(session.payment_status))) break;
+          const period = subscriptionPeriod(subscription);
           const best = pickBestItem(subscription);
           const priceId = best?.priceId || subscription.items.data[0]?.price.id;
           const config = best?.config;
@@ -285,17 +284,15 @@ serve(async (req) => {
           });
 
           if (config) {
-            const isTrial = subscription.status === "trialing";
-            
             const updateData: Record<string, unknown> = {
               plan_name: config.planName,
               plan_id: priceId,
               credits: config.credits,
               max_businesses: config.maxBusinesses,
-              subscription_status: isTrial ? "trial" : "active",
-              trial_end: safeTimestampToISO(subscription.trial_end),
-              current_period_start: safeTimestampToISO(subscription.current_period_start),
-              current_period_end: safeTimestampToISO(subscription.current_period_end),
+              subscription_status: isTrial ? "trialing" : "active",
+              trial_end: isTrial ? safeTimestampToISO(subscription.trial_end) : null,
+              current_period_start: safeTimestampToISO(period.start),
+              current_period_end: safeTimestampToISO(period.end),
               billing_cycle: subscription.items.data[0]?.price.recurring?.interval || "month",
             };
 
@@ -306,13 +303,16 @@ serve(async (req) => {
 
             console.log("[checkout.session.completed] Updating profile with:", updateData);
 
-            const { error } = await supabaseAdmin.from("profiles").update(updateData).eq("id", userId);
+            const { data: granted, error } = await supabaseAdmin.rpc("grant_stripe_subscription_credits", {
+              p_grant_key: `checkout:${subscription.id}`, p_subscription_id: subscription.id, p_user_id: userId, p_profile: updateData,
+            });
 
             if (error) {
               console.error("[checkout.session.completed] Database error:", error);
               throw error;
             }
 
+            if (!granted) break; // Duplicate Stripe event: do not refill credits or resend email.
             console.log(`[checkout.session.completed] ✅ Updated profile for user ${userId} with plan ${config.planName}${isTrial ? " (trial)" : ""}`);
 
             // Send subscription confirmation email with plan details
@@ -368,49 +368,33 @@ serve(async (req) => {
         break;
       }
 
-      case "customer.subscription.updated": {
-        const subscription = event.data.object as Stripe.Subscription;
-        const customerId = subscription.customer as string;
-        if (subscription.status === "trialing") {
-          // No trial subscription should remain entitled after the paid-only change.
-          await stripe.subscriptions.cancel(subscription.id);
-          break;
-        }
-
-        console.log("[customer.subscription.updated] Processing", { customerId });
-
-        // Get customer to find user
+      case "customer.subscription.created":
+      case "customer.subscription.updated":
+      case "customer.subscription.paused":
+      case "customer.subscription.resumed": {
+        // Retrieve the latest Stripe object so a delayed trial event cannot undo a paid renewal.
+        const subscription = await stripe.subscriptions.retrieve(event.data.object.id);
+        const customerId = stripeObjectId(subscription.customer);
+        if (!customerId) break;
         const customer = await stripe.customers.retrieve(customerId);
         if (customer.deleted) break;
-
-        const userId = customer.metadata?.supabase_user_id;
-        if (!userId) {
-          console.log("[customer.subscription.updated] No userId in customer metadata");
-          break;
-        }
-
+        const userId = customer.metadata?.supabase_user_id || subscription.metadata?.supabase_user_id;
         const best = pickBestItem(subscription);
-        const priceId = best?.priceId || subscription.items.data[0]?.price.id;
-        const config = best?.config;
-
-        if (config) {
-          const isTrial = subscription.status === "trialing";
-
-          const updateData = {
-            plan_name: config.planName,
-            plan_id: priceId,
-            subscription_status: isTrial ? "trial" : subscription.status,
-            trial_end: safeTimestampToISO(subscription.trial_end),
-            current_period_start: safeTimestampToISO(subscription.current_period_start),
-            current_period_end: safeTimestampToISO(subscription.current_period_end),
-          };
-
-          console.log("[customer.subscription.updated] Updating profile with:", updateData);
-
-          await supabaseAdmin.from("profiles").update(updateData).eq("id", userId);
-          
-          console.log(`[customer.subscription.updated] ✅ Updated for user ${userId}`);
-        }
+        if (!userId || !best) break;
+        const isTrial = isVerifiedTrial(subscription);
+        // Legacy unverified trials must never grant entitlement.
+        if (subscription.status === "trialing" && !isTrial) break;
+        const period = subscriptionPeriod(subscription);
+        const { error } = await supabaseAdmin.from("profiles").update({
+          plan_name: best.config.planName,
+          plan_id: best.priceId,
+          max_businesses: best.config.maxBusinesses,
+          subscription_status: isTrial ? "trialing" : subscription.status,
+          trial_end: isTrial ? safeTimestampToISO(subscription.trial_end) : null,
+          current_period_start: safeTimestampToISO(period.start),
+          current_period_end: safeTimestampToISO(period.end),
+        }).eq("id", userId);
+        if (error) throw error;
         break;
       }
 
@@ -421,8 +405,12 @@ serve(async (req) => {
         const customer = await stripe.customers.retrieve(customerId);
         if (customer.deleted) break;
 
-        const userId = customer.metadata?.supabase_user_id;
+        const userId = customer.metadata?.supabase_user_id || subscription.metadata?.supabase_user_id;
         if (!userId) break;
+        // A stale cancellation must not revoke a different valid subscription.
+        for await (const candidate of stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100 })) {
+          if (candidate.id !== subscription.id && hasSubscriptionAccess(candidate)) return new Response(JSON.stringify({ received: true }), { status: 200 });
+        }
 
         // Get user email for cancellation notification
         const { data: profile } = await supabaseAdmin
@@ -438,6 +426,9 @@ serve(async (req) => {
           plan_name: null,
           plan_id: null,
           subscription_status: "canceled",
+          trial_end: null,
+          current_period_start: null,
+          current_period_end: null,
           credits: 0,
           max_businesses: 1,
         }).eq("id", userId);
@@ -475,35 +466,66 @@ serve(async (req) => {
         break;
       }
 
+      case "invoice.payment_failed": {
+        const invoice = await stripe.invoices.retrieve(event.data.object.id);
+        const subscriptionId = invoiceSubscriptionId(invoice);
+        if (!subscriptionId || invoice.status !== "open") break;
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+        if (subscription.status === "trialing" && isVerifiedTrial(subscription)) break;
+        const customerId = stripeObjectId(subscription.customer);
+        if (!customerId) break;
+        const customer = await stripe.customers.retrieve(customerId);
+        const userId = !customer.deleted && (customer.metadata?.supabase_user_id || subscription.metadata?.supabase_user_id);
+        if (!userId || !pickBestItem(subscription)) break;
+        const { error } = await supabaseAdmin.from("profiles").update({
+          subscription_status: "past_due", trial_end: null,
+        }).eq("id", userId);
+        if (error) throw error;
+        break;
+      }
+
+      case "invoice.paid":
       case "invoice.payment_succeeded": {
         const invoice = event.data.object as Stripe.Invoice;
-        const subscriptionId = invoice.subscription as string;
+        const subscriptionId = invoiceSubscriptionId(invoice);
         
         console.log("[invoice.payment_succeeded] Processing", { 
           subscriptionId, 
           billing_reason: invoice.billing_reason 
         });
         
-        if (subscriptionId && invoice.billing_reason === "subscription_cycle") {
+        if (subscriptionId && invoice.billing_reason === "subscription_cycle" && invoice.status === "paid") {
           // Renew credits on successful payment
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-          const customerId = subscription.customer as string;
+          if (subscription.status !== "active") break;
+          const period = subscriptionPeriod(subscription);
+          const customerId = stripeObjectId(subscription.customer);
+          if (!customerId) break;
           const customer = await stripe.customers.retrieve(customerId);
           
           if (!customer.deleted) {
-            const userId = customer.metadata?.supabase_user_id;
-            const priceId = subscription.items.data[0]?.price.id;
-            const config = PLAN_CONFIG[priceId];
+            const userId = customer.metadata?.supabase_user_id || subscription.metadata?.supabase_user_id;
+            const best = pickBestItem(subscription);
+            const config = best?.config;
 
             if (userId && config) {
               const updateData = {
+                plan_name: config.planName,
+                plan_id: best.priceId,
+                subscription_status: "active",
+                trial_end: null,
+                max_businesses: config.maxBusinesses,
                 credits: config.credits,
-                current_period_start: safeTimestampToISO(subscription.current_period_start),
-                current_period_end: safeTimestampToISO(subscription.current_period_end),
+                current_period_start: safeTimestampToISO(period.start),
+                current_period_end: safeTimestampToISO(period.end),
               };
 
-              await supabaseAdmin.from("profiles").update(updateData).eq("id", userId);
-
+              const { data: granted, error } = await supabaseAdmin.rpc("grant_stripe_subscription_credits", {
+                p_grant_key: `invoice:${invoice.id}`, p_subscription_id: subscription.id, p_user_id: userId,
+                p_profile: { ...updateData, ...(config.agencyPoolCredits ? { agency_total_credits: config.agencyPoolCredits } : {}) },
+              });
+              if (error) throw error;
+              if (!granted) break;
               console.log(`[invoice.payment_succeeded] ✅ Renewed credits for user ${userId}`);
 
               // Send renewal confirmation email
