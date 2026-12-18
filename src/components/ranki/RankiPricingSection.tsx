@@ -160,7 +160,7 @@ export const RankiPricingSection = () => {
                 <ul className="mt-6 space-y-2.5">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-sky-300" />
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
                       <span className="text-foreground">{f}</span>
                     </li>
                   ))}

@@ -85,7 +85,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
   return (
     <div id="presignup-flow" role="dialog" aria-modal="true" aria-label={fr ? "Découverte de ReviewsAI" : "ReviewsAI preview"}
       className="reviewai-flow fixed inset-0 z-[70] overflow-y-auto"
-      style={{ background: "radial-gradient(90% 50% at 15% -5%, rgba(37,99,235,.34) 0%, transparent 60%), radial-gradient(70% 40% at 95% 0%, rgba(34,197,238,.16) 0%, transparent 60%), #060a16" }}>
+      style={{ background: "var(--cm-bg)" }}>
       <div className="mx-auto w-full max-w-[520px] px-4 pb-10">
         <header className="cm-header">
           <button type="button" onClick={reset} aria-label={fr ? "Retour à l'accueil" : "Back to home"} className="shrink-0">
@@ -104,7 +104,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
             <h2 className="text-xl font-bold">{fr ? "C'est bien votre établissement ?" : "Is this your business?"}</h2>
             {!place ? (
               <div className="cm-card mt-4 flex h-64 items-center justify-center">
-                {error ? <p role="alert" className="px-6 text-center text-sm font-semibold text-rose-400">{error}</p> : <Loader2 className="h-7 w-7 animate-spin text-sky-300" />}
+                {error ? <p role="alert" className="px-6 text-center text-sm font-semibold text-rose-700">{error}</p> : <Loader2 className="h-7 w-7 animate-spin text-primary" />}
               </div>
             ) : (
               <div className="cm-card mt-4 overflow-hidden">
@@ -118,7 +118,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
                       {typeof place.user_ratings_total === "number" && <span>({place.user_ratings_total.toLocaleString()} {fr ? "avis" : "reviews"})</span>}
                     </p>
                   )}
-                  {categoryOf(place.types) && <p className="mt-1 text-sm text-sky-300">{categoryOf(place.types)}</p>}
+                  {categoryOf(place.types) && <p className="mt-1 text-sm text-primary">{categoryOf(place.types)}</p>}
                   {place.formatted_address && (
                     <p className="mt-2 flex items-start gap-1.5 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />{place.formatted_address}</p>
                   )}
@@ -135,7 +135,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
         {/* 2 — the scan */}
         {step === "scan" && place && (
           <section className="reviewai-flow-step pt-6 text-center" aria-live="polite">
-            <div className="mx-auto h-[84px] w-[84px] animate-spin rounded-full border-4 border-[#1e2b47] border-t-sky-300" />
+            <div className="mx-auto h-[84px] w-[84px] animate-spin rounded-full border-4 border-border border-t-primary" />
             <h2 className="mt-6 text-xl font-bold">{fr ? "Analyse en cours…" : "Scanning…"}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{place.name}</p>
             <ul className="mx-auto mt-6 max-w-[320px] space-y-2 text-left">
@@ -145,7 +145,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
                 fr ? "Réponse IA rédigée avec votre nom" : "AI reply drafted with your name",
               ].map((label, index) => (
                 <li key={label} className={"cm-card flex items-center gap-3 px-4 py-3 text-sm font-semibold transition-opacity " + (scanTick > index ? "opacity-100" : "opacity-35")}>
-                  <span className={"flex h-6 w-6 shrink-0 items-center justify-center rounded-full " + (scanTick > index ? "cm-grad" : "border border-[#1e2b47]")}>
+                  <span className={"flex h-6 w-6 shrink-0 items-center justify-center rounded-full " + (scanTick > index ? "cm-grad" : "border border-border")}>
                     {scanTick > index && <Check className="h-3.5 w-3.5" />}
                   </span>
                   {label}
@@ -170,7 +170,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
                     {reviews.slice(0, 5).map((r, i) => (
                       <button key={i} type="button" aria-pressed={i === reviewIndex} disabled={drafting}
                         onClick={() => { setReviewIndex(i); void draftReply(place, i); }}
-                        className={"min-h-[40px] rounded-full border px-3.5 text-sm font-semibold " + (i === reviewIndex ? "cm-grad border-transparent" : "border-[#1e2b47] bg-[#0e1628] text-foreground")}>
+                        className={"min-h-[40px] rounded-full border px-3.5 text-sm font-semibold " + (i === reviewIndex ? "cm-grad border-transparent" : "border-border bg-card text-foreground")}>
                         {r.rating}★ {r.author_name.split(" ")[0]}
                       </button>
                     ))}
@@ -188,7 +188,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
                     <p className="mt-3 text-sm leading-relaxed">{review.text || (fr ? "(Note sans commentaire)" : "(Rating with no comment)")}</p>
                   </div>
                 )}
-                <div className="mt-3 rounded-[20px] border-2 border-sky-300/60 bg-[#12203f] p-4" aria-live="polite">
+                <div className="mt-3 rounded-[20px] border-2 border-sky-300/60 bg-blue-50 p-4" aria-live="polite">
                   <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                     <span className="cm-badge"><BrandSparkle className="h-3 w-3" /> ReviewsAI</span>
                     {fr ? "Réponse du propriétaire" : "Response from the owner"}
@@ -197,7 +197,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
                   {!drafting && reply && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed">{reply}</p>}
                   {!drafting && !reply && (
                     <div className="mt-3">
-                      <p role="alert" className="text-sm text-rose-400">{error || (fr ? "La réponse n'a pas pu être rédigée." : "The reply could not be drafted.")}</p>
+                      <p role="alert" className="text-sm text-rose-700">{error || (fr ? "La réponse n'a pas pu être rédigée." : "The reply could not be drafted.")}</p>
                       <button type="button" className="cm-link" style={{ margin: "4px 0 0", padding: "6px 0" }} onClick={() => void draftReply(place, reviewIndex)}>{fr ? "Réessayer" : "Try again"}</button>
                     </div>
                   )}

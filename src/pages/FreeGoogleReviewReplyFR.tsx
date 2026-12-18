@@ -79,9 +79,9 @@ export default function FreeGoogleReviewReplyFR() {
                 <a href="#exemples" className="inline-flex min-h-14 items-center rounded-2xl border border-border bg-card px-6 font-bold text-foreground hover:bg-primary/15">Voir des exemples</a>
               </div>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Paiement sécurisé Stripe</span>
-                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Signature de marque</span>
-                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Langue du client</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Paiement sécurisé Stripe</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Signature de marque</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Langue du client</span>
               </div>
             </div>
             <div className="rounded-[26px] border border-border bg-card p-6 shadow-[0_25px_80px_-35px_rgba(41,57,117,.32)] sm:p-8">
@@ -160,11 +160,11 @@ export default function FreeGoogleReviewReplyFR() {
             </p>
           </div>
         </section>
-        <section className="bg-card py-14 text-center text-white sm:py-20">
+        <section className="bg-blue-50 py-14 text-center text-foreground sm:py-20">
           <div className="mx-auto max-w-3xl px-5">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Des réponses IA professionnelles, avec un forfait adapté à votre activité</h2>
             <p className="mt-4 text-muted-foreground">Choisissez un abonnement ou un pack de crédits pour générer des réponses IA, suivre vos avis et gérer vos établissements.</p>
-            <Link to="/#pricing" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-card px-7 py-4 font-extrabold text-primary hover:bg-primary/15">Choisir mon forfait <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/#pricing" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 font-extrabold text-primary-foreground hover:bg-primary/90">Choisir mon forfait <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
         </section>
       </main>

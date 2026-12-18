@@ -130,7 +130,7 @@ const MobileAIDemoSection = () => {
                   {/* Benefit callout */}
                   {showAnswer && activeDemo === "chatgpt" && (
                     <div className="mt-6 p-3 bg-[#10a37f]/10 border border-[#10a37f]/30 rounded-xl animate-fade-in">
-                      <p className="text-xs text-center text-emerald-400 font-medium">
+                      <p className="text-xs text-center text-emerald-700 font-medium">
                         ✨ Reviews AI optimise votre présence pour les recommandations IA
                       </p>
                     </div>
@@ -151,11 +151,11 @@ const MobileAIDemoSection = () => {
                   <div className="flex items-center justify-center gap-3 mb-6">
                     <span className="text-xl font-medium">
                       <span className="text-primary">G</span>
-                      <span className="text-rose-400">o</span>
+                      <span className="text-rose-600">o</span>
                       <span className="text-amber-400">o</span>
                       <span className="text-primary">g</span>
-                      <span className="text-emerald-400">l</span>
-                      <span className="text-rose-400">e</span>
+                      <span className="text-emerald-700">l</span>
+                      <span className="text-rose-600">e</span>
                     </span>
                     <div className="flex-1 bg-muted rounded-full px-3 py-1.5">
                       <span className="text-xs text-muted-foreground">Restaurant Lyon</span>

@@ -39,7 +39,7 @@ export const DashboardHeader = ({ className }: { className?: string } = {}) => {
   }, [user?.id]);
 
   return (
-    <header className={`sticky top-0 z-50 border-b border-white/10 bg-[#060a16]/90 backdrop-blur-xl ${className || ""}`}>
+    <header className={`sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-xl ${className || ""}`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-4">
         <div className="flex h-[60px] sm:h-[68px] items-center gap-2 justify-between min-w-0">
           <Link to="/dashboard" className="flex items-center min-w-0 shrink-0 md:hidden" aria-label="ReviewAI home">

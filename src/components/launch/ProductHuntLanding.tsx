@@ -419,7 +419,7 @@ function ReviewWorkflowDemo({ fr }: { fr: boolean }) {
                   {fr ? "Vos avis, au même endroit." : "All your reviews. One place."}
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#36B972]" />
                 {fr ? "Connecté à Google" : "Google connected"}
               </span>
@@ -503,7 +503,7 @@ function ReviewWorkflowDemo({ fr }: { fr: boolean }) {
         </div>
       </div>
       <div data-demo-part="badge" className="pointer-events-none absolute -bottom-6 -left-4 hidden items-center gap-2.5 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl sm:flex">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400"><CircleCheck className="h-5 w-5" /></span>
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700"><CircleCheck className="h-5 w-5" /></span>
         <span>
           <span className="block text-[10px] text-muted-foreground">{fr ? "Une voix fidèle à votre marque" : "Your brand, your voice"}</span>
           <span className="block text-xs font-bold text-foreground">{fr ? "Des réponses naturelles" : "Replies that sound human"}</span>
@@ -558,13 +558,13 @@ export default function ProductHuntLanding() {
       icon: History,
       title: fr ? "Vos anciens avis aussi" : "Your backlog, cleared",
       desc: fr ? "Les avis restés sans réponse sont traités dès la connexion. Votre fiche paraît suivie dès le premier jour." : "Reviews you never got to are answered as soon as you connect, so your profile looks cared-for from day one.",
-      bg: "bg-emerald-500/15", color: "text-emerald-400",
+      bg: "bg-emerald-500/15", color: "text-emerald-700",
     },
     {
       icon: ShieldCheck,
       title: fr ? "Vous gardez la main" : "You stay in control",
       desc: fr ? "Publiez automatiquement les avis positifs et recevez une alerte pour valider les avis critiques avant publication." : "Auto-publish the happy reviews and get an alert to approve critical ones before anything goes live.",
-      bg: "bg-amber-500/15", color: "text-amber-400",
+      bg: "bg-amber-500/15", color: "text-amber-700",
     },
   ];
 
@@ -581,7 +581,7 @@ export default function ProductHuntLanding() {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-card focus:p-3">
         {fr ? "Aller au contenu" : "Skip to content"}
       </a>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#060a16]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[60px] max-w-[1220px] items-center justify-between gap-2 px-4 sm:h-16 sm:gap-3 sm:px-8">
           <Link to="/" aria-label="ReviewsAI homepage" className="shrink-0 text-foreground"><RankiLogo compactOnMobile /></Link>
           <nav className="hidden items-center gap-7 lg:flex" aria-label={fr ? "Navigation principale" : "Main navigation"}>
@@ -599,7 +599,7 @@ export default function ProductHuntLanding() {
           </div>
         </div>
         {mobileOpen && (
-          <nav className="reviewsai-menu-enter border-t border-white/10 bg-[#060a16] px-4 pb-5 pt-2 lg:hidden" aria-label="Mobile navigation">
+          <nav className="reviewsai-menu-enter border-t border-border bg-card px-4 pb-5 pt-2 lg:hidden" aria-label="Mobile navigation">
             {nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-xl px-2 py-3 text-base font-semibold text-foreground">{item.label}</a>)}
             <div className="mt-2 px-2 sm:hidden"><LanguageSwitcher /></div>
             <Link to="/auth" className="cm-btn mt-3">{fr ? "Commencer" : "Get started"}</Link>
@@ -633,7 +633,7 @@ export default function ProductHuntLanding() {
                   <li key={item} data-hero-item>{item}</li>
                 ))}
               </ul>
-              <a href="#demo" data-hero-item className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-white lg:hidden">
+              <a href="#demo" data-hero-item className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground lg:hidden">
                 <span className="cm-grad flex h-8 w-8 items-center justify-center rounded-full"><Play className="h-3.5 w-3.5 fill-white" /></span>
                 {fr ? "Voir un exemple de réponse" : "See a sample reply"}
               </a>
@@ -646,7 +646,7 @@ export default function ProductHuntLanding() {
                     { icon: Wand2, label: fr ? "Avec votre ton" : "In your voice" },
                     { icon: CheckCheck, label: fr ? "Publié sur Google" : "Posted to Google" },
                   ].map((chip) => (
-                    <li key={chip.label} className="inline-flex items-center gap-2 rounded-2xl border border-sky-300/25 bg-[#0e1628]/90 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-white">
+                    <li key={chip.label} className="inline-flex items-center gap-2 rounded-2xl border border-sky-300/25 bg-card py-1.5 pl-1.5 pr-3 text-xs font-semibold text-foreground">
                       <span className="cm-grad flex h-7 w-7 items-center justify-center rounded-lg"><chip.icon className="h-3.5 w-3.5" /></span>
                       {chip.label}
                     </li>
@@ -658,7 +658,7 @@ export default function ProductHuntLanding() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 py-6">
+        <section className="border-y border-border py-6">
           <div data-motion="section" className="mx-auto flex max-w-[1200px] flex-col items-center justify-center gap-4 px-5 text-center sm:flex-row sm:gap-8 sm:text-left">
             <p className="text-xs font-bold uppercase tracking-[.1em] text-muted-foreground">{fr ? "Pensé pour celles et ceux qui accueillent des clients" : "Built for teams that serve real customers"}</p>
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-muted-foreground sm:gap-5">
@@ -678,7 +678,7 @@ export default function ProductHuntLanding() {
               { icon: TrendingUp, title: fr ? "Google et l'IA aussi" : "So do Google and AI", desc: fr ? "Google Maps et les assistants comme ChatGPT recommandent les établissements dont l'image en ligne est active et rassurante." : "Google Maps and assistants like ChatGPT lean toward businesses whose online presence looks active and trustworthy." },
             ].map((item, index) => (
               <article key={item.title} data-motion="card" data-motion-delay={index * 65} className="cm-card flex gap-4 p-5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400"><item.icon className="h-5 w-5" /></span>
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-700"><item.icon className="h-5 w-5" /></span>
                 <div>
                   <h3 className="text-[17px] font-bold text-foreground">{item.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
@@ -715,9 +715,9 @@ export default function ProductHuntLanding() {
             </div>
 
             <div className="mt-3 grid gap-3 md:mt-5 md:gap-5 lg:grid-cols-[1.15fr_.85fr]">
-              <article data-motion="card" className="relative overflow-hidden rounded-[28px] border border-sky-300/25 bg-[#12203f] p-7 text-white sm:p-10">
-                <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-primary/30 blur-[65px]" />
-                <span className="relative z-10 text-xs font-bold uppercase tracking-[.14em] text-sky-200">GOOGLE + CHATGPT</span>
+              <article data-motion="card" className="relative overflow-hidden rounded-[28px] border border-sky-300/25 bg-blue-50 p-7 text-foreground sm:p-10">
+                <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-primary/10 blur-[65px]" />
+                <span className="relative z-10 text-xs font-bold uppercase tracking-[.14em] text-sky-700">GOOGLE + CHATGPT</span>
                 <h3 className="relative z-10 mt-5 max-w-lg text-[clamp(1.5rem,3vw,2.2rem)] font-bold leading-[1.15]">
                   {fr ? "Soyez celui qu'on recommande." : "Be the one that gets recommended."}
                 </h3>
@@ -725,13 +725,13 @@ export default function ProductHuntLanding() {
                   {fr ? "Quand on demande à Google Maps ou à ChatGPT « le meilleur restaurant près d'ici », ils s'appuient sur ce qu'ils trouvent sur vous : vos avis, vos réponses, votre fiche. ReviewsAI garde tout cela actif et, selon votre forfait, vérifie chaque semaine si l'IA vous cite." : "When someone asks Google Maps or ChatGPT for \"the best restaurant near me\", they lean on what they can find about you: your reviews, your replies, your profile. ReviewsAI keeps that fresh and, on eligible plans, checks every week whether AI answers mention you."}
                 </p>
                 <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 sm:max-w-[500px]">
-                  <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                    <MapPin className="h-5 w-5 text-sky-200" />
+                  <div className="rounded-2xl border border-border bg-card p-4">
+                    <MapPin className="h-5 w-5 text-sky-700" />
                     <p className="mt-3 text-sm font-bold">{fr ? "Fiche Google active" : "An active Google profile"}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{fr ? "Avis, posts, FAQ" : "Reviews, posts, FAQs"}</p>
                   </div>
-                  <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                    <TrendingUp className="h-5 w-5 text-emerald-400" />
+                  <div className="rounded-2xl border border-border bg-card p-4">
+                    <TrendingUp className="h-5 w-5 text-emerald-700" />
                     <p className="mt-3 text-sm font-bold">{fr ? "Visibilité dans l'IA" : "Visibility in AI answers"}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{fr ? "Suivi hebdomadaire" : "Weekly check"}</p>
                   </div>
@@ -775,7 +775,7 @@ export default function ProductHuntLanding() {
               ))}
             </div>
             <div data-scroll-extra className="mt-6 flex items-start justify-center gap-2 text-center text-xs font-semibold text-muted-foreground">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
               {fr ? "Vous pouvez mettre en pause, modifier une réponse ou valider les avis critiques à tout moment." : "Pause anytime, edit any reply, or approve critical reviews yourself."}
             </div>
           </div>
@@ -865,7 +865,7 @@ export default function ProductHuntLanding() {
               <h2 className="cm-h2 mx-auto max-w-3xl">
                 {fr ? "Le prochain avis ? Il aura déjà sa réponse." : "Your next review? Already answered."}
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-white/85">
+              <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-muted-foreground">
                 {fr ? "Connectez votre fiche Google en 2 minutes. Sans engagement, résiliable à tout moment." : "Connect your Google profile in 2 minutes. No commitment, cancel anytime."}
               </p>
               <Link to="/auth" className="cm-btn cm-light cm-auto mt-7">
@@ -876,7 +876,7 @@ export default function ProductHuntLanding() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10">
+      <footer className="border-t border-border">
         <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-8">
           <div>
             <RankiLogo className="text-foreground" />

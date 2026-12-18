@@ -153,9 +153,9 @@ export const KeywordChips = ({
                   <span className="truncate max-w-[100px]">{kw.keyword}</span>
                   {kw.last_avg_rank && (
                     <span className={`text-[10px] ml-1 ${
-                      kw.last_avg_rank <= 3 ? "text-green-400" :
-                      kw.last_avg_rank <= 7 ? "text-yellow-400" :
-                      "text-red-400"
+                      kw.last_avg_rank <= 3 ? "text-green-700" :
+                      kw.last_avg_rank <= 7 ? "text-yellow-700" :
+                      "text-red-700"
                     }`}>
                       #{kw.last_avg_rank.toFixed(0)}
                     </span>

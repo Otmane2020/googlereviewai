@@ -161,7 +161,7 @@ export function ScannerSearch({ scan }: { scan: ReviewScan }) {
       {/* Same form as the ClipMotion hero: pill field, then one big gradient button. */}
       <div className="cm-field grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-sky-300/30 sm:bg-card sm:p-1.5">
         <div className="relative">
-          <Search aria-hidden="true" className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-sky-300" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
           <input
             id="scanner-search"
             value={query}
@@ -195,7 +195,7 @@ export function ScannerSearch({ scan }: { scan: ReviewScan }) {
       <p className="mt-3 text-center text-xs text-muted-foreground lg:text-left">
         {fr ? "Gratuit · sans compte · avis Google publics uniquement" : "Free · no account · public Google reviews only"}
       </p>
-      {error && !place && <p role="alert" className="mt-2 text-center text-sm font-semibold text-rose-400 lg:text-left">{error}</p>}
+      {error && !place && <p role="alert" className="mt-2 text-center text-sm font-semibold text-rose-700 lg:text-left">{error}</p>}
     </form>
   );
 }
@@ -304,7 +304,7 @@ export function ScannerResult({ scan }: { scan: ReviewScan }) {
         </div>
       )}
 
-      {error && <p role="alert" className="mt-4 text-sm font-semibold text-rose-400">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-sm font-semibold text-rose-700">{error}</p>}
     </div>
   );
 }
@@ -324,7 +324,7 @@ export function PhotoStrip({ refs, name }: { refs: string[]; name: string }) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const usable = refs.filter((ref) => !failed[ref]).slice(0, 3);
   if (usable.length === 0) {
-    return <div className="h-40 bg-[linear-gradient(135deg,#12203f,#0e1628_55%,#123047)] sm:h-52" aria-hidden="true" />;
+    return <div className="h-40 bg-gradient-to-br from-blue-50 via-card to-sky-100 sm:h-52" aria-hidden="true" />;
   }
   const img = (ref: string, className: string, index: number) => (
     <img key={ref} src={photoSrc(ref)} alt={index === 0 ? name : ""} loading="lazy" decoding="async"

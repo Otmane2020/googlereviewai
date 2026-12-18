@@ -94,7 +94,7 @@ const RankiSidebar = () => {
             `flex items-center gap-3 ${
               isActive
                 ? "cm-grad font-bold rounded-xl shadow-[0_8px_22px_rgba(37,99,235,0.28)]"
-                : "text-[#a9b8d6] hover:bg-primary/10 hover:text-foreground"
+                : "text-muted-foreground hover:bg-primary/10 hover:text-foreground"
             }`
           }
         >

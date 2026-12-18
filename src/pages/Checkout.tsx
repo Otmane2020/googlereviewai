@@ -408,7 +408,7 @@ const Checkout = () => {
                       <span className="cm-badge">{pack.badge}</span>
                     )}
                   </div>
-                  <span className="font-bold text-sky-300">${pack.price}</span>
+                  <span className="font-bold text-primary">${pack.price}</span>
                 </button>
               );
             })}
@@ -445,7 +445,7 @@ const Checkout = () => {
       </main>
 
       {/* Fixed Bottom CTA - iOS Style */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#060a16]/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-card/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
         <div className="max-w-lg mx-auto">
           {/* Pricing Summary */}
           <div className="flex items-end justify-between mb-3">

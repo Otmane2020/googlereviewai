@@ -38,19 +38,19 @@ export const DashboardMockup = () => {
   ];
 
   return (
-    <div className="h-full w-full bg-[#0b0d12] text-white flex flex-col text-left overflow-hidden">
+    <div className="h-full w-full bg-background text-foreground flex flex-col text-left overflow-hidden">
       {/* Top bar */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
             <BrandSparkle className="w-4 h-4 text-primary" />
           </div>
           <div>
             <div className="text-sm font-bold leading-none">Le Petit Bistrot</div>
-            <div className="text-[10px] text-white/50 mt-0.5">Google Business Profile</div>
+            <div className="text-[10px] text-muted-foreground mt-0.5">Google Business Profile</div>
           </div>
         </div>
-        <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-semibold">
+        <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-semibold">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> {isFrench ? "Connecté" : "Connected"}
         </div>
       </div>
@@ -58,42 +58,42 @@ export const DashboardMockup = () => {
       {/* Stats grid */}
       <div className="grid grid-cols-4 gap-2 px-5 py-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-lg bg-white/5 border border-white/10 p-2.5">
+          <div key={s.label} className="rounded-lg bg-card border border-border p-2.5">
             <s.icon className="w-3.5 h-3.5 text-primary mb-1.5" />
             <div className="text-base font-extrabold leading-none">{s.value}</div>
-            <div className="text-[9px] text-white/50 mt-1 leading-tight">{s.label}</div>
+            <div className="text-[9px] text-muted-foreground mt-1 leading-tight">{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* Reviews list */}
       <div className="relative flex-1 px-5 pb-5 space-y-2.5 overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0b0d12] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent" />
         <div className="flex items-center justify-between">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-white/60">{isFrench ? "Avis récents" : "Recent reviews"}</div>
+          <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{isFrench ? "Avis récents" : "Recent reviews"}</div>
           <div className="flex items-center gap-1 text-[10px] font-semibold text-primary">
             <Sparkles className="w-3 h-3" /> {isFrench ? "Réponses IA" : "AI replies"}
           </div>
         </div>
 
         {reviews.map((r) => (
-          <div key={r.author} className="rounded-lg bg-white/5 border border-white/10 p-3">
+          <div key={r.author} className="rounded-lg bg-card border border-border p-3">
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center text-[10px] font-bold">
+                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-600 text-white flex items-center justify-center text-[10px] font-bold">
                   {r.author[0]}
                 </div>
                 <div className="text-xs font-semibold">{r.author}</div>
                 <Stars count={r.rating} />
               </div>
-              <div className="text-[9px] text-white/40">{r.date}</div>
+              <div className="text-[9px] text-muted-foreground">{r.date}</div>
             </div>
-            <p className="text-[11px] text-white/70 leading-snug mb-2">{r.comment}</p>
+            <p className="text-[11px] text-muted-foreground leading-snug mb-2">{r.comment}</p>
             <div className="rounded-md bg-primary/10 border border-primary/20 px-2.5 py-1.5">
               <div className="flex items-center gap-1 text-[9px] font-semibold text-primary mb-0.5">
                 <BrandSparkle className="w-2.5 h-2.5" /> {isFrench ? "Répondu automatiquement" : "Replied automatically"}
               </div>
-              <p className="text-[10px] text-white/60 leading-snug line-clamp-2">{r.reply}</p>
+              <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{r.reply}</p>
             </div>
           </div>
         ))}

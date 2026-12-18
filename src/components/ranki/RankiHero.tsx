@@ -41,9 +41,9 @@ export const RankiHero = () => {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-muted-foreground">
-              <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t("landingUI.hero.noCard")}</div>
-              <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t("landingUI.hero.freeCredits")}</div>
-              <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t("landingUI.hero.setup")}</div>
+              <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-700" /> {t("landingUI.hero.noCard")}</div>
+              <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-700" /> {t("landingUI.hero.freeCredits")}</div>
+              <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-700" /> {t("landingUI.hero.setup")}</div>
             </div>
 
             <div className="mt-10">
@@ -60,8 +60,8 @@ export const RankiHero = () => {
               <div className="text-left"><div className="text-[10px] uppercase font-semibold text-muted-foreground">{t("landingUI.hero.rank")}</div><div className="text-xs font-bold text-foreground">{t("landingUI.hero.inChatGPT")}</div></div>
             </div>
             <div className="hidden sm:flex absolute -right-6 -bottom-6 bg-card border border-[#34A853]/20 rounded-xl shadow-xl px-3 py-2 items-center gap-2 animate-float" style={{ animationDelay: "1s" }}>
-              <div className="w-8 h-8 rounded-lg bg-[#34A853]/10 flex items-center justify-center"><BrandSparkle className="w-4 h-4 text-emerald-400" /></div>
-              <div className="text-left"><div className="text-[10px] uppercase font-semibold text-emerald-400">+247%</div><div className="text-xs font-bold text-foreground">{t("landingUI.hero.aiMentions")}</div></div>
+              <div className="w-8 h-8 rounded-lg bg-[#34A853]/10 flex items-center justify-center"><BrandSparkle className="w-4 h-4 text-emerald-700" /></div>
+              <div className="text-left"><div className="text-[10px] uppercase font-semibold text-emerald-700">+247%</div><div className="text-xs font-bold text-foreground">{t("landingUI.hero.aiMentions")}</div></div>
             </div>
           </div>
         </div>

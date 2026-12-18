@@ -510,30 +510,30 @@ export default function ShopProduct() {
             </div>
           </div>
 
-          {/* Dark showcase with gold accents */}
-          <section className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-6 md:p-12">
+          {/* Light showcase with gold accents */}
+          <section className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-white to-amber-50 border border-amber-200 text-foreground p-6 md:p-12">
             <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl" />
             <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
             <div className="relative grid md:grid-cols-2 gap-8 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-800 text-xs font-semibold mb-4">
                   <Sparkles className="w-3.5 h-3.5" />
                   {en ? "Premium NFC" : "NFC Premium"}
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
-                  {en ? (<>One tap. <span className="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">Infinite results.</span></>) :
-                       (<>Un seul scan. <span className="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">Des résultats infinis.</span></>)}
+                  {en ? (<>One tap. <span className="bg-gradient-to-r from-amber-800 to-amber-700 bg-clip-text text-transparent">Infinite results.</span></>) :
+                       (<>Un seul scan. <span className="bg-gradient-to-r from-amber-800 to-amber-700 bg-clip-text text-transparent">Des résultats infinis.</span></>)}
                 </h2>
-                <p className="text-slate-300 mb-6 leading-relaxed">
+                <p className="text-muted-foreground mb-6 leading-relaxed">
                   {en
                     ? "Crafted in premium materials with a hand-finished gold accent. Built to last a lifetime — and to convert every visitor into a fan."
                     : "Conçue en matériaux premium avec finition dorée à la main. Faite pour durer une vie — et transformer chaque visiteur en ambassadeur."}
                 </p>
                 <ul className="space-y-3">
                   {features.slice(0, 4).map((f, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm text-slate-200">
+                    <li key={i} className="flex items-start gap-3 text-sm text-foreground">
                       <span className="mt-0.5 w-5 h-5 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3 text-amber-300" />
+                        <Check className="w-3 h-3 text-amber-800" />
                       </span>
                       {f}
                     </li>
@@ -691,8 +691,8 @@ export default function ShopProduct() {
             </div>
           </section>
 
-          {/* Final CTA — dark + gold */}
-          <section className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white p-8 md:p-12 text-center">
+          {/* Final CTA — light + gold */}
+          <section className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-white to-amber-50 border border-amber-200 text-foreground p-8 md:p-12 text-center">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.15),transparent_60%)]" />
             <div className="relative">
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-600 mb-4 shadow-lg shadow-amber-500/30">
@@ -701,7 +701,7 @@ export default function ShopProduct() {
               <h2 className="text-3xl md:text-4xl font-bold mb-3">
                 {en ? "Ready to multiply your reviews?" : "Prêt à multiplier vos avis ?"}
               </h2>
-              <p className="text-slate-300 mb-6 max-w-xl mx-auto">
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
                 {en ? "Join 1,200+ businesses turning every visit into a 5-star review."
                     : "Rejoignez 1 200+ établissements qui transforment chaque visite en avis 5★."}
               </p>
