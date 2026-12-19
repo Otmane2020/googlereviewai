@@ -47,7 +47,8 @@ export const Header = () => {
             </Link>
           </div>
 
-          <div className="flex md:hidden items-center">
+          <div className="flex md:hidden items-center gap-2">
+            <LanguageSwitcher compact />
             <button
               type="button"
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

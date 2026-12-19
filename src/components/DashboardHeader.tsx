@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "@/lib/router-compat";
 import { Bell, Plus } from "lucide-react";
 import { RankiLogo } from "./StarlinkoLogo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { Button } from "./ui/button";
 import { UpgradeDialog } from "./UpgradeDialog";
@@ -43,15 +44,17 @@ export const DashboardHeader = ({ className }: { className?: string } = {}) => {
       <div className="max-w-7xl mx-auto px-3 sm:px-4">
         <div className="flex h-[60px] sm:h-[68px] items-center gap-2 justify-between min-w-0">
           <Link to="/dashboard" className="flex items-center min-w-0 shrink-0 md:hidden" aria-label="ReviewAI home">
-            <RankiLogo compactOnMobile className="gap-1.5 text-foreground" />
+            <RankiLogo markOnly className="text-foreground min-[375px]:hidden" />
+            <RankiLogo compactOnMobile className="hidden gap-1.5 text-foreground min-[375px]:inline-flex" />
           </Link>
           <div className="flex-1 min-w-0" />
+          <LanguageSwitcher compact />
           <button type="button" onClick={() => setUpgradeDialogOpen(true)}
             className="cm-navbtn gap-1.5 font-semibold shrink-0"
             aria-label={isFr ? `${profile?.credits ?? 0} crédits, gérer le solde` : `${profile?.credits ?? 0} credits, manage balance`}>
             <BrandSparkle className="h-4 w-4 shrink-0" />
             <span className="text-sm tabular-nums">{profile?.credits ?? 0}</span>
-            <span className="hidden min-[375px]:inline text-[11px] font-normal">{isFr ? "crédits" : "credits"}</span>
+            <span className="hidden sm:inline text-[11px] font-normal">{isFr ? "crédits" : "credits"}</span>
             <Plus className="h-3 w-3 opacity-70 hidden sm:block" />
           </button>
 

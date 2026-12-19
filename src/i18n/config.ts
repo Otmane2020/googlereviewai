@@ -5,7 +5,8 @@ import en from "./locales/en.json";
 import fr from "./locales/fr.json";
 import { getVisitorCountry } from "./visitor-country";
 
-export type AppLanguage = "fr" | "en";
+import { normalizeLanguage, resolveAutomaticLanguage, type AppLanguage } from "./language-preference";
+export { normalizeLanguage, type AppLanguage } from "./language-preference";
 
 const LANGUAGE_KEY = "app_language";
 const EXPLICIT_LANGUAGE_KEY = "app_language_explicit";
@@ -13,13 +14,26 @@ const LEGACY_LANGUAGE_KEY = "i18nextLng";
 const GEO_LANGUAGE_KEY = "app_language_geo";
 const OAUTH_LANGUAGE_KEY = "oauth_language";
 
-export const normalizeLanguage = (value: string | null | undefined): AppLanguage | null => {
-  if (!value) return null;
-  const normalized = value.toLowerCase().split("-")[0];
-  return normalized === "fr" || normalized === "en" ? normalized : null;
+const PREFERENCE_EVENT = "reviewsai-language-preference";
+let sessionExplicitLanguage: AppLanguage | null | undefined;
+
+const browserLanguages = (): readonly string[] => {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return [];
+  return navigator.languages?.length ? navigator.languages : [navigator.language];
+};
+
+const notifyLanguagePreference = () => {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(PREFERENCE_EVENT));
+};
+
+export const subscribeLanguagePreference = (callback: () => void) => {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener(PREFERENCE_EVENT, callback);
+  return () => window.removeEventListener(PREFERENCE_EVENT, callback);
 };
 
 export const getExplicitLanguage = (): AppLanguage | null => {
+  if (sessionExplicitLanguage !== undefined) return sessionExplicitLanguage;
   try {
     const explicit = normalizeLanguage(localStorage.getItem(EXPLICIT_LANGUAGE_KEY));
     if (explicit) return explicit;
@@ -37,47 +51,51 @@ export const getExplicitLanguage = (): AppLanguage | null => {
 };
 
 export const getPreferredLocalLanguage = (): AppLanguage => {
+  const explicit = getExplicitLanguage();
+  if (explicit) return explicit;
   try {
-    // A deliberate user choice always overrides visitor geography.
-    // Without an edge country header, English is the safe default.
-    return getExplicitLanguage() ||
-      normalizeLanguage(localStorage.getItem(GEO_LANGUAGE_KEY)) || "en";
-  } catch {
-    return "en";
-  }
+    const cached = normalizeLanguage(localStorage.getItem(GEO_LANGUAGE_KEY));
+    if (cached) return cached;
+  } catch {}
+  return resolveAutomaticLanguage(null, browserLanguages());
 };
 
 let countryCheckInFlight: Promise<AppLanguage> | null = null;
 
-/**
- * Detect the visitor's country from server-side hosting headers once per app
- * startup, without forwarding IP addresses to any third-party API.
- * Apply French only for FR; everywhere else remains English.
- */
+/** Resolve the automatic interface language from trusted country headers,
+ * using the browser language when geolocation is unavailable. */
 export const detectVisitorDefaultLanguage = (): Promise<AppLanguage> => {
+  const explicit = getExplicitLanguage();
+  if (explicit) return Promise.resolve(explicit);
   if (countryCheckInFlight) return countryCheckInFlight;
   countryCheckInFlight = (async () => {
-    if (getExplicitLanguage()) return getPreferredLocalLanguage();
-    try {
-      const country = await getVisitorCountry();
-      // A user may have chosen the language while this request was pending.
-      if (getExplicitLanguage()) return getPreferredLocalLanguage();
-      if (!country) return getPreferredLocalLanguage();
-
-      const detected: AppLanguage = country === "FR" ? "fr" : "en";
-      try { localStorage.setItem(GEO_LANGUAGE_KEY, detected); } catch {}
-      persistLanguage(detected);
-      if (normalizeLanguage(i18n.resolvedLanguage || i18n.language) !== detected) {
-        await i18n.changeLanguage(detected);
-      }
-      return detected;
-    } catch {
-      // If edge geo is not configured, keep English and never guess from
-      // browser timezone/locale (which is different from IP location).
-      return getPreferredLocalLanguage();
+    let country: string | null = null;
+    try { country = await getVisitorCountry(); } catch {}
+    // A deliberate selection made while geolocation is pending always wins.
+    const latestExplicit = getExplicitLanguage();
+    if (latestExplicit) return latestExplicit;
+    const detected = resolveAutomaticLanguage(country, browserLanguages());
+    try { localStorage.setItem(GEO_LANGUAGE_KEY, detected); } catch {}
+    persistLanguage(detected);
+    if (normalizeLanguage(i18n.resolvedLanguage || i18n.language) !== detected) {
+      await i18n.changeLanguage(detected);
     }
+    return detected;
   })();
   return countryCheckInFlight;
+};
+
+export const setAutomaticLanguage = async (): Promise<AppLanguage> => {
+  sessionExplicitLanguage = null;
+  try {
+    localStorage.removeItem(EXPLICIT_LANGUAGE_KEY);
+    // Keep a current key so an old i18next value cannot become explicit again.
+    localStorage.setItem(LANGUAGE_KEY, getPreferredLocalLanguage());
+    localStorage.removeItem(LEGACY_LANGUAGE_KEY);
+  } catch {}
+  countryCheckInFlight = null;
+  notifyLanguagePreference();
+  return detectVisitorDefaultLanguage();
 };
 
 export const persistLanguage = (language: AppLanguage, explicit = false) => {
@@ -86,6 +104,10 @@ export const persistLanguage = (language: AppLanguage, explicit = false) => {
     localStorage.setItem(LEGACY_LANGUAGE_KEY, language);
     if (explicit) localStorage.setItem(EXPLICIT_LANGUAGE_KEY, language);
   } catch {}
+  if (explicit && typeof window !== "undefined") {
+    sessionExplicitLanguage = language;
+    notifyLanguagePreference();
+  }
   if (typeof document !== "undefined") document.documentElement.lang = language;
 };
 
@@ -97,9 +119,9 @@ export const preserveLanguageForOAuth = () => {
 };
 
 export const restoreLanguageAfterOAuth = async (): Promise<AppLanguage> => {
-  let language: AppLanguage | null = null;
-  try { language = normalizeLanguage(sessionStorage.getItem(OAUTH_LANGUAGE_KEY)); } catch {}
-  language = language || getPreferredLocalLanguage();
+  // An automatic choice must still be resolved after returning from OAuth;
+  // the previous page's temporary language must not overwrite it.
+  const language = getExplicitLanguage() || await detectVisitorDefaultLanguage();
   persistLanguage(language);
   if (normalizeLanguage(i18n.resolvedLanguage || i18n.language) !== language) {
     await i18n.changeLanguage(language);

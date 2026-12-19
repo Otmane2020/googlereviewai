@@ -575,7 +575,7 @@ export default function ProductHuntLanding() {
   ];
 
   return (
-    <div ref={landingRef} className="reviewsai-launch min-h-screen overflow-x-hidden font-sans text-foreground">
+    <div ref={landingRef} className="reviewsai-launch min-h-screen overflow-x-clip font-sans text-foreground">
       <style>{landingMotionStyles}</style>
       {showScanResult && <PreSignupFlow scan={scan} fr={fr} />}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-card focus:p-3">
@@ -588,21 +588,22 @@ export default function ProductHuntLanding() {
             {nav.map((item) => <a key={item.href} href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{item.label}</a>)}
           </nav>
           <div className="flex items-center gap-2">
-            <span className="hidden sm:block"><LanguageSwitcher /></span>
-            <Link to="/auth" className="cm-navbtn">{fr ? "Connexion" : "Sign in"}</Link>
-            <a href="#scan" className="cm-navbtn cm-on">{fr ? "Commencer" : "Get started"}</a>
+            <LanguageSwitcher compact />
+            <span className="hidden sm:inline-flex"><Link to="/auth" className="cm-navbtn">{fr ? "Connexion" : "Sign in"}</Link></span>
+            <span className="hidden min-[430px]:inline-flex"><a href="#scan" className="cm-navbtn cm-on">{fr ? "Commencer" : "Get started"}</a></span>
             <button type="button" onClick={() => setMobileOpen((x) => !x)}
-              aria-label={fr ? "Ouvrir le menu" : "Open menu"} aria-expanded={mobileOpen}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-border text-foreground sm:flex lg:hidden">
+              aria-label={fr ? (mobileOpen ? "Fermer le menu" : "Ouvrir le menu") : (mobileOpen ? "Close menu" : "Open menu")}
+              aria-expanded={mobileOpen} aria-controls="launch-mobile-navigation"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground lg:hidden">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
         {mobileOpen && (
-          <nav className="reviewsai-menu-enter border-t border-border bg-card px-4 pb-5 pt-2 lg:hidden" aria-label="Mobile navigation">
+          <nav id="launch-mobile-navigation" className="reviewsai-menu-enter max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-border bg-card px-4 pb-5 pt-2 lg:hidden" aria-label={fr ? "Navigation mobile" : "Mobile navigation"}>
             {nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-xl px-2 py-3 text-base font-semibold text-foreground">{item.label}</a>)}
-            <div className="mt-2 px-2 sm:hidden"><LanguageSwitcher /></div>
-            <Link to="/auth" className="cm-btn mt-3">{fr ? "Commencer" : "Get started"}</Link>
+            <Link to="/auth" onClick={() => setMobileOpen(false)} className="mt-2 block rounded-xl px-2 py-3 text-base font-semibold text-foreground sm:hidden">{fr ? "Connexion" : "Sign in"}</Link>
+            <a href="#scan" onClick={() => setMobileOpen(false)} className="cm-btn mt-3">{fr ? "Commencer" : "Get started"}</a>
           </nav>
         )}
         <div aria-hidden="true" className="reviewsai-scroll-progress cm-grad pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left scale-x-0" />

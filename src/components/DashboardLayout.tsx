@@ -24,7 +24,6 @@ import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { DashboardHeader } from "@/components/DashboardHeader";
 import { SupportDialog } from "@/components/SupportDialog";
 import { UpgradeDialog } from "@/components/UpgradeDialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { isActivePaidPlan } from "@/lib/planEntitlements";

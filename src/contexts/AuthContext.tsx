@@ -1,7 +1,7 @@
 import { createContext, type Context, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import i18n, { getExplicitLanguage, getPreferredLocalLanguage, normalizeLanguage, persistLanguage, preserveLanguageForOAuth } from "@/i18n/config";
+import i18n, { detectVisitorDefaultLanguage, getExplicitLanguage, getPreferredLocalLanguage, normalizeLanguage, persistLanguage, preserveLanguageForOAuth } from "@/i18n/config";
 
 interface AuthContextType {
   user: User | null;
@@ -43,16 +43,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 .eq("id", session.user.id)
                 .maybeSingle();
               const profile = data as any;
-              const explicitLanguage = getExplicitLanguage();
               const profileLanguage = normalizeLanguage(profile?.preferred_language);
-              const lang = explicitLanguage || profileLanguage || getPreferredLocalLanguage();
+              // The interface follows the device's chosen/automatic language;
+              // a previous email preference must not change the UI language.
+              const automaticLanguage = await detectVisitorDefaultLanguage();
+              const lang = getExplicitLanguage() || automaticLanguage;
 
               persistLanguage(lang);
               if (normalizeLanguage(i18n.resolvedLanguage || i18n.language) !== lang) {
                 await i18n.changeLanguage(lang);
               }
-              if (profileLanguage !== lang) {
-                await supabase.from("profiles").update({ preferred_language: lang }).eq("id", session.user.id);
+              const accountLanguage = getExplicitLanguage() || profileLanguage || lang;
+              if (profileLanguage !== accountLanguage) {
+                await supabase.from("profiles").update({ preferred_language: accountLanguage }).eq("id", session.user.id);
               }
 
               if (profile && !profile.welcome_email_sent && profile.email) {
@@ -62,7 +65,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                       templateName: "welcome",
                       recipientEmail: profile.email,
                       idempotencyKey: `welcome-${session.user.id}`,
-                      templateData: { name: profile.full_name || "", lang },
+                      templateData: { name: profile.full_name || "", lang: accountLanguage },
                     },
                   });
                   await supabase.from("profiles").update({ welcome_email_sent: true }).eq("id", session.user.id);

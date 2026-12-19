@@ -14,7 +14,6 @@ import { toast } from "@/hooks/use-toast";
 import { User, Mail, CreditCard, Shield, Building2, Bell, BellOff, BellRing, Save, Loader2, Crown, Check, Settings as SettingsIcon, Link2, ExternalLink, Send, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
-import { getExplicitLanguage } from "@/i18n/config";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { GoogleBusinessIntegration } from "@/components/GoogleBusinessIntegration";
@@ -169,13 +168,7 @@ const SettingsPage = () => {
     } else if (data) {
       setProfilee(data as Profilee);
       setFullName(data.full_name || "");
-      const pl = (data as any).preferred_language;
-      // A choice made through the flag dropdown always takes priority over
-      // the saved profile and the automatically detected visitor country.
-      if ((pl === "fr" || pl === "en") && !getExplicitLanguage()) {
-        setCurrentLang(pl);
-        if (i18n.language !== pl) void i18n.changeLanguage(pl);
-      }
+      // Interface language is managed globally by LanguageSwitcher (manual or automatic).
     }
     
     setLoading(false);

@@ -1,11 +1,14 @@
+import { useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { normalizeLanguage, persistLanguage } from "@/i18n/config";
+import {
+  getExplicitLanguage, normalizeLanguage, persistLanguage, setAutomaticLanguage, subscribeLanguagePreference,
+} from "@/i18n/config";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check, Globe } from "lucide-react";
 
 // Flags rendered as SVGs for predictable appearance on all browsers/devices.
 const FrenchFlag = () => (
@@ -33,22 +36,32 @@ const languages = [
 interface LanguageSwitcherProps {
   variant?: "flags" | "dropdown"; // Older call sites stay compatible.
   className?: string;
+  compact?: boolean;
 }
 
-export const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
+export const LanguageSwitcher = ({ className = "", compact = false }: LanguageSwitcherProps) => {
   const { i18n } = useTranslation();
   const currentLang = normalizeLanguage(i18n.resolvedLanguage || i18n.language) || "en";
   const active = languages.find(language => language.code === currentLang) || languages[0];
   const CurrentFlag = active.Flag;
+  const explicitLanguage = useSyncExternalStore(subscribeLanguagePreference, getExplicitLanguage, () => null);
 
-  const selectLanguage = async (language: "fr" | "en") => {
+  const selectLanguage = async (preference: "fr" | "en" | "auto") => {
     // Persist BEFORE the async account update: an OAuth redirect must not
     // override a deliberate selection with the visitor country default.
-    persistLanguage(language, true);
-    await i18n.changeLanguage(language);
+    let language: "fr" | "en";
+    if (preference === "auto") {
+      language = await setAutomaticLanguage();
+    } else {
+      language = preference;
+      persistLanguage(language, true);
+      await i18n.changeLanguage(language);
+    }
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
+      // A newer selection may have been made while the account lookup ran.
+      const latest = getExplicitLanguage();
+      if (user && (preference === "auto" ? !latest : latest === preference)) {
         await supabase.from("profiles").update({ preferred_language: language }).eq("id", user.id);
       }
     } catch {
@@ -60,14 +73,21 @@ export const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" size="sm"
-          aria-label={currentLang === "fr" ? "Choisir la langue" : "Choose language"}
-          className={`h-9 gap-2 rounded-xl border-border/70 bg-card text-foreground hover:bg-muted/60 ${className}`}>
+          aria-label={currentLang === "fr" ? `Choisir la langue (${active.short})` : `Choose language (${active.short})`}
+          className={`shrink-0 rounded-xl border-border/70 bg-card text-foreground hover:bg-muted/60 ${compact ? "h-11 min-w-11 gap-1 px-2 sm:h-9 sm:gap-2 sm:px-3" : "h-9 gap-2"} ${className}`}>
           <CurrentFlag />
           <span className="text-xs font-semibold">{active.short}</span>
-          <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-65" aria-hidden="true" />
+          <ChevronDown className={`h-3.5 w-3.5 shrink-0 opacity-65 ${compact ? "hidden sm:block" : ""}`} aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="z-[110] min-w-[178px] rounded-xl">
+      <DropdownMenuContent align="end" className="z-[110] min-w-[194px] rounded-xl">
+        <DropdownMenuItem
+          className="flex cursor-pointer items-center gap-2.5 rounded-lg py-2.5"
+          onSelect={() => void selectLanguage("auto")}>
+          <Globe className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="min-w-0 flex-1 text-sm">{currentLang === "fr" ? "Automatique" : "Automatic"}</span>
+          {!explicitLanguage && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
+        </DropdownMenuItem>
         {languages.map(({ code, name, short, Flag }) => (
           <DropdownMenuItem
             key={code}
@@ -75,7 +95,7 @@ export const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
             onSelect={() => void selectLanguage(code)}>
             <Flag />
             <span className="min-w-0 flex-1 text-sm"><strong className="mr-1">{short}</strong> {name}</span>
-            {currentLang === code && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
+            {explicitLanguage === code && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
