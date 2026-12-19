@@ -65,7 +65,7 @@ const MobileAds = () => {
           <div className="flex items-center justify-center gap-4 text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />
-              3 jours gratuits
+              7 jours gratuits
             </span>
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />

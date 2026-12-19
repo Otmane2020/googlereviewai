@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
-import { checkoutTrialData, isBlockingSubscription, trialAlreadyUsed } from "../_shared/subscription-trial.ts";
+import { TRIAL_DAYS, checkoutTrialData, isBlockingSubscription, trialAlreadyUsed } from "../_shared/subscription-trial.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -140,7 +140,7 @@ serve(async (req) => {
     });
 
     if (!session.client_secret) throw new Error("Stripe did not return an embedded checkout client secret.");
-    return new Response(JSON.stringify({ clientSecret: session.client_secret, sessionId: session.id, trialDays: eligibleForTrial ? 3 : 0 }), {
+    return new Response(JSON.stringify({ clientSecret: session.client_secret, sessionId: session.id, trialDays: eligibleForTrial ? TRIAL_DAYS : 0 }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error: unknown) {

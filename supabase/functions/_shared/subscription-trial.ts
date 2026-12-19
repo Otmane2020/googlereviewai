@@ -1,5 +1,7 @@
 /** Only Checkout sessions created by our server can start this trial. */
-export const TRIAL_DAYS = 3;
+export const TRIAL_DAYS = 7;
+/** Trial lengths we have issued; older 3-day trials stay valid until they end. */
+export const ISSUED_TRIAL_DAYS = [3, 7];
 export const TRIAL_MARKER = "reviewsai_trial_days";
 export const TRIAL_DURATION_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
 
@@ -24,11 +26,12 @@ export function checkoutTrialData(eligible: boolean, userId: string) {
 export function isVerifiedTrial(subscription: TrialSubscription, now = Date.now()): boolean {
   const start = (subscription.trial_start ?? 0) * 1000;
   const end = (subscription.trial_end ?? 0) * 1000;
+  const markedDays = Number(subscription.metadata?.[TRIAL_MARKER]);
   return subscription.status === "trialing" &&
-    subscription.metadata?.[TRIAL_MARKER] === String(TRIAL_DAYS) &&
+    ISSUED_TRIAL_DAYS.includes(markedDays) &&
     Boolean(subscription.default_payment_method) &&
     Number.isFinite(start) && Number.isFinite(end) &&
-    start > 0 && end > now && end > start && end - start <= TRIAL_DURATION_MS + 60_000;
+    start > 0 && end > now && end > start && end - start <= markedDays * 86_400_000 + 60_000;
 }
 
 export function trialAlreadyUsed(subscription: TrialSubscription): boolean {

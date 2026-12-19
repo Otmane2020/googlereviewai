@@ -28,7 +28,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     features: isFrench
       ? ["1 établissement Google My Business", "Réponses IA automatiques 24/7 aux avis Google", "50 crédits de réponses IA par mois", "Alertes email & push sur nouveaux avis", "Tableau de bord avis", "Accès API Google Business vérifié"]
       : ["1 Google Business Profile location", "24/7 automatic AI replies to Google reviews", "50 AI reply credits per month", "Email and push alerts for new reviews", "Review management dashboard", "Verified Google Business API access"],
-    cta: isFrench ? "Essayer 3 jours" : "Try 3 days free",
+    cta: isFrench ? "Essayer 7 jours" : "Try 7 days free",
   },
   {
     name: "Pro",
@@ -38,7 +38,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     features: isFrench
       ? ["Jusqu'à 3 établissements", "Réponses IA illimitées aux avis Google", "Analyse du positionnement sur Google Maps", "Posts Google soumis à validation + FAQ GEO générées", "Notifications temps réel", "Support client"]
       : ["Up to 3 locations", "Unlimited AI replies to Google reviews", "Google Maps ranking analysis", "Google posts subject to approval + generated GEO FAQs", "Real-time notifications", "Customer support"],
-    cta: isFrench ? "Essayer 3 jours" : "Try 3 days free",
+    cta: isFrench ? "Essayer 7 jours" : "Try 7 days free",
     highlight: true,
   },
   {
@@ -49,7 +49,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
     features: isFrench
       ? ["Jusqu'à 999 établissements (limite technique)", "Réponses IA illimitées + outils SEO et suivi Google Maps", "Création de posts et FAQ assistée par IA (publication soumise à Google)", "Fonctions de gestion multi-établissements", "Gestion centralisée des établissements", "Tableau de bord Analytics"]
       : ["Up to 999 locations (technical limit)", "Unlimited AI replies + SEO tools and Google Maps ranking", "AI-assisted posts and FAQs (Google publication subject to approval)", "Multi-location management tools", "Centralized location management", "Analytics dashboard"],
-    cta: isFrench ? "Essayer 3 jours" : "Try 3 days free",
+    cta: isFrench ? "Essayer 7 jours" : "Try 7 days free",
   },
 ];
 
@@ -101,7 +101,7 @@ export const RankiPricingSection = () => {
             {isFrench ? "Des offres simples." : "Simple plans."} <span className="cm-grad-text">{isFrench ? "Un meilleur suivi de vos avis." : "Better customer conversations."}</span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            {isFrench ? "3 jours gratuits sur tous les forfaits pour le premier essai. Moyen de paiement requis, puis prélèvement automatique au tarif choisi, sauf résiliation avant la fin de l’essai." : "3 days free on every plan for your first trial. Payment method required, then automatic billing at the selected price unless you cancel before the trial ends."}
+            {isFrench ? "7 jours gratuits sur tous les forfaits pour le premier essai. Moyen de paiement requis, puis prélèvement automatique au tarif choisi, sauf résiliation avant la fin de l’essai." : "7 days free on every plan for your first trial. Payment method required, then automatic billing at the selected price unless you cancel before the trial ends."}
           </p>
         </div>
 

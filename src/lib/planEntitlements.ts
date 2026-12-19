@@ -27,7 +27,7 @@ export const isActivePaidPlan = (profile?: PlanProfile | null): boolean => {
   const status = (profile.subscription_status || "").toLowerCase();
   if (status === "trialing") {
     const trialEnd = profile.trial_end ? Date.parse(profile.trial_end) : NaN;
-    return Number.isFinite(trialEnd) && trialEnd > Date.now() && trialEnd <= Date.now() + 3 * 86400000 + 60000;
+    return Number.isFinite(trialEnd) && trialEnd > Date.now() && trialEnd <= Date.now() + 7 * 86400000 + 60000;
   }
   if (status !== "active") return false;
   const periodEnd = profile.current_period_end ? Date.parse(profile.current_period_end) : NaN;

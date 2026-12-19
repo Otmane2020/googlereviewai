@@ -648,7 +648,7 @@ const Onboarding = () => {
                   </div>
                   <h2 className="text-2xl font-bold">{isFrench ? "Choisissez votre forfait" : "Choose your plan"}</h2>
                   <p className="text-sm text-muted-foreground mt-1">
-                    {isFrench ? "3 jours gratuits pour votre premier essai. Moyen de paiement requis, puis prélèvement automatique sauf résiliation avant la fin de l’essai. Après un premier essai déjà utilisé, paiement à la souscription." : "3 days free for your first trial. Payment method required, then automatic billing unless cancelled before the trial ends. Returning customers who already used their trial pay at checkout."}
+                    {isFrench ? "7 jours gratuits pour votre premier essai. Moyen de paiement requis, puis prélèvement automatique sauf résiliation avant la fin de l’essai. Après un premier essai déjà utilisé, paiement à la souscription." : "7 days free for your first trial. Payment method required, then automatic billing unless cancelled before the trial ends. Returning customers who already used their trial pay at checkout."}
                   </p>
                 </div>
 
@@ -683,7 +683,7 @@ const Onboarding = () => {
                          </span>}
                          <div className="font-bold">{p.name}</div>
                         <div className="text-2xl font-extrabold mt-2 tracking-tight">{price}<span className="text-xs font-normal text-muted-foreground">{period}</span></div>
-                        <p className="text-xs text-primary font-semibold mt-1">{isFrench ? "0 $ aujourd’hui si éligible · 3 jours d’essai" : "$0 today if eligible · 3-day trial"}</p>
+                        <p className="text-xs text-primary font-semibold mt-1">{isFrench ? "0 $ aujourd’hui si éligible · 7 jours d’essai" : "$0 today if eligible · 7-day trial"}</p>
                         <div className="text-xs text-muted-foreground mt-1">{description}</div>
                         <span className="reviewai-flow-card-cta">
                           {planLoading === key

@@ -434,7 +434,7 @@ const Checkout = () => {
             </div>
             {totalRecurring > 0 && (
               <p className="text-sm text-muted-foreground">
-                Then ${totalRecurring.toFixed(2)}/{billingCycle === "yearly" ? "yr" : "mo"} after 3 days
+                Then ${totalRecurring.toFixed(2)}/{billingCycle === "yearly" ? "yr" : "mo"} after 7 days
               </p>
             )}
           </div>

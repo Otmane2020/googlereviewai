@@ -286,7 +286,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
                 {isEN ? "1. Choose a subscription" : "1. Choisir un abonnement"}
               </h3>
               <p className="text-xs text-muted-foreground mt-1">
-                {isEN ? "First trial: 3 days free, then automatic billing unless cancelled. Returning customers pay at checkout." : "Premier essai : 3 jours gratuits, puis prélèvement automatique sauf résiliation. Si l’essai a déjà été utilisé, paiement à la souscription."}
+                {isEN ? "First trial: 7 days free, then automatic billing unless cancelled. Returning customers pay at checkout." : "Premier essai : 7 jours gratuits, puis prélèvement automatique sauf résiliation. Si l’essai a déjà été utilisé, paiement à la souscription."}
               </p>
             </div>
             <div className="inline-flex self-start sm:self-auto items-center p-1 rounded-xl bg-muted border border-border" role="group" aria-label={isEN ? "Billing period" : "Période de facturation"}>
@@ -347,7 +347,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
                       {billing === "yearly" ? (isEN ? "/year" : "/an") : (isEN ? "/month" : "/mois")}
                     </span>
                   </div>
-                  {!currentNormalized && <p className="mt-2 text-xs font-semibold text-primary">{isEN ? "$0 today if eligible · 3-day trial" : "0 $ aujourd’hui si éligible · 3 jours d’essai"}</p>}
+                  {!currentNormalized && <p className="mt-2 text-xs font-semibold text-primary">{isEN ? "$0 today if eligible · 7-day trial" : "0 $ aujourd’hui si éligible · 7 jours d’essai"}</p>}
                   {billing === "yearly" && (
                     <p className="mt-1 text-xs text-muted-foreground">
                       {isEN ? "Approx." : "Soit env."} {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(tier.price.replace(/[^0-9.,]/g, "").replace(",", ".")) / 12)}/{isEN ? "month" : "mois"}
