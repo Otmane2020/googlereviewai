@@ -17,6 +17,7 @@ import { SelectBusinessesDialog } from "@/components/SelectBusinessesDialog";
 import { useTranslation } from "react-i18next";
 import { normalizeLanguage } from "@/i18n/config";
 import { isActivePaidPlan } from "@/lib/planEntitlements";
+import { FREE_MODE, freeModeGrant } from "@/lib/freeMode";
 import {
   shortReviewBrandName, resolveReviewSignature, detectReviewSignatureChoice,
   buildReviewSignatureChoice, type ReviewSignatureMode,
@@ -25,6 +26,8 @@ import {
 // One decision per screen: profile, reply tone, signature, then payment.
 const STEPS = ["Welcome", "Choose location", "AI tone", "Signature", "Pick a plan"];
 const PLAN_STEP = STEPS.length - 1;
+// Free mode finishes on the signature step; the plan step is never shown.
+const LAST_STEP = FREE_MODE ? PLAN_STEP - 1 : PLAN_STEP;
 
 const PLANS = [
   {
@@ -66,7 +69,7 @@ const Onboarding = () => {
   const { initiateOAuth } = useGoogleOAuth();
   const { i18n } = useTranslation();
   const isFrench = normalizeLanguage(i18n.resolvedLanguage || i18n.language) === "fr";
-  const stepPills = isFrench ? ["Accueil", "Fiche", "Ton", "Signature", "Paiement"] : ["Start", "Profile", "Tone", "Signature", "Payment"];
+  const stepPills = (isFrench ? ["Accueil", "Fiche", "Ton", "Signature", "Paiement"] : ["Start", "Profile", "Tone", "Signature", "Payment"]).slice(0, LAST_STEP + 1);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [needsReconnect, setNeedsReconnect] = useState(false);
   const [discovering, setDiscovering] = useState(false);
@@ -199,7 +202,7 @@ const Onboarding = () => {
       const managed = (biz || []).filter(b => b.is_active);
       // A checkout attempt is NOT a completed onboarding. Legacy accounts may
       // have onboarding_completed=true from an abandoned Stripe checkout.
-      const paid = isActivePaidPlan(profile) || (!profile?.plan_name && Number(profile?.credits ?? 0) > 0);
+      const paid = isActivePaidPlan(profile) || (!FREE_MODE && !profile?.plan_name && Number(profile?.credits ?? 0) > 0);
       if (paid && managed.length > 0) {
         navigate("/dashboard", { replace: true });
         return;
@@ -211,7 +214,7 @@ const Onboarding = () => {
       const returningFromCheckout = new URLSearchParams(window.location.search).get("step") === "plan";
       if (managed.length > 0) {
         if (returningFromCheckout || savedStep >= PLAN_STEP) {
-          setStep(PLAN_STEP);
+          setStep(LAST_STEP);
         } else {
           // The profile is already chosen: continue with the reply tone, then the signature.
           setStep(Math.max(2, Math.min(savedStep, PLAN_STEP - 1)));
@@ -268,7 +271,7 @@ const Onboarding = () => {
     setStep(nextStep);
     if (user) localStorage.setItem("reviewsai_onboarding_step_" + user.id, String(nextStep));
   };
-  const next = () => saveStep(Math.min(step + 1, STEPS.length - 1));
+  const next = () => saveStep(Math.min(step + 1, LAST_STEP));
   const back = () => saveStep(Math.max(step - 1, 0));
 
   const handleConnectGoogle = async () => {
@@ -323,7 +326,18 @@ const Onboarding = () => {
           enabled: true,
         } as any, { onConflict: "user_id" });
       if (error) throw error;
-      next();
+      if (!FREE_MODE) {
+        next();
+        return;
+      }
+      const { data: profile, error: profileError } = await supabase.from("profiles")
+        .select("credits").eq("id", user.id).single();
+      if (profileError) throw profileError;
+      const { error: accessError } = await supabase.from("profiles")
+        .update(freeModeGrant(profile.credits)).eq("id", user.id);
+      if (accessError) throw accessError;
+      localStorage.removeItem("reviewsai_onboarding_step_" + user.id);
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       toast({
         title: isFrench ? "Erreur" : "Error",
@@ -406,7 +420,7 @@ const Onboarding = () => {
                 <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-md mx-auto">
                   {preSignupPreview
                     ? (isFrench ? "Votre recherche a été conservée. Nous allons retrouver et associer cette fiche à votre compte après la connexion Google Business." : "Your search has been saved. We'll match this listing to your account after you connect Google Business.")
-                    : (isFrench ? "Votre compte Google est connecté. Choisissez un établissement, personnalisez vos réponses et démarrez avec le bon forfait." : "Your Google account is connected. Choose a location, personalize your replies and select your plan.")}
+                    : (isFrench ? "Votre compte Google est connecté. Choisissez un établissement, personnalisez vos réponses et démarrez gratuitement." : "Your Google account is connected. Choose a location, personalize your replies and start for free.")}
                 </p>
                 {preSignupPreview && (
                   <div className="mx-auto w-full max-w-md rounded-2xl border border-primary/25 bg-primary/[0.07] p-4 text-left">
@@ -631,10 +645,18 @@ const Onboarding = () => {
                   </div>
                 </div>
 
+                {FREE_MODE && (
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {isFrench
+                      ? "Gratuit pour le moment, sans carte bancaire. Une fois activé, Reviews AI répond aux nouveaux avis et publie des posts sur votre fiche Google automatiquement."
+                      : "Free for now, no credit card. Once activated, Reviews AI automatically replies to new reviews and publishes posts on your Google listing."}
+                  </p>
+                )}
+
                 <div className="flex flex-col-reverse pt-1">
                   <button type="button" className="cm-link" onClick={back}>{isFrench ? "Retour" : "Back"}</button>
                   <Button className="cm-btn" onClick={handleSaveAI} disabled={loading}>
-                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>{isFrench ? "Continuer vers le paiement" : "Continue to payment"} <ArrowRight className="w-4 h-4 ml-2" /></>}
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>{FREE_MODE ? (isFrench ? "Activer gratuitement" : "Activate for free") : (isFrench ? "Continuer vers le paiement" : "Continue to payment")} <ArrowRight className="w-4 h-4 ml-2" /></>}
                   </Button>
                 </div>
               </div>

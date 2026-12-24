@@ -11,6 +11,7 @@ import { ArrowLeft, Loader2, Check, AlertTriangle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import { isActivePaidPlan } from "@/lib/planEntitlements";
+import { FREE_MODE } from "@/lib/freeMode";
 import { isAgentConsentReturn, oauthReturnPath } from "@/lib/oauth-return-path";
 
 const Auth = () => {
@@ -41,7 +42,8 @@ const Auth = () => {
       return;
     }
 
-    if ((redirectTo === "checkout" || localStorage.getItem("pending_price_key")) && priceKey) {
+    if (FREE_MODE) localStorage.removeItem("pending_price_key");
+    if (!FREE_MODE && (redirectTo === "checkout" || localStorage.getItem("pending_price_key")) && priceKey) {
       localStorage.removeItem("pending_price_key");
       try {
         const { data, error } = await supabase.functions.invoke("create-checkout", {

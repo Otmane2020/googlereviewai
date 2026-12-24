@@ -5,7 +5,9 @@ const free = { ready: true, profile: { plan_name: "free" }, credits: 3, agencyCr
 
 test("the three free credits can be used before an upgrade is proposed", () => {
   for (const credits of [3, 2, 1]) expect(shouldPromptCreditUpgrade({ ...free, credits })).toBe(false);
-  expect(shouldPromptCreditUpgrade({ ...free, credits: 0 })).toBe(true);
+  expect(shouldPromptCreditUpgrade({ ...free, credits: 0 }, false)).toBe(true);
+  // While everything is free, nobody is asked to upgrade.
+  expect(shouldPromptCreditUpgrade({ ...free, credits: 0 }, true)).toBe(false);
 });
 
 test("a balance that has not loaded must not trigger an upgrade", () => {

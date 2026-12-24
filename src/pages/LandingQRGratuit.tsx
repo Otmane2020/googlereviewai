@@ -63,7 +63,7 @@ export default function LandingQRGratuit() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="text-base h-12">
-              <Link to="/select-plan">Voir les abonnements</Link>
+              <Link to="/auth">Essayer Reviews AI gratuitement</Link>
             </Button>
           </div>
 

@@ -89,7 +89,7 @@ const AvisAIRestaurant = ({
             "operatingSystem": "Web",
             "description": "Solution IA pour automatiser la gestion des avis Google des restaurants",
             "inLanguage": "fr",
-            "offers": { "@type": "Offer", "price": "19", "priceCurrency": "EUR", "description": "À partir de 19€/mois, sans offre gratuite" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Gratuit pour le moment, sans carte bancaire" },
             "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "150" }
           })}
         </script>
@@ -124,7 +124,7 @@ const AvisAIRestaurant = ({
                     </Link>
                   </Button>
                   <Button size="lg" variant="outline" asChild>
-                    <Link to="/select-plan">Voir les tarifs</Link>
+                    <Link to="/auth">Commencer gratuitement</Link>
                   </Button>
                 </div>
               </div>

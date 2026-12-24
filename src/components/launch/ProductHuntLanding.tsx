@@ -519,16 +519,16 @@ const faqCopy = {
     { question: "What about the reviews I never answered?", answer: "ReviewsAI can work through your backlog of unanswered reviews too, so your profile looks cared-for from day one." },
     { question: "How does this help me on Google and in ChatGPT?", answer: "Google says replying to reviews shows customers you value them, and an active, well-answered profile is a stronger local signal. AI assistants like ChatGPT build their recommendations from what they can find about you online, including your reviews and your replies. ReviewsAI keeps that public picture fresh and checks every week whether AI answer engines mention your business. No tool can guarantee a ranking or a recommendation." },
     { question: "Will the replies sound robotic?", answer: "No. Each reply is based on the customer's actual words and rating, in the review's language, with your tone and a short signature such as “The Sweet Deco team.” You can edit tone, length and signature at any time." },
-    { question: "Can I try it without paying?", answer: "You can scan your business and see a real AI reply for free. New trial customers can activate any subscription for 7 days at no charge, with a payment method required. Billing starts automatically at the displayed plan price unless you cancel before the trial ends." },
-    { question: "Can I manage more than one location?", answer: "Yes. Starter supports 1 Google Business Profile location, Pro supports up to 3, and Business is designed for unlimited locations." },
+    { question: "Can I try it without paying?", answer: "Yes. ReviewsAI is free for now: every feature is included, with no credit card and no payment." },
+    { question: "Can I manage more than one location?", answer: "Yes. You can manage several Google Business Profile locations from the same account, free for now." },
   ],
   fr: [
     { question: "Dois-je faire quelque chose une fois configuré ?", answer: "Non. Une fois votre fiche Google connectée et le pilote automatique activé, ReviewsAI rédige et publie une réponse à chaque nouvel avis, avec le ton de votre marque. Vous pouvez publier automatiquement uniquement les réponses aux avis 4 et 5 étoiles et valider vous-même les avis critiques." },
     { question: "Et les avis auxquels je n'ai jamais répondu ?", answer: "ReviewsAI peut aussi traiter vos anciens avis sans réponse, pour que votre fiche paraisse suivie dès le premier jour." },
     { question: "En quoi cela m'aide sur Google et ChatGPT ?", answer: "Google indique que répondre aux avis montre aux clients que vous les écoutez, et une fiche active et suivie envoie un meilleur signal local. Les assistants IA comme ChatGPT construisent leurs recommandations à partir de ce qu'ils trouvent sur vous en ligne, dont vos avis et vos réponses. ReviewsAI garde cette image à jour et vérifie chaque semaine si les moteurs de réponse IA citent votre établissement. Aucun outil ne peut garantir un classement ou une recommandation." },
     { question: "Les réponses vont-elles sonner robotiques ?", answer: "Non. Chaque réponse part des mots et de la note du client, dans la langue de l'avis, avec votre ton et une signature courte comme « L'équipe Sweet Deco ». Ton, longueur et signature sont modifiables à tout moment." },
-    { question: "Puis-je essayer sans payer ?", answer: "Vous pouvez analyser votre établissement et voir une vraie réponse IA gratuitement. Pour votre premier essai, chaque forfait est gratuit pendant 7 jours, avec un moyen de paiement requis. Le prélèvement au tarif affiché démarre automatiquement sauf résiliation avant la fin de l’essai." },
-    { question: "Puis-je gérer plusieurs établissements ?", answer: "Oui. Starter comprend 1 établissement Google Business Profile, Pro jusqu'à 3, et Business permet de gérer un nombre illimité d'établissements." },
+    { question: "Puis-je essayer sans payer ?", answer: "Oui. ReviewsAI est gratuit pour le moment : toutes les fonctionnalités sont incluses, sans carte bancaire et sans paiement." },
+    { question: "Puis-je gérer plusieurs établissements ?", answer: "Oui. Vous pouvez gérer plusieurs établissements Google Business Profile depuis le même compte, gratuitement pour le moment." },
   ],
 };
 
@@ -723,7 +723,7 @@ export default function ProductHuntLanding() {
                   {fr ? "Soyez celui qu'on recommande." : "Be the one that gets recommended."}
                 </h3>
                 <p className="relative z-10 mt-4 max-w-lg text-sm leading-7 text-muted-foreground">
-                  {fr ? "Quand on demande à Google Maps ou à ChatGPT « le meilleur restaurant près d'ici », ils s'appuient sur ce qu'ils trouvent sur vous : vos avis, vos réponses, votre fiche. ReviewsAI garde tout cela actif et, selon votre forfait, vérifie chaque semaine si l'IA vous cite." : "When someone asks Google Maps or ChatGPT for \"the best restaurant near me\", they lean on what they can find about you: your reviews, your replies, your profile. ReviewsAI keeps that fresh and, on eligible plans, checks every week whether AI answers mention you."}
+                  {fr ? "Quand on demande à Google Maps ou à ChatGPT « le meilleur restaurant près d'ici », ils s'appuient sur ce qu'ils trouvent sur vous : vos avis, vos réponses, votre fiche. ReviewsAI garde tout cela actif et vérifie chaque semaine si l'IA vous cite." : "When someone asks Google Maps or ChatGPT for \"the best restaurant near me\", they lean on what they can find about you: your reviews, your replies, your profile. ReviewsAI keeps that fresh and, on eligible plans, checks every week whether AI answers mention you."}
                 </p>
                 <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 sm:max-w-[500px]">
                   <div className="rounded-2xl border border-border bg-card p-4">

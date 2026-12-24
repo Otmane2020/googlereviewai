@@ -151,9 +151,9 @@ const LocalAEO = () => {
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
-                <Link to="/select-plan">
+                <Link to="/#pricing">
                   <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10">
-                    Voir les Tarifs
+                    Voir l'offre gratuite
                   </Button>
                 </Link>
               </div>
@@ -280,9 +280,9 @@ const LocalAEO = () => {
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </Link>
-                  <Link to="/select-plan">
+                  <Link to="/#pricing">
                     <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                      Voir les Offres
+                      Voir l'offre gratuite
                     </Button>
                   </Link>
                 </div>

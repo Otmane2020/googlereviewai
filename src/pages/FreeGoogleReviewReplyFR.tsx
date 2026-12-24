@@ -29,7 +29,7 @@ const examples = [
 const faqs = [
   {
     q: "Faut-il un abonnement pour générer des réponses IA aux avis Google ?",
-    a: "Oui. La génération de réponses personnalisées avec ReviewsAI nécessite un abonnement payant ou un pack de crédits acheté. Les exemples affichés sur cette page sont des démonstrations statiques.",
+    a: "Non. ReviewsAI est gratuit pour le moment, sans carte bancaire : il suffit de créer un compte et de connecter votre fiche Google. Les exemples affichés sur cette page sont des démonstrations statiques.",
   },
   {
     q: "Comment connecter ma fiche Google Business Profile ?",
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "Est-ce que l'IA peut répondre automatiquement aux nouveaux avis ?",
-    a: "Selon votre forfait et vos réglages, ReviewsAI propose la génération de réponses et des scénarios de réponse automatique. Pour les commentaires sensibles ou les réclamations, il est préférable de vérifier le texte et les faits avant publication.",
+    a: "Selon vos réglages, ReviewsAI propose la génération de réponses et des scénarios de réponse automatique. Pour les commentaires sensibles ou les réclamations, il est préférable de vérifier le texte et les faits avant publication.",
   },
   {
     q: "Quelle langue l'IA utilise-t-elle pour répondre ?",
@@ -57,7 +57,7 @@ export default function FreeGoogleReviewReplyFR() {
           <Link to="/" aria-label="ReviewsAI — accueil"><RankiLogo /></Link>
           <div className="flex items-center gap-2">
             <Link to="/blog" className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-muted-foreground hover:text-primary sm:inline-flex">Guides</Link>
-            <Link to="/#pricing" className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-primary">Voir les offres <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/auth" className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-primary">Commencer gratuitement <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </header>
@@ -75,7 +75,7 @@ export default function FreeGoogleReviewReplyFR() {
                 Un avis positif à remercier, un client insatisfait à rassurer ? ReviewsAI prépare des réponses adaptées à votre activité et à la langue de chaque commentaire. Choisissez une formule payante selon votre volume de réponses et le nombre de vos établissements.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/auth" className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-7 font-bold text-white hover:bg-primary">Découvrir les forfaits <ArrowRight className="h-5 w-5" /></Link>
+                <Link to="/auth" className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-7 font-bold text-white hover:bg-primary">Commencer gratuitement <ArrowRight className="h-5 w-5" /></Link>
                 <a href="#exemples" className="inline-flex min-h-14 items-center rounded-2xl border border-border bg-card px-6 font-bold text-foreground hover:bg-primary/15">Voir des exemples</a>
               </div>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -162,9 +162,9 @@ export default function FreeGoogleReviewReplyFR() {
         </section>
         <section className="bg-blue-50 py-14 text-center text-foreground sm:py-20">
           <div className="mx-auto max-w-3xl px-5">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Des réponses IA professionnelles, avec un forfait adapté à votre activité</h2>
-            <p className="mt-4 text-muted-foreground">Choisissez un abonnement ou un pack de crédits pour générer des réponses IA, suivre vos avis et gérer vos établissements.</p>
-            <Link to="/#pricing" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 font-extrabold text-primary-foreground hover:bg-primary/90">Choisir mon forfait <ArrowUpRight className="h-4 w-4" /></Link>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Des réponses IA professionnelles, gratuites pour le moment</h2>
+            <p className="mt-4 text-muted-foreground">Générez des réponses IA, suivez vos avis et gérez vos établissements, sans carte bancaire.</p>
+            <Link to="/auth" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 font-extrabold text-primary-foreground hover:bg-primary/90">Créer mon compte gratuit <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
         </section>
       </main>

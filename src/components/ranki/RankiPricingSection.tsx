@@ -6,6 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { useTranslation } from "react-i18next";
+import { FREE_MODE } from "@/lib/freeMode";
+import { FreePricing } from "@/components/ranki/FreePricing";
 
 type Billing = "monthly" | "yearly";
 
@@ -53,7 +55,7 @@ const getPlans = (isFrench: boolean): Plan[] => [
   },
 ];
 
-export const RankiPricingSection = () => {
+const PaidPricingSection = () => {
   const navigate = useNavigate();
   const { i18n } = useTranslation();
   const isFrench = i18n.language?.startsWith("fr");
@@ -190,3 +192,5 @@ export const RankiPricingSection = () => {
     </section>
   );
 };
+
+export const RankiPricingSection = () => (FREE_MODE ? <FreePricing /> : <PaidPricingSection />);

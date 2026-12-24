@@ -44,7 +44,7 @@ export const DashboardPreviewSection = () => {
                 <h3 className="text-2xl font-bold">Decora Home</h3>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold">
-                <BrandSparkle className="w-4 h-4" /> {isFrench ? "200 crédits IA" : "200 AI credits"}
+                <BrandSparkle className="w-4 h-4" /> {isFrench ? "Réponses IA" : "AI replies"}
               </div>
             </div>
 

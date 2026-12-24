@@ -91,7 +91,7 @@ export const SoftwareApplicationSchema = ({
           "@type": "Offer",
           "price": price,
           "priceCurrency": priceCurrency,
-          "description": "À partir de 19€/mois, sans offre gratuite"
+          "description": "Gratuit pour le moment, sans carte bancaire"
         },
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -180,7 +180,7 @@ export const ProductSchema = ({
           "priceCurrency": priceCurrency,
           "availability": "https://schema.org/InStock",
           "priceValidUntil": "2027-12-31",
-          "url": "https://reviewsai.store/select-plan"
+          "url": "https://reviewsai.store/auth"
         },
         "aggregateRating": {
           "@type": "AggregateRating",

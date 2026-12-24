@@ -43,7 +43,7 @@ test("server-rendered home, blog and French landing have indexable canonicals", 
     expect(source).toContain('"application/ld+json"');
   }
   expect(brand).toContain('"SoftwareApplication"');
-  expect(brand).toContain("3 complimentary AI review reply credits");
+  expect(brand).toContain("Free for now: every feature included");
   expect(brand).not.toContain('"AggregateRating"');
   expect(frRoute).toContain('"fr"');
 });
@@ -63,7 +63,7 @@ test("robots and LLM discovery agree on production brand", () => {
   expect(robots).toContain("Sitemap: https://reviewsai.store/sitemap.xml");
   expect(robots).toContain("Disallow: /dashboard");
   expect(llms).toContain("# ReviewsAI");
-  expect(llms).toContain("3 AI-generated reply credits");
+  expect(llms).toContain("every feature is currently free");
   expect(llms).toContain("https://reviewsai.store/reponse-avis-google-ia-gratuit");
   expect(llms).not.toContain("Ranki.ai publishing feed");
 });

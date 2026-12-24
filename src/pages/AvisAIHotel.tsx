@@ -137,9 +137,9 @@ const AvisAIHotel = ({
             "inLanguage": "fr",
             "offers": {
               "@type": "Offer",
-              "price": "19",
+              "price": "0",
               "priceCurrency": "EUR",
-              "description": "À partir de 19€/mois, sans offre gratuite"
+              "description": "Gratuit pour le moment, sans carte bancaire"
             },
             "aggregateRating": {
               "@type": "AggregateRating",
@@ -181,7 +181,7 @@ const AvisAIHotel = ({
                     </Link>
                   </Button>
                   <Button size="lg" variant="outline" asChild>
-                    <Link to="/select-plan">Voir les tarifs</Link>
+                    <Link to="/auth">Commencer gratuitement</Link>
                   </Button>
                 </div>
               </div>

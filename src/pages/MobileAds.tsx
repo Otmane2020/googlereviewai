@@ -12,7 +12,7 @@ const MobileAds = () => {
     if (typeof window !== 'undefined' && (window as any).lintrk) {
       (window as any).lintrk('track', { conversion_id: 21122002 });
     }
-    navigate("/auth?redirect=/choose-plan&from=ads");
+    navigate("/auth?from=ads");
   };
 
   return (
@@ -65,7 +65,7 @@ const MobileAds = () => {
           <div className="flex items-center justify-center gap-4 text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />
-              7 jours gratuits
+              Gratuit pour le moment
             </span>
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />
@@ -74,7 +74,7 @@ const MobileAds = () => {
           </div>
           <span className="flex items-center gap-1.5 text-amber-600 font-medium">
             <Gift className="w-4 h-4" />
-            -20% réservé aux nouveaux comptes
+            Toutes les fonctionnalités incluses
           </span>
         </div>
 

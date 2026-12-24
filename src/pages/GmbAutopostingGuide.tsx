@@ -109,9 +109,9 @@ const GmbAutopostingGuide = () => {
             "description": "Solution IA d'autoposting pour Google My Business. Publications automatiques, Q&A GEO, articles SEO locaux.",
             "offers": {
               "@type": "Offer",
-              "price": "19",
+              "price": "0",
               "priceCurrency": "EUR",
-              "description": "À partir de 19€/mois, sans offre gratuite"
+              "description": "Gratuit pour le moment, sans carte bancaire"
             },
             "aggregateRating": {
               "@type": "AggregateRating",
@@ -185,7 +185,7 @@ const GmbAutopostingGuide = () => {
                     </Link>
                   </Button>
                   <Button size="lg" variant="outline" asChild>
-                    <Link to="/choose-plan">Voir les tarifs</Link>
+                    <Link to="/auth">Commencer gratuitement</Link>
                   </Button>
                 </div>
                 

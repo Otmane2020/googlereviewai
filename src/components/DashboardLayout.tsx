@@ -27,6 +27,7 @@ import { UpgradeDialog } from "@/components/UpgradeDialog";
 import { useTranslation } from "react-i18next";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { isActivePaidPlan } from "@/lib/planEntitlements";
+import { FREE_MODE } from "@/lib/freeMode";
 import { shouldPromptCreditUpgrade } from "@/lib/creditUpgrade";
 
 interface DashboardLayoutProps {
@@ -51,7 +52,7 @@ const useNavItems = () => {
   ];
   const businessNav = [
     { label: t("sidebar.locations"), href: "/businesses", icon: Building2 },
-    { label: isEn ? "Shop" : "Boutique", href: "/boutique", icon: ShoppingBag },
+    ...(FREE_MODE ? [] : [{ label: isEn ? "Shop" : "Boutique", href: "/boutique", icon: ShoppingBag }]),
     { label: isEn ? "My orders" : "Mes commandes", href: "/commandes", icon: Package },
   ];
   const accountNav = [
@@ -154,7 +155,7 @@ const RankiSidebar = () => {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {!collapsed && (
+        {!collapsed && !FREE_MODE && (
           <div className="px-3 mt-2">
             <div className="reviewai-soft-card p-3">
               <div className="flex items-center gap-2 mb-1">
@@ -313,7 +314,7 @@ export const DashboardLayout = ({ children, title }: DashboardLayoutProps) => {
   // Access requires an active subscription, a verified unexpired Stripe trial, or purchased credits.
   // A legacy free-plan selection or welcome-credit balance is never sufficient.
   const creditStatus = (access?.subscriptionStatus || "").toLowerCase();
-  const hasPaidCreditBalance = !access?.planName
+  const hasPaidCreditBalance = !FREE_MODE && !access?.planName
     && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
     && (access?.credits ?? 0) > 0;
   const hasChosenPlan = isActivePaidPlan({

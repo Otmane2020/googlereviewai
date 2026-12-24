@@ -3,6 +3,7 @@ import { useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { isActivePaidPlan } from "@/lib/planEntitlements";
+import { FREE_MODE } from "@/lib/freeMode";
 
 interface SubscriptionState {
   loading: boolean;
@@ -41,7 +42,7 @@ export const useRequireSubscription = () => {
       }
       const paidSubscription = isActivePaidPlan(profile);
       const creditStatus = (profile.subscription_status || "").toLowerCase();
-      const paidCreditPack = !profile.plan_name
+      const paidCreditPack = !FREE_MODE && !profile.plan_name
         && !["trial", "trialing", "cancelled", "canceled", "trial_expired"].includes(creditStatus)
         && Number(profile.credits || 0) > 0;
       const valid = paidSubscription || paidCreditPack;

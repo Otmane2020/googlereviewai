@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSyncGoogleBusinesses } from "@/hooks/useSyncGoogleBusinesses";
 import { useSyncGoogleReviews } from "@/hooks/useSyncGoogleReviews";
 import { useRequireSubscription } from "@/hooks/useRequireSubscription";
+import { FREE_MODE } from "@/lib/freeMode";
 import { useGoogleOAuth } from "@/hooks/useGoogleOAuth";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
@@ -623,7 +624,7 @@ const Dashboard = () => {
         )}
 
         {/* Low Credits Banner - show when credits are 0 */}
-        <LowCreditsBanner credits={profile?.credits || 0} pendingReviews={stats.pending} currentPlan={profile?.plan_name} />
+        {!FREE_MODE && <LowCreditsBanner credits={profile?.credits || 0} pendingReviews={stats.pending} currentPlan={profile?.plan_name} />}
 
         {/* Sync Status Card - Only show on errors */}
         {syncStatus && syncStatus.last_sync_status === "error" && (
@@ -888,7 +889,7 @@ const Dashboard = () => {
         </div>
 
         {/* Cross-sell : Plaque NFC + QR Google Avis */}
-        <Link
+        {!FREE_MODE && <Link
           to="/boutique/nfc"
           className="group relative block overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-500/15 via-transparent to-emerald-500/10 hover:shadow-lg transition-all"
         >
@@ -915,7 +916,7 @@ const Dashboard = () => {
               <ChevronRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </div>
-        </Link>
+        </Link>}
 
         {/* Recent Reviews - Priority to Pending */}
         <div className="bg-card rounded-2xl border border-border overflow-hidden">

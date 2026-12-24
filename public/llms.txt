@@ -31,8 +31,8 @@ Free scan: on https://reviewsai.store/#scan anyone can look up their business an
 - https://reviewsai.store/google-review-response-generator — English Google review response generator information
 - https://reviewsai.store/google-review-management — managing feedback across locations
 - https://reviewsai.store/ai-google-review-reply — guided AI replies to customer reviews
-- Free access: 3 AI-generated reply credits, no credit card required; not unlimited free replies
-- Paid plans: Starter supports 1 location, Pro supports up to 3 locations, Business supports unlimited locations; check the product for current prices and eligibility
+- Free access: every feature is currently free, no credit card required
+- Payments: no paid plan is sold at the moment; this may change later
 
 ## Review management guides
 - https://reviewsai.store/blog/how-to-respond-to-google-reviews — practical Google review response framework

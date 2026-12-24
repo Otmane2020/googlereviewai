@@ -10,6 +10,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useTranslation } from "react-i18next";
+import { FREE_MODE } from "@/lib/freeMode";
 
 interface UserProfile {
   credits: number;
@@ -49,14 +50,14 @@ export const DashboardHeader = ({ className }: { className?: string } = {}) => {
           </Link>
           <div className="flex-1 min-w-0" />
           <LanguageSwitcher compact />
-          <button type="button" onClick={() => setUpgradeDialogOpen(true)}
+          {!FREE_MODE && <button type="button" onClick={() => setUpgradeDialogOpen(true)}
             className="cm-navbtn gap-1.5 font-semibold shrink-0"
             aria-label={isFr ? `${profile?.credits ?? 0} crédits, gérer le solde` : `${profile?.credits ?? 0} credits, manage balance`}>
             <BrandSparkle className="h-4 w-4 shrink-0" />
             <span className="text-sm tabular-nums">{profile?.credits ?? 0}</span>
             <span className="hidden sm:inline text-[11px] font-normal">{isFr ? "crédits" : "credits"}</span>
             <Plus className="h-3 w-3 opacity-70 hidden sm:block" />
-          </button>
+          </button>}
 
           <Button type="button" variant="ghost" size="icon"
             className="relative h-10 w-10 shrink-0 rounded-full border border-border hover:bg-primary/10" onClick={() => navigate("/notifications")}

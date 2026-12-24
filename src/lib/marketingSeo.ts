@@ -51,7 +51,7 @@ export const softwareIdentity = {
         url: REVIEWSAI_ORIGIN + "/",
         price: "0",
         priceCurrency: "EUR",
-        description: "3 complimentary AI review reply credits, no card required; paid plans available.",
+        description: "Free for now: every feature included, no credit card required.",
         availability: "https://schema.org/InStock",
       },
       featureList: [

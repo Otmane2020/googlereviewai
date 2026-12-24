@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useDeviceDetection } from "@/hooks/useDeviceDetection";
 import { useWebPush } from "@/hooks/useWebPush";
 import { UpgradeDialog } from "@/components/UpgradeDialog";
+import { FREE_MODE } from "@/lib/freeMode";
 import { SupportDialog } from "@/components/SupportDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -381,7 +382,18 @@ const SettingsPage = () => {
         )}
 
         {/* Subscription section */}
-        <div className="reviewai-surface p-4 sm:p-6">
+        {FREE_MODE && (
+          <div className="reviewai-surface p-4 sm:p-6">
+            <div className="flex items-center gap-3">
+              <Crown className="w-5 h-5 text-primary" />
+              <h2 className="font-semibold text-foreground">{i18n.language?.startsWith("fr") ? "Accès complet gratuit" : "Free full access"}</h2>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {i18n.language?.startsWith("fr") ? "Toutes les fonctionnalités sont gratuites pour le moment, sans carte bancaire." : "Every feature is free for now, no credit card required."}
+            </p>
+          </div>
+        )}
+        {(!FREE_MODE || profile?.plan_id?.startsWith("price_")) && <div className="reviewai-surface p-4 sm:p-6">
           <div className="flex items-center gap-3 mb-6">
             <CreditCard className="w-5 h-5 text-primary" />
             <h2 className="font-semibold text-foreground">{t("settingsPage.subscription")}</h2>
@@ -436,7 +448,7 @@ const SettingsPage = () => {
             <BrandSparkle className="w-4 h-4" />
             {t("settingsPage.viewAllPlans")}
           </Button>
-        </div>
+        </div>}
 
         {/* Google Business integration: status is verified, never hard-coded. */}
         <GoogleBusinessIntegration onBusinessesChanged={() => setBusinessRefreshKey((v) => v + 1)} />

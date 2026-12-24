@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { BrandSparkle } from "@/components/BrandSparkle";
 import { effectivePlanTier, isActivePaidPlan, type PlanProfile } from "@/lib/planEntitlements";
 import { checkoutErrorMessage } from "@/lib/checkoutError";
+import { FREE_MODE } from "@/lib/freeMode";
 
 interface CreditPack {
   price: number;
@@ -101,7 +102,7 @@ const normalizePlan = (plan?: string): "starter" | "pro" | "business" | null => 
   return null;
 };
 
-export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = false, locked = false, onRetry, onSignOut }: UpgradeDialogProps) => {
+const PaidUpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = false, locked = false, onRetry, onSignOut }: UpgradeDialogProps) => {
   const { i18n } = useTranslation();
   const isEN = i18n.language?.toLowerCase().startsWith("en");
   const [billing, setBilling] = useState<Billing>("monthly");
@@ -478,3 +479,7 @@ export const UpgradeDialog = ({ open, onOpenChange, currentPlan, exhausted = fal
     </Dialog>
   );
 };
+
+/** No plan or credit pack can be bought while the product is free. */
+export const UpgradeDialog = (props: UpgradeDialogProps) =>
+  FREE_MODE ? null : <PaidUpgradeDialog {...props} />;

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useRequireSubscription } from "@/hooks/useRequireSubscription";
+import { FREE_MODE } from "@/lib/freeMode";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
@@ -574,7 +575,7 @@ const AISettingsPage = () => {
                     <p className="text-xs text-muted-foreground mt-1">
                       {isEN ? "Estimated cost: " : "Coût estimé : "}<span className="font-semibold text-foreground">{negativeReviewsCount} {isEN ? `credit${negativeReviewsCount > 1 ? 's' : ''}` : `crédit${negativeReviewsCount > 1 ? 's' : ''}`}</span>
                     </p>
-                    {userCredits < negativeReviewsCount && (
+                    {!FREE_MODE && userCredits < negativeReviewsCount && (
                       <Button
                         variant="outline"
                         size="sm"

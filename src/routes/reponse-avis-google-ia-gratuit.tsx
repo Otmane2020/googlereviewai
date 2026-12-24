@@ -4,7 +4,7 @@ import { jsonLd, REVIEWSAI_ORIGIN } from "@/lib/marketingSeo";
 
 const canonical = REVIEWSAI_ORIGIN + "/reponse-avis-google-ia-gratuit";
 const title = "Répondre aux avis Google avec une IA professionnelle | ReviewsAI";
-const description = "Découvrez comment générer des réponses professionnelles aux avis Google avec ReviewsAI. Exemples, gestion multi-établissements et forfaits payants adaptés à votre activité.";
+const description = "Découvrez comment générer des réponses professionnelles aux avis Google avec ReviewsAI. Exemples, gestion multi-établissements et accès gratuit pour le moment, sans carte bancaire.";
 
 export const Route = createFileRoute("/reponse-avis-google-ia-gratuit")({
   head: () => ({
