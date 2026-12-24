@@ -308,7 +308,7 @@ const Reviews = () => {
         }
         throw new Error(serverError?.error ||
           (status === 401 ? (i18n.language?.startsWith("en") ? "Session expired. Please sign in again." : "Session expirée. Reconnectez-vous.") :
-          status === 403 ? (i18n.language?.startsWith("en") ? "This Google location is not active in your plan." : "Cet établissement Google n'est pas actif dans votre forfait.") :
+          status === 403 ? (i18n.language?.startsWith("en") ? "This Google location is not active in your account." : "Cet établissement Google n'est pas actif dans votre compte.") :
           status === 429 ? (i18n.language?.startsWith("en") ? "Too many requests. Please try again shortly." : "Trop de demandes. Réessayez dans quelques instants.") :
           error.message || "AI generation failed"));
       }

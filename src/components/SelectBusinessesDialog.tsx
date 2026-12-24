@@ -78,9 +78,9 @@ export const SelectBusinessesDialog = ({
     setSaveError(null);
     if (!selected.has(googlePlaceId) && selected.size >= limit && limit !== 1) {
       toast({
-        title: tr("Limite du forfait atteinte", "Plan limit reached"),
+        title: tr("Limite atteinte", "Limit reached"),
         description: tr(
-          `Votre forfait permet ${limit} établissements. Désélectionnez d'abord une fiche pour la remplacer.`,
+          `Votre compte permet ${limit} établissements. Désélectionnez d'abord une fiche pour la remplacer.`,
           `Your plan allows ${limit} locations. Deselect one before choosing another.`,
         ),
         variant: "destructive",
@@ -155,7 +155,7 @@ export const SelectBusinessesDialog = ({
             {tr("Sélectionnez vos établissements", "Select your locations")}
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">
-            {tr("Votre forfait autorise", "Your plan includes")}{" "}
+            {tr("Votre compte autorise", "Your account allows")}{" "}
             <strong className="text-foreground">
               {limit} {tr(limit > 1 ? "établissements" : "établissement", limit > 1 ? "locations" : "location")}
             </strong>

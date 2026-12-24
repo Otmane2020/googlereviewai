@@ -87,7 +87,8 @@ const TermsOfService = () => {
           <section className="mb-10">
             <h2 className="text-xl font-semibold text-foreground mb-4">4. Abonnement et facturation</h2>
             <ul className="list-disc list-inside text-muted-foreground space-y-2">
-              <li>Le service est proposé sous forme d'abonnement mensuel ou annuel.</li>
+              <li>Le service est gratuit pour le moment, sans carte bancaire. Les points suivants s'appliquent uniquement si un abonnement payant est souscrit.</li>
+              <li>Les abonnements sont mensuels ou annuels.</li>
               <li>Paiement via Stripe, conforme aux normes PCI-DSS.</li>
               <li>Annulation possible à tout moment depuis l'espace utilisateur.</li>
               <li>En cas de résiliation, le compte reste actif jusqu'à la fin de la période déjà réglée.</li>

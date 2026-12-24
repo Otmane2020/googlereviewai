@@ -723,7 +723,7 @@ export default function ProductHuntLanding() {
                   {fr ? "Soyez celui qu'on recommande." : "Be the one that gets recommended."}
                 </h3>
                 <p className="relative z-10 mt-4 max-w-lg text-sm leading-7 text-muted-foreground">
-                  {fr ? "Quand on demande à Google Maps ou à ChatGPT « le meilleur restaurant près d'ici », ils s'appuient sur ce qu'ils trouvent sur vous : vos avis, vos réponses, votre fiche. ReviewsAI garde tout cela actif et vérifie chaque semaine si l'IA vous cite." : "When someone asks Google Maps or ChatGPT for \"the best restaurant near me\", they lean on what they can find about you: your reviews, your replies, your profile. ReviewsAI keeps that fresh and, on eligible plans, checks every week whether AI answers mention you."}
+                  {fr ? "Quand on demande à Google Maps ou à ChatGPT « le meilleur restaurant près d'ici », ils s'appuient sur ce qu'ils trouvent sur vous : vos avis, vos réponses, votre fiche. ReviewsAI garde tout cela actif et vérifie chaque semaine si l'IA vous cite." : "When someone asks Google Maps or ChatGPT for \"the best restaurant near me\", they lean on what they can find about you: your reviews, your replies, your profile. ReviewsAI keeps that fresh and checks every week whether AI answers mention you."}
                 </p>
                 <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 sm:max-w-[500px]">
                   <div className="rounded-2xl border border-border bg-card p-4">

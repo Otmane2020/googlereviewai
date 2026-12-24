@@ -274,8 +274,8 @@ export function GoogleBusinessIntegration({ onBusinessesChanged }: GoogleBusines
             )}
           </div>
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            {tr("Nouvel établissement ? Synchronisez, puis sélectionnez les fiches à gérer selon votre forfait.",
-              "New location? Sync, then choose the locations to manage within your plan.")}
+            {tr("Nouvel établissement ? Synchronisez, puis sélectionnez les fiches à gérer.",
+              "New location? Sync, then choose the locations to manage.")}
           </p>
         </div>
       </section>

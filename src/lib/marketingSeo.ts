@@ -59,10 +59,10 @@ export const softwareIdentity = {
         "Replies to old unanswered Google reviews",
         "Approval step for critical reviews before publishing",
         "Google review notifications",
-        "Weekly AI-answer visibility check on eligible plans",
-        "Multi-location review workflows on eligible plans",
+        "Weekly AI-answer visibility check",
+        "Multi-location review workflows",
         "Custom business voice and signature",
-        "Google Business Profile and local SEO/GEO features on eligible plans",
+        "Google Business Profile and local SEO/GEO features",
       ],
       potentialAction: {
         "@type": "RegisterAction",

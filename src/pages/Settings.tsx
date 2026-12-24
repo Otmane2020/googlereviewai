@@ -461,8 +461,8 @@ const SettingsPage = () => {
               <h3 className="font-semibold text-sm">{i18n.language?.startsWith("fr") ? "Établissements gérés" : "Managed Google locations"}</h3>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                 {i18n.language?.startsWith("fr")
-                  ? "Choisissez les fiches qui utilisent vos places de forfait pour les avis, le SEO et le GEO. Vous pouvez changer de fiche sans perdre les avis historiques."
-                  : "Choose which Google locations use your plan slots for Reviews, SEO and GEO. Switching does not delete historical reviews."}
+                  ? "Choisissez les fiches à gérer pour les avis, le SEO et le GEO. Vous pouvez changer de fiche sans perdre les avis historiques."
+                  : "Choose which Google locations to manage for Reviews, SEO and GEO. Switching does not delete historical reviews."}
               </p>
               <Button type="button" size="sm" className="mt-3 w-full sm:w-auto gap-2"
                 onClick={() => setManageLocationsOpen(true)}>

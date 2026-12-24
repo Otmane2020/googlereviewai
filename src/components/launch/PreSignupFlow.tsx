@@ -263,7 +263,7 @@ export function PreSignupFlow({ scan, fr }: { scan: ReviewScan; fr: boolean }) {
               )}
               {fr ? "Continuer avec Google" : "Continue with Google"}
             </button>
-            <p className="mt-3 text-center text-sm text-muted-foreground">{fr ? "Vous choisirez votre offre juste après." : "You pick your plan right after."}</p>
+            <p className="mt-3 text-center text-sm text-muted-foreground">{fr ? "Gratuit pour le moment, sans carte bancaire." : "Free for now, no credit card."}</p>
             <button type="button" className="cm-link" onClick={back}>{fr ? "Retour" : "Back"}</button>
           </section>
         )}

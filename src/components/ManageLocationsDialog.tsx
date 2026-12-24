@@ -85,8 +85,8 @@ export function ManageLocationsDialog({ open, onOpenChange, onSuccess }: Props) 
     if (exists) {
       setSelection(current => current.filter(x => x !== id));
     } else if (selection.length >= limit) {
-      toast({ title: t("Limite du forfait atteinte", "Plan limit reached"),
-        description: t(`Ce forfait permet ${limit} établissement(s) actif(s). Décochez-en un avant d'en choisir un autre.`,
+      toast({ title: t("Limite atteinte", "Limit reached"),
+        description: t(`Votre compte permet ${limit} établissement(s) actif(s). Décochez-en un avant d'en choisir un autre.`,
           `Your plan allows ${limit} active location(s). Uncheck one before selecting another.`),
         variant: "destructive" });
     } else {

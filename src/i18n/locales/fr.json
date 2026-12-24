@@ -545,7 +545,7 @@
     },
     "signInTitle": "Connexion",
     "signInSubtitle": "Utilisez le compte Google de votre établissement.",
-    "stripeNotice": "Vous choisirez votre offre juste après."
+    "stripeNotice": "Gratuit pour le moment, sans carte bancaire."
   },
   "footer": {
     "description": "Solution IA pour gérer et répondre automatiquement à vos avis Google.",

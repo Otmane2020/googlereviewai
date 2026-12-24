@@ -250,7 +250,15 @@ const Onboarding = () => {
       setBusinesses(managed);
       const remembered = localStorage.getItem("googlereviewai.com_selected_business_" + user.id);
       setSelectedBusinessId(managed.find(b => b.id === remembered)?.id || managed[0]?.id || "");
-      if (!managed.length && authorized) await discoverGoogleLocations();
+      if (!managed.length && authorized) {
+        if (FREE_MODE && !isActivePaidPlan(profile)) {
+          // Lift the one-location limit before Google locations are selected.
+          const { onboarding_completed: _done, ...access } = freeModeGrant(profile?.credits);
+          const { error: accessError } = await supabase.from("profiles").update(access).eq("id", user.id);
+          if (accessError) console.warn("[Onboarding] Free access not saved yet:", accessError.message);
+        }
+        await discoverGoogleLocations();
+      }
       if (!managed.length && !authorized) {
         setNeedsReconnect(true);
         setSyncError(isFrench
@@ -422,6 +430,13 @@ const Onboarding = () => {
                     ? (isFrench ? "Votre recherche a été conservée. Nous allons retrouver et associer cette fiche à votre compte après la connexion Google Business." : "Your search has been saved. We'll match this listing to your account after you connect Google Business.")
                     : (isFrench ? "Votre compte Google est connecté. Choisissez un établissement, personnalisez vos réponses et démarrez gratuitement." : "Your Google account is connected. Choose a location, personalize your replies and start for free.")}
                 </p>
+                {FREE_MODE && (
+                  <p className="mx-auto max-w-md text-xs leading-relaxed text-muted-foreground">
+                    {isFrench
+                      ? "Gratuit pour le moment, sans carte bancaire. Une fois votre établissement choisi, Reviews AI répond aux nouveaux avis et publie des posts sur votre fiche Google automatiquement."
+                      : "Free for now, no credit card. Once you choose your location, Reviews AI automatically replies to new reviews and publishes posts on your Google listing."}
+                  </p>
+                )}
                 {preSignupPreview && (
                   <div className="mx-auto w-full max-w-md rounded-2xl border border-primary/25 bg-primary/[0.07] p-4 text-left">
                     <div className="flex items-start gap-3">
@@ -471,8 +486,8 @@ const Onboarding = () => {
                         </p>
                         <p className="text-xs leading-relaxed text-muted-foreground">
                           {isFrench
-                            ? `${discoveredLocations.length} établissements trouvés. Votre connexion Google fonctionne. Choisissez ceux que vous souhaitez gérer selon votre forfait.`
-                            : `${discoveredLocations.length} locations found. Google is connected. Choose the locations to manage within your plan.`}
+                            ? `${discoveredLocations.length} établissements trouvés. Votre connexion Google fonctionne. Choisissez ceux que vous souhaitez gérer.`
+                            : `${discoveredLocations.length} locations found. Google is connected. Choose the locations to manage.`}
                         </p>
                       </div>
                     </div>
