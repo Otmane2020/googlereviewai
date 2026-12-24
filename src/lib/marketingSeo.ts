@@ -2,8 +2,8 @@
  * Metadata is emitted server-side by TanStack route.head, not only by React Helmet. */
 export const REVIEWSAI_ORIGIN = "https://reviewsai.store";
 export const homeSeo = {
-  title: "Auto-Reply to Google Reviews with AI | ReviewsAI",
-  description: "ReviewsAI answers every Google review for you, in your brand voice, 24/7, including old unanswered ones. Stay visible on Google Maps and in ChatGPT. Free scan, no card.",
+  title: "Free AI Auto-Reply to Google Reviews | ReviewsAI",
+  description: "Reply to every Google review for free with AI, in your brand voice, 24/7, including old unanswered ones. Free for now, no credit card.",
   canonical: REVIEWSAI_ORIGIN + "/",
   image: REVIEWSAI_ORIGIN + "/og-image.png",
 };

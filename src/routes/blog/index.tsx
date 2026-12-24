@@ -4,8 +4,8 @@ import { seoArticles } from "@/data/seoArticles";
 import { jsonLd, REVIEWSAI_ORIGIN } from "@/lib/marketingSeo";
 
 const canonical = REVIEWSAI_ORIGIN + "/blog";
-const title = "Google Review Reply Guides, Local SEO & GEO | ReviewsAI";
-const description = "Practical Google review response examples, AI reply workflows, Google Business Profile checklists and local SEO/GEO explainers for small businesses.";
+const title = "Free Google Review Reply Guides & Local SEO | ReviewsAI";
+const description = "Free Google review response examples, AI reply workflows, Google Business Profile checklists and local SEO/GEO explainers for small businesses.";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({

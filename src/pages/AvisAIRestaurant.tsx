@@ -28,8 +28,8 @@ interface AvisAIRestaurantProps {
 const AvisAIRestaurant = ({
   canonicalSlug = "avis-ai-restaurant",
   breadcrumbName = "Avis IA pour restaurants",
-  pageTitle = "Avis Google IA pour restaurants – Réponses automatiques | Reviews AI",
-  pageDescription = "Automatisez la gestion des avis Google de votre restaurant avec l'IA. Réponses personnalisées en moins de 2h, ton adapté à l'hôtellerie-restauration.",
+  pageTitle = "Avis Google restaurant : réponses IA gratuites | Reviews AI",
+  pageDescription = "Répondez gratuitement aux avis Google de votre restaurant avec l'IA : réponses personnalisées, ton adapté, sans carte bancaire.",
 }: AvisAIRestaurantProps = {}) => {
   const canonicalUrl = `https://reviewsai.store/${canonicalSlug}`;
   const benefits = [

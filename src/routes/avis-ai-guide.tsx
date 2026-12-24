@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AvisAIGuide from "@/pages/AvisAIGuide";
 
-const title = "Comment l'IA révolutionne la gestion des avis clients en 2026 | Reviews AI";
-const description = "Découvrez comment utiliser l'IA pour répondre automatiquement aux avis Google. Guide complet sur l'automatisation des réponses aux avis clients avec Reviews AI.";
+const title = "Répondre aux avis Google avec l'IA : guide gratuit | Reviews AI";
+const description = "Guide gratuit pour répondre automatiquement aux avis Google avec l'IA. Testez Reviews AI gratuitement pour le moment, sans carte bancaire.";
 const canonical = "https://reviewsai.store/avis-ai-guide";
 
 export const Route = createFileRoute("/avis-ai-guide")({

@@ -101,14 +101,14 @@ const LocalAEO = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Local GEO – Apparaissez dans ChatGPT & Gemini | Reviews AI</title>
+        <title>Local GEO gratuit : visible dans ChatGPT &amp; Gemini | Reviews AI</title>
         <meta
           name="description"
-          content="Optimisez votre visibilité locale dans ChatGPT, Gemini et les assistants IA. Générez automatiquement des Q&A GEO pour être recommandé par l'IA."
+          content="Améliorez gratuitement votre visibilité locale dans ChatGPT et Gemini : Q&amp;A GEO générées par l'IA. Gratuit pour le moment, sans carte bancaire."
         />
         <link rel="canonical" href="https://reviewsai.store/local-geo" />
-        <meta property="og:title" content="Local GEO – Apparaissez dans ChatGPT & Gemini" />
-        <meta property="og:description" content="Optimisez votre présence pour les moteurs de réponse IA. Q&A automatiques publiés sur Google Business Profile." />
+        <meta property="og:title" content="Local GEO gratuit : visible dans ChatGPT &amp; Gemini | Reviews AI" />
+        <meta property="og:description" content="Améliorez gratuitement votre visibilité locale dans ChatGPT et Gemini : Q&amp;A GEO générées par l'IA. Gratuit pour le moment, sans carte bancaire." />
         <meta property="og:url" content="https://reviewsai.store/local-geo" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://reviewsai.store/og-image.png" />

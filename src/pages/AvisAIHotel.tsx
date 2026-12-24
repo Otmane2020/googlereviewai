@@ -29,8 +29,8 @@ interface AvisAIHotelProps {
 const AvisAIHotel = ({
   canonicalSlug = "avis-ai-hotel",
   breadcrumbName = "Avis IA Hôtel",
-  pageTitle = "Avis Google Hôtel IA - Réponses Automatiques Multilingues | Reviews AI",
-  pageDescription = "Automatisez la gestion des avis Google de votre hôtel avec l'IA. Réponses multilingues 24h/24, ton hôtelier professionnel.",
+  pageTitle = "Avis Google hôtel : réponses IA gratuites | Reviews AI",
+  pageDescription = "Répondez gratuitement aux avis Google de votre hôtel avec l'IA : réponses multilingues 24h/24, ton professionnel, sans carte bancaire.",
 }: AvisAIHotelProps = {}) => {
   const canonicalUrl = `https://reviewsai.store/${canonicalSlug}`;
   const benefits = [

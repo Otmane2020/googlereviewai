@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AvisAIHotel from "@/pages/AvisAIHotel";
 
-const title = "Avis Google Hôtel IA - Réponses Automatiques Multilingues | Reviews AI";
-const description = "Automatisez la gestion des avis Google de votre hôtel avec l'IA. Réponses multilingues 24h/24, ton hôtelier professionnel.";
+const title = "Avis Google hôtel : réponses IA gratuites | Reviews AI";
+const description = "Répondez gratuitement aux avis Google de votre hôtel avec l'IA : réponses multilingues 24h/24, ton professionnel, sans carte bancaire.";
 const canonical = "https://reviewsai.store/avis-ai-hotel";
 
 export const Route = createFileRoute("/avis-ai-hotel")({

@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "À propos de ReviewsAI — Réponses IA aux avis Google" },
-      { name: "description", content: "ReviewsAI aide restaurants, hôtels et commerces locaux à répondre à leurs avis Google avec l'IA et à gagner en visibilité." },
-      { property: "og:title", content: "À propos de ReviewsAI" },
-      { property: "og:description", content: "L'IA qui répond à vos avis Google et booste votre visibilité locale." },
+      { title: "ReviewsAI : réponses IA gratuites aux avis Google" },
+      { name: "description", content: "ReviewsAI aide restaurants, hôtels et commerces locaux à répondre gratuitement à leurs avis Google avec l'IA et à gagner en visibilité." },
+      { property: "og:title", content: "ReviewsAI : réponses IA gratuites aux avis Google" },
+      { property: "og:description", content: "L'IA qui répond gratuitement à vos avis Google et booste votre visibilité locale." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

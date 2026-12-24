@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import GmbAutopostingGuide from "@/pages/GmbAutopostingGuide";
 
-const title = "Autoposting Google My Business avec IA - Améliorer son SEO Local | Reviews AI";
-const description = "Publications automatiques sur GMB, Q&A GEO pour ChatGPT, articles SEO locaux. L'IA au service de votre visibilité.";
+const title = "Posts Google My Business automatiques gratuits | Reviews AI";
+const description = "Publiez gratuitement des posts Google My Business avec l'IA : posts, Q&A et contenus SEO locaux. Gratuit pour le moment, sans carte bancaire.";
 const canonical = "https://reviewsai.store/gmb-autoposting";
 
 export const Route = createFileRoute("/gmb-autoposting")({

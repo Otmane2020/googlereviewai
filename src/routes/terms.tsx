@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import TermsOfService from "@/pages/TermsOfService";
 
 const title = "Conditions d'utilisation | Reviews AI";
-const description = "Les conditions d'utilisation du service Reviews AI : abonnements, facturation, résiliation et responsabilités.";
+const description = "Les conditions d'utilisation du service Reviews AI : service gratuit pour le moment, facturation, résiliation et responsabilités.";
 const canonical = "https://reviewsai.store/terms";
 
 export const Route = createFileRoute("/terms")({

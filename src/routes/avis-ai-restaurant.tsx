@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AvisAIRestaurant from "@/pages/AvisAIRestaurant";
 
-const title = "Avis Google IA pour restaurants – Réponses automatiques | Reviews AI";
-const description = "Automatisez la gestion des avis Google de votre restaurant avec l'IA. Réponses personnalisées en moins de 2h, ton adapté à l'hôtellerie-restauration.";
+const title = "Avis Google restaurant : réponses IA gratuites | Reviews AI";
+const description = "Répondez gratuitement aux avis Google de votre restaurant avec l'IA : réponses personnalisées, ton adapté, sans carte bancaire.";
 const canonical = "https://reviewsai.store/avis-ai-restaurant";
 
 export const Route = createFileRoute("/avis-ai-restaurant")({

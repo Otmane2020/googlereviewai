@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LocalAEO from "@/pages/LocalAEO";
 
-const title = "Local GEO – Apparaissez dans ChatGPT & Gemini | Reviews AI";
-const description = "Optimisez votre visibilité locale dans ChatGPT, Gemini et les assistants IA. Générez automatiquement des Q&A GEO pour être recommandé par l'IA.";
+const title = "Local GEO gratuit : visible dans ChatGPT & Gemini | Reviews AI";
+const description = "Améliorez gratuitement votre visibilité locale dans ChatGPT et Gemini : Q&A GEO générées par l'IA. Gratuit pour le moment, sans carte bancaire.";
 const canonical = "https://reviewsai.store/local-geo";
 
 // GEO marketing URL; legacy /local-aeo remains available for existing links.

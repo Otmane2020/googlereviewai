@@ -3,8 +3,8 @@ import ReviewReplyAIForGBP from "@/pages/ReviewReplyAIForGBP";
 import { jsonLd, REVIEWSAI_ORIGIN } from "@/lib/marketingSeo";
 
 const canonical = REVIEWSAI_ORIGIN + "/review-reply-ai-google-business-profile";
-const title = "AI Google Review Reply Chrome Extension | ReviewsAI";
-const description = "Write personalized Google Business Profile review replies directly in Chrome. Generate an AI draft, edit it and publish when ready.";
+const title = "Free AI Google Review Reply Chrome Extension | ReviewsAI";
+const description = "Write personalized Google review replies in Chrome for free. Generate an AI draft, edit it and publish when ready.";
 const image = REVIEWSAI_ORIGIN + "/landing/review-ai-workflow.jpg";
 
 export const Route = createFileRoute("/review-reply-ai-google-business-profile")({

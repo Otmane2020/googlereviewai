@@ -2,7 +2,7 @@
 
 > ReviewsAI replies to Google reviews automatically for local businesses that don't have time to do it themselves.
 
-Mission: business owners should never have to reply to a Google review again. Once a Google Business Profile is connected, ReviewsAI answers each new review in the business's own voice and language, can also answer old unanswered reviews, and lets the owner approve critical reviews before anything is published. A well-answered, active profile helps businesses look trustworthy on Google Search and Google Maps and gives AI assistants such as ChatGPT accurate, recent information to draw on. On eligible plans ReviewsAI checks weekly whether AI answer engines mention the business. It does not guarantee rankings or recommendations.
+Mission: business owners should never have to reply to a Google review again. Once a Google Business Profile is connected, ReviewsAI answers each new review in the business's own voice and language, can also answer old unanswered reviews, and lets the owner approve critical reviews before anything is published. A well-answered, active profile helps businesses look trustworthy on Google Search and Google Maps and gives AI assistants such as ChatGPT accurate, recent information to draw on. ReviewsAI checks weekly whether AI answer engines mention the business. It does not guarantee rankings or recommendations.
 
 Free scan: on https://reviewsai.store/#scan anyone can look up their business and see an AI reply to one of their latest public Google reviews, without an account.
 

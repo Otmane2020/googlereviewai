@@ -62,8 +62,8 @@ const LandingFacebook = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Reviews AI - Automatisez vos Avis Google avec l'IA</title>
-        <meta name="description" content="Répondez à tous vos avis Google en 1 clic grâce à l'IA. +500 entreprises utilisent Reviews AI." />
+        <title>Répondez gratuitement à vos avis Google avec l'IA | Reviews AI</title>
+        <meta name="description" content="Répondez gratuitement à tous vos avis Google grâce à l'IA. Gratuit pour le moment, sans carte bancaire." />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="canonical" href="https://reviewsai.store/lp/facebook" />
       </Helmet>

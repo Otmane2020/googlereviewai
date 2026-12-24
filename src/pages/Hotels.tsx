@@ -4,8 +4,8 @@ const Hotels = () => (
   <AvisAIHotel
     canonicalSlug="hotels"
     breadcrumbName="Hôtels"
-    pageTitle="Logiciel d'avis Google pour hôtels — Réponses IA multilingues | Reviews AI"
-    pageDescription="Reviews AI répond automatiquement aux avis de votre hôtel en 12 langues, 24h/24. Améliorez votre note Google et votre ranking Booking."
+    pageTitle="Logiciel d'avis Google gratuit pour hôtels | Reviews AI"
+    pageDescription="Logiciel gratuit pour le moment : Reviews AI répond aux avis Google de votre hôtel, dans la langue du client, 24h/24. Sans carte bancaire."
   />
 );
 

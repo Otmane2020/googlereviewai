@@ -78,25 +78,25 @@ const GmbAutopostingGuide = () => {
   return (
     <>
       <Helmet>
-        <title>Autoposting Google My Business avec IA - Améliorer son SEO Local | Reviews AI</title>
+        <title>Posts Google My Business automatiques gratuits | Reviews AI</title>
         <meta 
           name="description" 
-          content="Automatisez vos publications Google My Business avec l'IA. Posts quotidiens, Q&A optimisés GEO, articles SEO locaux. Boostez votre référencement local sans effort." 
+          content="Publiez gratuitement des posts Google My Business avec l'IA : posts, Q&amp;A et contenus SEO locaux. Gratuit pour le moment, sans carte bancaire." 
         />
         <meta name="keywords" content="google my business autoposting, publication automatique gmb, seo local ia, posts gmb automatiques, référencement local, aeo chatgpt" />
         <link rel="canonical" href="https://reviewsai.store/gmb-autoposting" />
         
         {/* Open Graph */}
-        <meta property="og:title" content="Autoposting Google My Business avec IA - Boostez votre SEO Local" />
-        <meta property="og:description" content="Publications automatiques sur GMB, Q&A GEO pour ChatGPT, articles SEO locaux. L'IA au service de votre visibilité." />
+        <meta property="og:title" content="Posts Google My Business automatiques gratuits | Reviews AI" />
+        <meta property="og:description" content="Publiez gratuitement des posts Google My Business avec l'IA : posts, Q&amp;A et contenus SEO locaux. Gratuit pour le moment, sans carte bancaire." />
         <meta property="og:url" content="https://reviewsai.store/gmb-autoposting" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://reviewsai.store/og-image.png" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Autoposting Google My Business avec IA" />
-        <meta name="twitter:description" content="Automatisez vos publications GMB et boostez votre SEO local avec l'IA." />
+        <meta name="twitter:title" content="Posts Google My Business automatiques gratuits | Reviews AI" />
+        <meta name="twitter:description" content="Publiez gratuitement des posts Google My Business avec l'IA : posts, Q&amp;A et contenus SEO locaux. Gratuit pour le moment, sans carte bancaire." />
         
         {/* Structured Data */}
         <script type="application/ld+json">
